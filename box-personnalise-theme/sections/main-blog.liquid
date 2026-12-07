@@ -12,11 +12,12 @@
             <li class="bp-article-card" data-bp-reveal style="--bp-stagger: {{ forloop.index0 | modulo: 3 }};">
               {%- if article.image -%}
                 <a class="bp-article-card__media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+                  {%- assign img_alt = article.image.alt | default: article.title -%}
                   {{- article.image | image_url: width: 900 | image_tag:
                     widths: '400, 600, 900',
                     sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
                     loading: 'lazy',
-                    alt: article.image.alt | default: article.title
+                    alt: img_alt
                   -}}
                 </a>
               {%- endif -%}

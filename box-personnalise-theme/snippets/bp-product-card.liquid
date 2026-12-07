@@ -70,12 +70,13 @@
       aria-hidden="true"
     >
       {%- if card_image -%}
+        {%- assign img_alt = product.featured_media.alt | default: product.title -%}
         {{- card_image | image_url: width: 900 | image_tag:
           class: 'bp-card__img bp-card__img--main',
           widths: '280, 360, 480, 600, 720, 900',
           sizes: '(min-width: 1200px) 400px, (min-width: 750px) 45vw, 50vw',
           loading: img_loading,
-          alt: product.featured_media.alt | default: product.title
+          alt: img_alt
         -}}
         {%- if show_secondary and card_image_2 -%}
           {{- card_image_2 | image_url: width: 900 | image_tag:

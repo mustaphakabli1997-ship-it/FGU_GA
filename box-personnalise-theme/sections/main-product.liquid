@@ -80,12 +80,13 @@
                           assign img_priority = 'high'
                         endif
                       -%}
+                      {%- assign img_alt = media.alt | default: product.title -%}
                       {{- media.preview_image | image_url: width: 1800 | image_tag:
                         widths: '480, 750, 1000, 1300, 1600, 1800',
                         sizes: '(min-width: 990px) 55vw, 100vw',
                         loading: img_loading,
                         fetchpriority: img_priority,
-                        alt: media.alt | default: product.title
+                        alt: img_alt
                       -}}
                   {%- endcase -%}
                 </div>
