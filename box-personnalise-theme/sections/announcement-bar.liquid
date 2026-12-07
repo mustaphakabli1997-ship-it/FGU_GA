@@ -1,0 +1,115 @@
+{%- liquid
+  assign prep_days_label = 'general.prep_short' | t: count: settings.production_days
+  assign groups = 1
+  if section.settings.marquee and section.blocks.size > 1
+    assign groups = 2
+  endif
+-%}
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="bp-announcement{% if groups == 2 %} is-marquee{% endif %}"
+    style="--marquee-duration: {{ section.settings.speed }}s;"
+    role="region"
+    aria-label="{{ 'general.announcements' | t }}"
+  >
+    <div class="bp-announcement__viewport">
+      <div class="bp-announcement__track">
+        {%- for group in (1..groups) -%}
+          <div class="bp-announcement__group"{% if forloop.index == 2 %} aria-hidden="true"{% endif %}>
+            {%- for block in section.blocks -%}
+              {%- assign item_text = block.settings.text | replace: '[jours]', prep_days_label | replace: '[JOURS]', prep_days_label -%}
+              <p class="bp-announcement__item"{% if forloop.parentloop.index == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                {%- if block.settings.icon != 'none' -%}
+                  {%- render 'bp-icon', icon: block.settings.icon, size: 14 -%}
+                {%- endif -%}
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}"{% if forloop.parentloop.index == 2 %} tabindex="-1"{% endif %}>{{ item_text | escape }}</a>
+                {%- else -%}
+                  <span>{{ item_text | escape }}</span>
+                {%- endif -%}
+              </p>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Barre d’annonce",
+  "class": "bp-announcement-section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Astuce : écrivez [jours] dans un message pour afficher automatiquement le délai de préparation (ex. : 10 jours)."
+    },
+    {
+      "type": "checkbox",
+      "id": "marquee",
+      "label": "Défilement des messages sur mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "label": "Durée d’un tour de défilement",
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icône",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "Aucune" },
+            { "value": "brush", "label": "Pinceau (personnalisation)" },
+            { "value": "clock", "label": "Horloge (délai)" },
+            { "value": "cash", "label": "Paiement à la livraison" },
+            { "value": "wood", "label": "Bois" },
+            { "value": "star", "label": "Étoile" },
+            { "value": "box", "label": "Boîte" },
+            { "value": "support", "label": "Accompagnement" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texte",
+          "default": "Fabrication sur mesure"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Lien (facultatif)"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "presets": [
+    {
+      "name": "Barre d’annonce",
+      "blocks": [
+        { "type": "message", "settings": { "icon": "brush", "text": "Fabrication sur mesure" } },
+        { "type": "message", "settings": { "icon": "clock", "text": "Préparation : [jours]" } },
+        { "type": "message", "settings": { "icon": "cash", "text": "Paiement à la livraison" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

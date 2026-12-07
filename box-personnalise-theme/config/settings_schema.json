@@ -1,0 +1,396 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "BOX PERSONNALISÉ",
+    "theme_version": "1.0.0",
+    "theme_author": "KABLI MS",
+    "theme_documentation_url": "https://www.instagram.com/kabli_ms/",
+    "theme_support_url": "https://www.instagram.com/kabli_ms/"
+  },
+  {
+    "name": "Logo et identité",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Par défaut, le thème affiche le logo officiel fourni (fichier logo-dmt.jpg, intact). Pour utiliser une autre version (PNG transparent par exemple), choisissez-la ci-dessous."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "label": "Hauteur du logo (ordinateur)",
+        "min": 40,
+        "max": 110,
+        "step": 2,
+        "unit": "px",
+        "default": 64
+      },
+      {
+        "type": "range",
+        "id": "logo_height_mobile",
+        "label": "Hauteur du logo (mobile)",
+        "min": 32,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 48
+      },
+      {
+        "type": "checkbox",
+        "id": "logo_blend",
+        "label": "Fondre le fond noir du logo dans le site",
+        "info": "Rend invisible le fond noir du fichier JPG du logo sur les fonds sombres, sans modifier le fichier.",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Image carrée, 32 × 32 px minimum."
+      }
+    ]
+  },
+  {
+    "name": "Couleurs",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Palette officielle"
+      },
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "Noir (fond du site)",
+        "default": "#0C0C0C"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "Blanc (texte)",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_cyan",
+        "label": "Bleu électrique",
+        "default": "#00DEF7"
+      },
+      {
+        "type": "color",
+        "id": "color_pink",
+        "label": "Rose néon",
+        "default": "#FE008D"
+      },
+      {
+        "type": "color",
+        "id": "color_purple",
+        "label": "Violet cyber",
+        "default": "#3A0068"
+      },
+      {
+        "type": "header",
+        "content": "Interface"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Fond des cartes et fenêtres",
+        "default": "#141418"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Texte secondaire",
+        "default": "#A8A8B6"
+      },
+      {
+        "type": "color",
+        "id": "color_button_text",
+        "label": "Texte des boutons principaux",
+        "default": "#0C0C0C"
+      }
+    ]
+  },
+  {
+    "name": "Typographie",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Titres et textes : Archivo (gras étendu, esprit streetwear). Accents manuscrits : Kaushan Script, au trait pinceau proche du logo."
+      },
+      {
+        "type": "range",
+        "id": "heading_stretch",
+        "label": "Largeur des titres",
+        "min": 100,
+        "max": 125,
+        "step": 5,
+        "unit": "%",
+        "default": 125
+      },
+      {
+        "type": "range",
+        "id": "heading_weight",
+        "label": "Graisse des titres",
+        "min": 600,
+        "max": 900,
+        "step": 100,
+        "default": 800
+      },
+      {
+        "type": "checkbox",
+        "id": "heading_uppercase",
+        "label": "Titres en majuscules",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "accent_font",
+        "label": "Écriture pinceau pour les mots d’accent",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "body_size",
+        "label": "Taille du texte courant",
+        "min": 14,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      }
+    ]
+  },
+  {
+    "name": "Style",
+    "settings": [
+      {
+        "type": "range",
+        "id": "radius",
+        "label": "Arrondi des cartes et boutons",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "default": 6
+      },
+      {
+        "type": "checkbox",
+        "id": "glow",
+        "label": "Effets lumineux néon",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations",
+        "label": "Animations au défilement",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Personnalisation",
+    "settings": [
+      {
+        "type": "range",
+        "id": "production_days",
+        "label": "Délai de préparation",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "unit": "j",
+        "default": 10,
+        "info": "Affiché sur chaque carte produit, dans la fenêtre de personnalisation et avant la commande."
+      },
+      {
+        "type": "checkbox",
+        "id": "upload_required",
+        "label": "Image obligatoire pour commander",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "upload_max_mb",
+        "label": "Poids maximal de l’image",
+        "min": 2,
+        "max": 20,
+        "step": 1,
+        "unit": "Mo",
+        "default": 15
+      },
+      {
+        "type": "range",
+        "id": "notes_max",
+        "label": "Longueur maximale des instructions",
+        "min": 200,
+        "max": 1000,
+        "step": 50,
+        "unit": "car",
+        "default": 600
+      },
+      {
+        "type": "text",
+        "id": "prep_notice_title",
+        "label": "Encart délai : titre",
+        "default": "Fabrication sur mesure"
+      },
+      {
+        "type": "textarea",
+        "id": "prep_notice_text",
+        "label": "Encart délai : texte",
+        "info": "Affiché à côté de la personnalisation et avant la commande. [jours] est remplacé automatiquement par le délai (ex. : 10 jours).",
+        "default": "Un délai de préparation de [jours] est nécessaire pour réaliser votre création personnalisée."
+      },
+      {
+        "type": "header",
+        "content": "Textes de la personnalisation"
+      },
+      {
+        "type": "text",
+        "id": "custom_title",
+        "label": "Titre",
+        "default": "Personnalisez votre modèle"
+      },
+      {
+        "type": "text",
+        "id": "upload_label",
+        "label": "Libellé de l’envoi d’image",
+        "default": "Ajoutez votre image de référence"
+      },
+      {
+        "type": "textarea",
+        "id": "upload_help",
+        "label": "Texte d’aide",
+        "default": "Téléchargez l’image du design que vous souhaitez reproduire sur votre boîte personnalisée."
+      },
+      {
+        "type": "text",
+        "id": "upload_button",
+        "label": "Bouton de choix d’image",
+        "default": "Choisir une image"
+      },
+      {
+        "type": "text",
+        "id": "notes_label",
+        "label": "Libellé des instructions",
+        "default": "Décrivez votre personnalisation (facultatif)"
+      },
+      {
+        "type": "text",
+        "id": "notes_placeholder",
+        "label": "Exemple dans le champ des instructions",
+        "default": "Ex. : couleurs, texte à graver, emplacement du design…"
+      },
+      {
+        "type": "textarea",
+        "id": "confirm_text",
+        "label": "Message de confirmation",
+        "default": "Votre modèle personnalisé est prêt à être envoyé avec votre commande."
+      },
+      {
+        "type": "text",
+        "id": "continue_label",
+        "label": "Bouton pour passer à la commande",
+        "default": "Commander ce modèle"
+      },
+      {
+        "type": "textarea",
+        "id": "continue_note",
+        "label": "Précision sous le bouton",
+        "default": "Paiement à la livraison : vous validez votre commande dans notre formulaire de commande."
+      }
+    ]
+  },
+  {
+    "name": "Commande (Codleform)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Ce thème n’a ni panier, ni checkout, ni paiement en ligne : chaque commande passe uniquement par Codleform (application WEBI ‑ LeadForm). Le bouton de commande de la page produit est le formulaire produit Shopify standard sur lequel Codleform s’accroche."
+      },
+      {
+        "type": "text",
+        "id": "order_button_label",
+        "label": "Texte du bouton de commande",
+        "default": "Commander — paiement à la livraison"
+      },
+      {
+        "type": "checkbox",
+        "id": "cod_autoclick",
+        "label": "Ouvrir Codleform automatiquement après la personnalisation",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cod_trigger_selector",
+        "label": "Bouton qui ouvre Codleform (sélecteur CSS)",
+        "default": "[data-bp-order-button]",
+        "info": "À modifier uniquement si Codleform affiche son propre bouton à la place de celui du thème."
+      },
+      {
+        "type": "checkbox",
+        "id": "cod_design_in_url",
+        "label": "Ajouter le lien de l’image dans l’adresse de la page",
+        "default": true,
+        "info": "Sécurité : Codleform enregistre l’adresse de la page (full_url) avec chaque commande, le lien de l’image y figure donc aussi."
+      },
+      {
+        "type": "text",
+        "id": "cod_note_selector",
+        "label": "Champ Codleform à pré-remplir (facultatif)",
+        "info": "Sélecteur CSS d’un champ texte de votre formulaire Codleform (ex. une note). Il recevra le modèle, le lien de l’image et les instructions."
+      }
+    ]
+  },
+  {
+    "name": "Contact et réseaux",
+    "settings": [
+      {
+        "type": "text",
+        "id": "contact_whatsapp",
+        "label": "Numéro WhatsApp",
+        "info": "Format international sans espace ni +, ex. 213555123456"
+      },
+      {
+        "type": "text",
+        "id": "contact_phone",
+        "label": "Téléphone"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "E-mail"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      }
+    ]
+  },
+  {
+    "name": "Partage et SEO",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Image de partage (réseaux sociaux)",
+        "info": "1200 × 628 px recommandé. Par défaut : le logo."
+      }
+    ]
+  }
+]

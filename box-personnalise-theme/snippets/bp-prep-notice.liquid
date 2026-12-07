@@ -1,0 +1,22 @@
+{%- comment -%}
+  "Fabrication sur mesure" notice shown next to the customization interface
+  and right before the order button. Texts: Theme settings › Personnalisation.
+  [jours] in the text is replaced by the preparation time (e.g. "10 jours").
+  Params: compact (boolean, optional)
+{%- endcomment -%}
+{%- liquid
+  assign prep_days_label = 'general.prep_short' | t: count: settings.production_days
+  assign prep_text = settings.prep_notice_text | replace: '[jours]', prep_days_label | replace: '[JOURS]', prep_days_label
+-%}
+<div class="bp-notice{% if compact %} bp-notice--compact{% endif %}" data-bp-prep-notice>
+  <span class="bp-notice__icon">{% render 'bp-icon', icon: 'clock', size: 22 %}</span>
+  <div class="bp-notice__body">
+    {%- if settings.prep_notice_title != blank -%}
+      <p class="bp-notice__title">{{ settings.prep_notice_title | escape }}</p>
+    {%- endif -%}
+    {%- if prep_text != blank -%}
+      <p class="bp-notice__text">{{ prep_text | escape }}</p>
+    {%- endif -%}
+  </div>
+  <span class="bp-notice__days" aria-hidden="true">{{ settings.production_days }}<small>j</small></span>
+</div>

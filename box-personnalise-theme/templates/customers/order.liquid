@@ -1,0 +1,76 @@
+<section class="bp-section">
+  <div class="bp-container">
+    <header class="bp-page-head">
+      <a class="bp-text-link" href="{{ routes.account_url }}">{% render 'bp-icon', icon: 'chevron-left', size: 16 %}<span>{{ 'customer.back_to_account' | t }}</span></a>
+      <h1 class="bp-h2 bp-page-head__title">{{ 'customer.order' | t }} {{ order.name }}</h1>
+      <p class="bp-page-head__meta">{{ order.created_at | time_tag: format: 'date_at_time' }}</p>
+      {%- if order.cancelled -%}
+        {%- assign cancelled_at = order.cancelled_at | date: '%d/%m/%Y' -%}
+        <p class="bp-form-error">{{ 'customer.cancelled_on' | t: date: cancelled_at }} — {{ order.cancel_reason_label }}</p>
+      {%- endif -%}
+    </header>
+    <div class="bp-account">
+      <div class="bp-card-box">
+        <div class="bp-table-wrap">
+          <table class="bp-table">
+            <thead>
+              <tr>
+                <th scope="col">{{ 'customer.product' | t }}</th>
+                <th scope="col">{{ 'customer.price' | t }}</th>
+                <th scope="col">{{ 'customer.quantity' | t }}</th>
+                <th scope="col">{{ 'customer.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for line_item in order.line_items -%}
+                <tr>
+                  <td>
+                    {{ line_item.title | escape }}
+                    {%- for property in line_item.properties -%}
+                      {%- assign first_char = property.first | slice: 0 -%}
+                      {%- if property.last != blank and first_char != '_' -%}
+                        <br><small>{{ property.first | escape }} :
+                          {%- if property.last contains '/uploads/' or property.last contains 'cdn.shopify.com' -%}
+                            <a href="{{ property.last }}" target="_blank" rel="noopener">{{ 'customer.view_image' | t }}</a>
+                          {%- else -%}
+                            {{ property.last | escape }}
+                          {%- endif -%}
+                        </small>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </td>
+                  <td>{{ line_item.final_price | money }}</td>
+                  <td>{{ line_item.quantity }}</td>
+                  <td>{{ line_item.final_line_price | money }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+            <tfoot>
+              <tr><td colspan="3">{{ 'customer.subtotal' | t }}</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+              {%- for shipping_method in order.shipping_methods -%}
+                <tr><td colspan="3">{{ 'customer.shipping' | t }} ({{ shipping_method.title | escape }})</td><td>{{ shipping_method.price | money }}</td></tr>
+              {%- endfor -%}
+              {%- for tax_line in order.tax_lines -%}
+                <tr><td colspan="3">{{ 'customer.tax' | t }} ({{ tax_line.title | escape }})</td><td>{{ tax_line.price | money }}</td></tr>
+              {%- endfor -%}
+              <tr><td colspan="3"><strong>{{ 'customer.total' | t }}</strong></td><td><strong>{{ order.total_net_amount | money }}</strong></td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="bp-card-box">
+        <h2 class="bp-h3">{{ 'customer.payment_status' | t }}</h2>
+        <p>{{ order.financial_status_label }}</p>
+        {%- if order.billing_address -%}
+          <h2 class="bp-h3">{{ 'customer.billing_address' | t }}</h2>
+          <p>{{ order.billing_address | format_address }}</p>
+        {%- endif -%}
+        {%- if order.shipping_address -%}
+          <h2 class="bp-h3">{{ 'customer.shipping_address' | t }}</h2>
+          <p>{{ order.shipping_address | format_address }}</p>
+          <p>{{ 'customer.fulfillment_status' | t }} : {{ order.fulfillment_status_label }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>

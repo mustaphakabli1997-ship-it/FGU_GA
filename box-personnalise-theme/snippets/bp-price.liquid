@@ -1,0 +1,37 @@
+{%- comment -%}
+  Price display.
+  Params: product (required), variant (optional: fixes the variant), size ('sm' | 'lg', optional)
+{%- endcomment -%}
+{%- liquid
+  assign target = variant
+  if target == blank
+    assign target = product.selected_or_first_available_variant
+  endif
+  assign price = target.price
+  assign compare = target.compare_at_price
+  assign show_from = false
+  if variant == blank and product.price_varies
+    assign show_from = true
+    assign price = product.price_min
+  endif
+  assign on_sale = false
+  if show_from == false and compare > price
+    assign on_sale = true
+  endif
+  assign price_money = price | money
+-%}
+<div class="bp-price{% if on_sale %} bp-price--sale{% endif %}{% if size != blank %} bp-price--{{ size }}{% endif %}" data-bp-price>
+  <span class="bp-visually-hidden">
+    {%- if on_sale -%}{{ 'products.sale_price' | t }}{%- else -%}{{ 'products.regular_price' | t }}{%- endif -%}
+  </span>
+  <span class="bp-price__current" data-bp-price-current>
+    {%- if show_from -%}
+      {{- 'products.from_price' | t: price: price_money -}}
+    {%- else -%}
+      {{- price_money -}}
+    {%- endif -%}
+  </span>
+  <s class="bp-price__compare" data-bp-price-compare{% unless on_sale %} hidden{% endunless %}>
+    {%- if on_sale -%}{{ compare | money }}{%- endif -%}
+  </s>
+</div>

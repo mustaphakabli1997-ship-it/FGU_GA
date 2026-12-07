@@ -1,0 +1,215 @@
+{%- liquid
+  assign home = routes.root_url
+  assign overlay = false
+  if template.name == 'index' and section.settings.transparent_home
+    assign overlay = true
+  endif
+  assign wa = settings.contact_whatsapp | remove: ' ' | remove: '+' | remove: '-' | remove: '.' | remove: '(' | remove: ')'
+  assign phone = settings.contact_phone | remove: ' ' | remove: '.' | remove: '-'
+-%}
+<header class="bp-header{% if overlay %} bp-header--overlay{% endif %}" data-bp-header>
+  <div class="bp-container bp-header__inner">
+    <a href="{{ home }}" class="bp-header__brand" aria-label="{{ shop.name | escape }} — {{ 'general.home' | t }}">
+      {%- render 'bp-logo', loading: 'eager', sizes: '160px' -%}
+      {%- if section.settings.show_wordmark -%}
+        <span class="bp-header__wordmark">{{ section.settings.wordmark | default: shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+
+    {%- if section.blocks.size > 0 -%}
+      <nav class="bp-header__nav" aria-label="{{ 'general.main_navigation' | t }}">
+        <ul class="bp-nav-list" role="list">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              if block.type == 'anchor'
+                assign link_url = home | append: '#' | append: block.settings.target
+              else
+                assign link_url = block.settings.url | default: home
+              endif
+            -%}
+            <li {{ block.shopify_attributes }}>
+              <a class="bp-nav-link" href="{{ link_url }}"{% if block.type == 'link' and block.settings.url == request.path %} aria-current="page"{% endif %}>
+                {{- block.settings.label | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="bp-header__actions">
+      {%- if section.settings.show_whatsapp and wa != blank -%}
+        <a class="bp-header__icon" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" aria-label="{{ 'social.whatsapp' | t }}">
+          {%- render 'bp-icon', icon: 'whatsapp', size: 20 -%}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a class="bp-btn bp-btn--primary bp-btn--sm bp-header__cta" href="{{ home }}#{{ section.settings.cta_target }}">
+          <span>{{ section.settings.cta_label | escape }}</span>
+          {%- render 'bp-icon', icon: 'arrow-right', size: 16 -%}
+        </a>
+      {%- endif -%}
+      <button
+        type="button"
+        class="bp-header__icon bp-burger"
+        data-bp-menu-toggle
+        aria-expanded="false"
+        aria-controls="BpMenu-{{ section.id }}"
+        aria-label="{{ 'general.open_menu' | t }}"
+        data-label-open="{{ 'general.open_menu' | t }}"
+        data-label-close="{{ 'general.close_menu' | t }}"
+      >
+        <span class="bp-burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bp-menu" id="BpMenu-{{ section.id }}" data-bp-menu>
+    <nav aria-label="{{ 'general.main_navigation' | t }}">
+      <ul class="bp-menu__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            if block.type == 'anchor'
+              assign link_url = home | append: '#' | append: block.settings.target
+            else
+              assign link_url = block.settings.url | default: home
+            endif
+          -%}
+          <li>
+            <a class="bp-menu__link" href="{{ link_url }}">
+              <span>{{ block.settings.label | escape }}</span>
+              {%- render 'bp-icon', icon: 'arrow-right', size: 22 -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="bp-menu__footer">
+      {%- if section.settings.cta_label != blank -%}
+        <a class="bp-btn bp-btn--primary bp-btn--lg bp-btn--block" href="{{ home }}#{{ section.settings.cta_target }}">
+          <span>{{ section.settings.cta_label | escape }}</span>
+          {%- render 'bp-icon', icon: 'arrow-right', size: 18 -%}
+        </a>
+      {%- endif -%}
+      <div class="bp-menu__contact">
+        {%- if wa != blank -%}
+          <a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{% render 'bp-icon', icon: 'whatsapp', size: 18 %}<span>{{ 'social.whatsapp' | t }}</span></a>
+        {%- endif -%}
+        {%- if phone != blank -%}
+          <a href="tel:{{ phone }}">{% render 'bp-icon', icon: 'phone', size: 18 %}<span>{{ settings.contact_phone | escape }}</span></a>
+        {%- endif -%}
+        {%- if settings.contact_email != blank -%}
+          <a href="mailto:{{ settings.contact_email | strip }}">{% render 'bp-icon', icon: 'mail', size: 18 %}<span>{{ settings.contact_email | escape }}</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "En-tête",
+  "class": "bp-header-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "transparent_home",
+      "label": "En-tête transparent au-dessus du hero (page d’accueil)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wordmark",
+      "label": "Afficher un nom à côté du logo",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "wordmark",
+      "label": "Nom affiché",
+      "default": "Box personnalisé"
+    },
+    {
+      "type": "header",
+      "content": "Bouton d’action"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texte du bouton",
+      "info": "Laissez vide pour masquer le bouton.",
+      "default": "Personnaliser"
+    },
+    {
+      "type": "select",
+      "id": "cta_target",
+      "label": "Destination du bouton",
+      "default": "modeles",
+      "options": [
+        { "value": "modeles", "label": "Nos modèles" },
+        { "value": "personnalisation", "label": "Atelier de personnalisation" },
+        { "value": "etapes", "label": "Comment ça marche" },
+        { "value": "fabrication", "label": "Fabrication sur mesure" },
+        { "value": "confiance", "label": "Qualité et confiance" },
+        { "value": "contact", "label": "Contact (pied de page)" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_whatsapp",
+      "label": "Afficher l’icône WhatsApp",
+      "info": "Numéro : Paramètres du thème › Contact et réseaux.",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "anchor",
+      "name": "Lien vers une section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Texte",
+          "default": "Nos modèles"
+        },
+        {
+          "type": "select",
+          "id": "target",
+          "label": "Section de la page d’accueil",
+          "default": "modeles",
+          "options": [
+            { "value": "modeles", "label": "Nos modèles" },
+            { "value": "personnalisation", "label": "Atelier de personnalisation" },
+            { "value": "etapes", "label": "Comment ça marche" },
+            { "value": "fabrication", "label": "Fabrication sur mesure" },
+            { "value": "confiance", "label": "Qualité et confiance" },
+            { "value": "contact", "label": "Contact (pied de page)" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Lien personnalisé",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Texte",
+          "default": "Contact"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Lien"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

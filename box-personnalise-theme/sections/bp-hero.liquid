@@ -1,0 +1,281 @@
+{%- liquid
+  assign media = section.settings.media_type
+  if media == 'image' and section.settings.image == blank
+    assign media = 'emblem'
+  endif
+  if media == 'video' and section.settings.video == blank
+    assign media = 'emblem'
+  endif
+  assign show_emblem = false
+  if media == 'emblem' or section.settings.show_emblem
+    assign show_emblem = true
+  endif
+  assign prep_days_label = 'general.prep_short' | t: count: settings.production_days
+  assign text = section.settings.text | replace: '[jours]', prep_days_label
+  assign overlay = section.settings.overlay | divided_by: 100.0
+  assign accent_class = 'bp-accent'
+  if section.settings.accent_color == 'cyan'
+    assign accent_class = 'bp-accent bp-accent--cyan'
+  elsif section.settings.accent_color == 'white'
+    assign accent_class = 'bp-accent bp-accent--white'
+  endif
+  assign target = section.settings.button_target | default: 'modeles'
+-%}
+<section
+  class="bp-hero bp-hero--{{ section.settings.height }} bp-hero--align-{{ section.settings.align }}{% if show_emblem %} bp-hero--emblem{% endif %} bp-hero--{{ media }}"
+  style="--hero-overlay: {{ overlay }};"
+>
+  <div class="bp-hero__bg" aria-hidden="true">
+    {%- case media -%}
+      {%- when 'image' -%}
+        <div class="bp-hero__media bp-hero__media--zoom{% if section.settings.image_mobile != blank %} bp-hero__media--has-mobile{% endif %}">
+          <div class="bp-hero__media bp-hero__media--desktop">
+            {{- section.settings.image | image_url: width: 2400 | image_tag:
+              widths: '750, 1100, 1500, 1800, 2400',
+              sizes: '100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: ''
+            -}}
+          </div>
+          {%- if section.settings.image_mobile != blank -%}
+            <div class="bp-hero__media bp-hero__media--mobile">
+              {{- section.settings.image_mobile | image_url: width: 1200 | image_tag:
+                widths: '480, 750, 1000, 1200',
+                sizes: '100vw',
+                loading: 'eager',
+                alt: ''
+              -}}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="bp-hero__shade"></div>
+      {%- when 'video' -%}
+        <div class="bp-hero__media bp-hero__media--zoom">
+          {{- section.settings.video | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            image_size: '1600x'
+          -}}
+        </div>
+        <div class="bp-hero__shade"></div>
+      {%- else -%}
+        <div class="bp-hero__nebula"></div>
+        <div class="bp-hero__stars"></div>
+    {%- endcase -%}
+    <div class="bp-hero__grain"></div>
+  </div>
+
+  <div class="bp-container">
+    <div class="bp-hero__inner">
+      {%- if show_emblem -%}
+        <div class="bp-hero__emblem" aria-hidden="true">
+          <div class="bp-hero__halo"></div>
+          {%- render 'bp-logo', loading: 'eager', sizes: '(min-width: 990px) 620px, 74vw' -%}
+        </div>
+      {%- endif -%}
+
+      <div class="bp-hero__content">
+        {%- if section.settings.kicker != blank -%}
+          <p class="bp-kicker bp-hero__kicker">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        <h1 class="bp-h1 bp-hero__title">
+          {%- if section.settings.heading != blank -%}
+            <span class="bp-hero__line"><span>{{ section.settings.heading | escape }}</span></span>
+          {%- endif -%}
+          {%- if section.settings.heading_accent != blank %}
+            <span class="bp-hero__line bp-hero__line--accent"><span class="{{ accent_class }}">{{ section.settings.heading_accent | escape }}</span></span>
+          {%- endif -%}
+        </h1>
+        {%- if text != blank -%}
+          <p class="bp-hero__text">{{ text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <div class="bp-hero__actions">
+            <a class="bp-btn bp-btn--primary bp-btn--lg" href="#{{ target }}">
+              <span>{{ section.settings.button_label | escape }}</span>
+              {%- render 'bp-icon', icon: 'arrow-down', size: 20 -%}
+            </a>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.show_facts -%}
+          <ul class="bp-hero__facts" role="list">
+            <li>{% render 'bp-icon', icon: 'clock', size: 16 %}<span>{{ 'general.prep_label' | t: count: settings.production_days }}</span></li>
+            <li>{% render 'bp-icon', icon: 'brush', size: 16 %}<span>{{ 'hero.fact_custom' | t }}</span></li>
+            <li>{% render 'bp-icon', icon: 'cash', size: 16 %}<span>{{ 'general.cod' | t }}</span></li>
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.show_scroll -%}
+    <a class="bp-hero__scroll" href="#{{ target }}" aria-label="{{ section.settings.button_label | default: section.settings.scroll_label | escape }}">
+      <span>{{ section.settings.scroll_label | escape }}</span>
+      <span class="bp-hero__scroll-line" aria-hidden="true"></span>
+    </a>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero cinématique",
+  "tag": "div",
+  "class": "bp-hero-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Visuel"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Type de visuel",
+      "default": "emblem",
+      "options": [
+        { "value": "emblem", "label": "Logo DMT animé (identité de marque)" },
+        { "value": "image", "label": "Image" },
+        { "value": "video", "label": "Vidéo" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (ordinateur)",
+      "info": "Format paysage, au moins 2400 px de large."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image (mobile, facultatif)",
+      "info": "Format portrait conseillé."
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Vidéo",
+      "info": "Vidéo hébergée sur Shopify, lue en boucle sans son."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_emblem",
+      "label": "Afficher aussi le logo DMT sur l’image ou la vidéo",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Assombrissement de l’image ou de la vidéo",
+      "default": 35
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Hauteur",
+      "default": "full",
+      "options": [
+        { "value": "full", "label": "Plein écran" },
+        { "value": "large", "label": "Grande" },
+        { "value": "medium", "label": "Moyenne" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignement du texte",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Gauche (logo à droite)" },
+        { "value": "center", "label": "Centré" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Texte"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Box personnalisé · Créations en bois"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre — ligne 1",
+      "default": "Votre idée."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Titre — ligne 2 (écriture pinceau)",
+      "default": "Notre savoir-faire."
+    },
+    {
+      "type": "select",
+      "id": "accent_color",
+      "label": "Couleur de la ligne 2",
+      "default": "pink",
+      "options": [
+        { "value": "pink", "label": "Rose néon" },
+        { "value": "cyan", "label": "Bleu électrique" },
+        { "value": "white", "label": "Blanc" }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte",
+      "default": "Des créations en bois personnalisées, réalisées selon vos envies et votre propre design."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texte du bouton",
+      "default": "Découvrir nos modèles"
+    },
+    {
+      "type": "select",
+      "id": "button_target",
+      "label": "Le bouton fait défiler jusqu’à",
+      "default": "modeles",
+      "options": [
+        { "value": "modeles", "label": "Nos modèles" },
+        { "value": "personnalisation", "label": "Atelier de personnalisation" },
+        { "value": "etapes", "label": "Comment ça marche" },
+        { "value": "fabrication", "label": "Fabrication sur mesure" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_facts",
+      "label": "Afficher délai, personnalisation et paiement à la livraison",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll",
+      "label": "Afficher l’indicateur de défilement",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "scroll_label",
+      "label": "Texte de l’indicateur",
+      "default": "Défiler"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero cinématique"
+    }
+  ]
+}
+{% endschema %}

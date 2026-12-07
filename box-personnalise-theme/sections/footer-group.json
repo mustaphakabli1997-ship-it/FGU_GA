@@ -1,0 +1,23 @@
+{
+  "type": "footer",
+  "name": "Groupe de pied de page",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "anchor": "contact",
+        "tagline": "Boîtes et créations en bois personnalisées, fabriquées sur mesure à partir de votre idée et de votre design.",
+        "show_cod": true,
+        "links_title": "La boutique",
+        "show_anchor_links": true,
+        "contact_title": "Contact",
+        "social_title": "Suivez-nous",
+        "wordmark": "Box personnalisé",
+        "show_policies": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

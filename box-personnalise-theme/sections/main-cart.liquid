@@ -1,0 +1,41 @@
+{%- comment -%}
+  NO CART. Orders are placed only with Codleform from each model's page
+  (cash on delivery). This template contains no cart items, no checkout
+  button and no payment: it explains the journey and sends visitors back
+  to the models.
+{%- endcomment -%}
+{%- assign target = routes.root_url | append: '#modeles' -%}
+<section class="bp-center-page bp-no-cart">
+  <div class="bp-center-page__inner">
+    {%- render 'bp-icon', icon: 'brush', size: 34 -%}
+    <h1 class="bp-h2">{{ 'cart.title' | t }}</h1>
+    <p class="bp-center-page__text">{{ 'cart.text' | t }}</p>
+    {%- if section.settings.auto_redirect -%}
+      <p class="bp-redirect-note" data-bp-redirect="{{ target }}" data-bp-redirect-delay="2500">{{ 'cart.redirecting' | t }}</p>
+    {%- endif -%}
+    <a class="bp-btn bp-btn--primary bp-btn--lg" href="{{ target }}">
+      <span>{{ 'general.all_models' | t }}</span>
+      {%- render 'bp-icon', icon: 'arrow-right', size: 18 -%}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Commande sans panier",
+  "tag": "div",
+  "class": "bp-main-cart-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Le panier est désactivé : chaque modèle se commande avec Codleform, paiement à la livraison."
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_redirect",
+      "label": "Rediriger automatiquement vers les modèles",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

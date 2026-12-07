@@ -1,0 +1,124 @@
+{%- liquid
+  assign anchor = section.settings.anchor | handle | default: 'confiance'
+  assign cols = section.blocks.size | at_least: 1 | at_most: 4
+-%}
+<section id="{{ anchor }}" class="bp-section bp-section--line bp-trust">
+  <div class="bp-container">
+    <div class="bp-section-head bp-section-head--center" data-bp-reveal>
+      {%- if section.settings.kicker != blank -%}
+        <p class="bp-kicker">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+      <h2 class="bp-h2">
+        {{- section.settings.heading | escape -}}
+        {%- if section.settings.heading_accent != blank %}
+          <span class="bp-accent">{{ section.settings.heading_accent | escape }}</span>
+        {%- endif -%}
+      </h2>
+      {%- if section.settings.text != blank -%}
+        <p class="bp-section-head__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="bp-trust__grid" role="list" style="--trust-cols: {{ cols }};">
+        {%- for block in section.blocks -%}
+          <li class="bp-trust__item" data-bp-reveal style="--bp-stagger: {{ forloop.index0 }};" {{ block.shopify_attributes }}>
+            <span class="bp-trust__icon">{% render 'bp-icon', icon: block.settings.icon, size: 24 %}</span>
+            <h3 class="bp-trust__title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.text != blank -%}
+              <p class="bp-trust__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Qualité et confiance",
+  "tag": "div",
+  "class": "bp-trust-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre",
+      "default": "confiance"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Nos engagements"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Qualité &"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Fin du titre (écriture pinceau)",
+      "default": "confiance"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte (facultatif)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Engagement",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icône",
+          "default": "wood",
+          "options": [
+            { "value": "wood", "label": "Bois" },
+            { "value": "finish", "label": "Finitions" },
+            { "value": "cash", "label": "Paiement à la livraison" },
+            { "value": "support", "label": "Accompagnement" },
+            { "value": "shield", "label": "Bouclier" },
+            { "value": "star", "label": "Étoile" },
+            { "value": "box", "label": "Boîte" },
+            { "value": "clock", "label": "Horloge" },
+            { "value": "check-circle", "label": "Validation" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "default": "Bois de qualité"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texte",
+          "default": "Des matériaux sélectionnés pour des créations solides et durables."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Qualité et confiance",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "wood", "title": "Bois de qualité", "text": "Des matériaux sélectionnés pour des créations solides et durables." } },
+        { "type": "item", "settings": { "icon": "finish", "title": "Finitions soignées", "text": "Chaque détail est travaillé avec soin pour un rendu net et élégant." } },
+        { "type": "item", "settings": { "icon": "cash", "title": "Paiement à la livraison", "text": "Vous réglez votre commande au moment de la réception." } },
+        { "type": "item", "settings": { "icon": "support", "title": "Accompagnement", "text": "Nous restons disponibles pour vous conseiller sur votre design." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

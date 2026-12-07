@@ -1,0 +1,33 @@
+{%- comment -%}
+  Brand logo.
+  - Default: the official DMT logo file shipped with the theme
+    (assets/logo-dmt.jpg, unmodified). CSS only frames the square area around
+    the emblem and blends the black background into the dark interface.
+  - If a logo is chosen in Theme settings › Logo et identité, it is used as is.
+  Params: loading ('eager' | 'lazy'), sizes (string), class (extra class)
+{%- endcomment -%}
+{%- assign logo_loading = loading | default: 'eager' -%}
+{%- assign logo_sizes = sizes | default: '180px' -%}
+{%- if settings.logo != blank -%}
+  <span class="bp-logo bp-logo--custom{% if settings.logo_blend %} bp-logo--blend{% endif %}{% if class != blank %} {{ class }}{% endif %}">
+    {{- settings.logo | image_url: width: 600 | image_tag:
+      class: 'bp-logo__img',
+      alt: shop.name,
+      widths: '120, 180, 240, 360, 480, 600',
+      sizes: logo_sizes,
+      loading: logo_loading
+    -}}
+  </span>
+{%- else -%}
+  <span class="bp-logo bp-logo--emblem{% if settings.logo_blend %} bp-logo--blend{% endif %}{% if class != blank %} {{ class }}{% endif %}">
+    <img
+      class="bp-logo__img"
+      src="{{ 'logo-dmt.jpg' | asset_url }}"
+      alt="{{ shop.name | escape }}"
+      width="724"
+      height="1080"
+      loading="{{ logo_loading }}"
+      decoding="async"
+    >
+  </span>
+{%- endif -%}

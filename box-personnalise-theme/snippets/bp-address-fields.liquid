@@ -1,0 +1,55 @@
+{%- comment -%} Params: form (customer_address form object), prefix (unique id part) {%- endcomment -%}
+{%- if form.errors -%}<div class="bp-form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+<div class="bp-field">
+  <label class="bp-field__label" for="AddrFirst-{{ prefix }}">{{ 'customer.first_name' | t }}</label>
+  <input class="bp-field__input" id="AddrFirst-{{ prefix }}" type="text" name="address[first_name]" value="{{ form.first_name | escape }}" autocomplete="given-name">
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="AddrLast-{{ prefix }}">{{ 'customer.last_name' | t }}</label>
+  <input class="bp-field__input" id="AddrLast-{{ prefix }}" type="text" name="address[last_name]" value="{{ form.last_name | escape }}" autocomplete="family-name">
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="AddrCompany-{{ prefix }}">{{ 'customer.company' | t }}</label>
+  <input class="bp-field__input" id="AddrCompany-{{ prefix }}" type="text" name="address[company]" value="{{ form.company | escape }}" autocomplete="organization">
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="Addr1-{{ prefix }}">{{ 'customer.address1' | t }}</label>
+  <input class="bp-field__input" id="Addr1-{{ prefix }}" type="text" name="address[address1]" value="{{ form.address1 | escape }}" autocomplete="address-line1">
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="Addr2-{{ prefix }}">{{ 'customer.address2' | t }}</label>
+  <input class="bp-field__input" id="Addr2-{{ prefix }}" type="text" name="address[address2]" value="{{ form.address2 | escape }}" autocomplete="address-line2">
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="AddrCity-{{ prefix }}">{{ 'customer.city' | t }}</label>
+  <input class="bp-field__input" id="AddrCity-{{ prefix }}" type="text" name="address[city]" value="{{ form.city | escape }}" autocomplete="address-level2">
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="AddrCountry-{{ prefix }}">{{ 'customer.country' | t }}</label>
+  <select class="bp-select" id="AddrCountry-{{ prefix }}" name="address[country]" autocomplete="country" data-default="{{ form.country | default: 'Algeria' | escape }}">
+    {{ all_country_option_tags }}
+  </select>
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="AddrProvince-{{ prefix }}">{{ 'customer.province' | t }}</label>
+  <input class="bp-field__input" id="AddrProvince-{{ prefix }}" type="text" name="address[province]" value="{{ form.province | escape }}" autocomplete="address-level1">
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="AddrZip-{{ prefix }}">{{ 'customer.zip' | t }}</label>
+  <input class="bp-field__input" id="AddrZip-{{ prefix }}" type="text" name="address[zip]" value="{{ form.zip | escape }}" autocomplete="postal-code">
+</div>
+<div class="bp-field">
+  <label class="bp-field__label" for="AddrPhone-{{ prefix }}">{{ 'customer.phone' | t }}</label>
+  <input class="bp-field__input" id="AddrPhone-{{ prefix }}" type="tel" name="address[phone]" value="{{ form.phone | escape }}" autocomplete="tel">
+</div>
+<label class="bp-checkbox">
+  {{ form.set_as_default_checkbox }}
+  <span>{{ 'customer.set_default' | t }}</span>
+</label>
+<button type="submit" class="bp-btn bp-btn--primary">{{ 'customer.save' | t }}</button>
+<script>
+  (function () {
+    var select = document.getElementById('AddrCountry-{{ prefix }}');
+    if (select && select.getAttribute('data-default')) select.value = select.getAttribute('data-default');
+  })();
+</script>

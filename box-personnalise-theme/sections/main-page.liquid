@@ -1,0 +1,28 @@
+<section class="bp-section bp-page">
+  <div class="bp-container bp-container--narrow">
+    <header class="bp-page-head">
+      {%- if section.settings.kicker != blank -%}
+        <p class="bp-kicker">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+      <h1 class="bp-h2 bp-page-head__title">{{ page.title | escape }}</h1>
+    </header>
+    <div class="bp-page-body bp-rte">
+      {{- page.content -}}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contenu de la page",
+  "tag": "div",
+  "class": "bp-main-page-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre (facultatif)"
+    }
+  ]
+}
+{% endschema %}

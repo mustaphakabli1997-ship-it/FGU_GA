@@ -1,0 +1,40 @@
+<article class="bp-section bp-article">
+  <div class="bp-container bp-container--narrow">
+    <header class="bp-page-head">
+      <a class="bp-text-link" href="{{ blog.url }}">
+        {%- render 'bp-icon', icon: 'chevron-left', size: 16 -%}
+        <span>{{ 'blogs.back' | t }}</span>
+      </a>
+      <h1 class="bp-h2 bp-page-head__title">{{ article.title | escape }}</h1>
+      <p class="bp-page-head__meta">{{ article.published_at | time_tag: format: 'date' }}</p>
+    </header>
+    {%- if article.image -%}
+      <div class="bp-article__image">
+        {{- article.image | image_url: width: 1600 | image_tag:
+          widths: '600, 900, 1200, 1600',
+          sizes: '(min-width: 990px) 860px, 100vw',
+          fetchpriority: 'high',
+          alt: article.image.alt | default: article.title
+        -}}
+      </div>
+    {%- endif -%}
+    <div class="bp-page-body bp-rte">
+      {{- article.content -}}
+    </div>
+    <footer class="bp-article__footer">
+      <a class="bp-btn bp-btn--secondary" href="{{ routes.root_url }}#modeles">
+        <span>{{ 'general.all_models' | t }}</span>
+        {%- render 'bp-icon', icon: 'arrow-right', size: 18 -%}
+      </a>
+    </footer>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "div",
+  "class": "bp-main-article-section",
+  "settings": []
+}
+{% endschema %}

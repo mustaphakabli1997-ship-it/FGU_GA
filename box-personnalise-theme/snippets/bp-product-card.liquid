@@ -1,0 +1,137 @@
+{%- comment -%}
+  Product card for the unified product grid.
+  Params:
+    product        (required)
+    ratio          'portrait' | 'square' | 'landscape' (default portrait)
+    show_secondary show the 2nd image on hover (boolean)
+    show_desc      show the short description (boolean)
+    show_prep      show the "Préparation : X jours" label (boolean)
+    cta_label      CTA text (default: products.customize)
+    badge_label    customization badge text (default: products.customizable)
+    eager          load the image eagerly (first cards)
+    index          position in the grid (for animation stagger)
+{%- endcomment -%}
+{%- liquid
+  assign card_variant = product.selected_or_first_available_variant
+  assign card_image = product.featured_media.preview_image
+  assign card_image_2 = product.media[1].preview_image
+
+  assign short_desc = product.metafields.custom.short_description | metafield_text
+  if short_desc == blank
+    assign short_desc = product.metafields.custom.description_courte | metafield_text
+  endif
+  if short_desc == blank
+    assign short_desc = product.description | replace: '</p>', ' </p>' | newline_to_br | replace: '<br />', ' ' | replace: '<br>', ' ' | strip_html | strip_newlines | truncatewords: 22, '…'
+  endif
+  assign short_desc = short_desc | strip
+
+  assign label_cta = cta_label
+  if cta_label == blank
+    assign label_cta = 'products.customize' | t
+  endif
+  assign label_badge = badge_label
+  if badge_label == blank
+    assign label_badge = 'products.customizable' | t
+  endif
+
+  assign img_loading = 'lazy'
+  if eager
+    assign img_loading = 'eager'
+  endif
+
+  assign ratio_class = 'bp-ratio--portrait'
+  if ratio == 'square'
+    assign ratio_class = 'bp-ratio--square'
+  elsif ratio == 'landscape'
+    assign ratio_class = 'bp-ratio--landscape'
+  endif
+
+  assign on_sale = false
+  if card_variant.compare_at_price > card_variant.price
+    assign on_sale = true
+  endif
+
+  assign order_url = product.url
+  assign stagger = index | default: 0 | modulo: 4
+-%}
+<article
+  class="bp-card{% unless product.available %} bp-card--soldout{% endunless %}"
+  data-bp-card
+  data-handle="{{ product.handle }}"
+  data-bp-reveal
+  style="--bp-stagger: {{ stagger }};"
+>
+  <div class="bp-card__media {{ ratio_class }}">
+    <a
+      href="{{ order_url }}"
+      class="bp-card__media-link"
+      data-bp-open="{{ product.handle }}"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      {%- if card_image -%}
+        {{- card_image | image_url: width: 900 | image_tag:
+          class: 'bp-card__img bp-card__img--main',
+          widths: '280, 360, 480, 600, 720, 900',
+          sizes: '(min-width: 1200px) 400px, (min-width: 750px) 45vw, 50vw',
+          loading: img_loading,
+          alt: product.featured_media.alt | default: product.title
+        -}}
+        {%- if show_secondary and card_image_2 -%}
+          {{- card_image_2 | image_url: width: 900 | image_tag:
+            class: 'bp-card__img bp-card__img--alt',
+            widths: '280, 360, 480, 600, 720, 900',
+            sizes: '(min-width: 1200px) 400px, (min-width: 750px) 45vw, 50vw',
+            loading: 'lazy',
+            alt: ''
+          -}}
+        {%- endif -%}
+      {%- else -%}
+        {{- 'product-1' | placeholder_svg_tag: 'bp-card__img bp-placeholder' -}}
+      {%- endif -%}
+    </a>
+    <span class="bp-badge bp-badge--custom">
+      {%- render 'bp-icon', icon: 'brush', size: 14 -%}
+      <span>{{ label_badge | escape }}</span>
+    </span>
+    {%- if on_sale and product.available -%}
+      <span class="bp-badge bp-badge--sale">{{ 'products.sale' | t }}</span>
+    {%- endif -%}
+    {%- unless product.available -%}
+      <span class="bp-badge bp-badge--soldout">{{ 'products.sold_out' | t }}</span>
+    {%- endunless -%}
+  </div>
+
+  <div class="bp-card__body">
+    <h3 class="bp-card__title">
+      <a href="{{ order_url }}" data-bp-open="{{ product.handle }}">{{ product.title | escape }}</a>
+    </h3>
+    {%- render 'bp-price', product: product, size: 'sm' -%}
+    {%- if show_desc and short_desc != blank -%}
+      <p class="bp-card__desc">{{ short_desc | escape }}</p>
+    {%- endif -%}
+    {%- if show_prep -%}
+      <p class="bp-card__prep">
+        {%- render 'bp-icon', icon: 'clock', size: 15 -%}
+        <span>{{ 'general.prep_label' | t: count: settings.production_days }}</span>
+      </p>
+    {%- endif -%}
+    <div class="bp-card__actions">
+      {%- if product.available -%}
+        <a
+          href="{{ order_url }}"
+          class="bp-btn bp-btn--primary bp-btn--block bp-card__cta"
+          data-bp-open="{{ product.handle }}"
+          aria-label="{{ 'products.customize_aria' | t: title: product.title | escape }}"
+        >
+          <span>{{ label_cta | escape }}</span>
+          {%- render 'bp-icon', icon: 'arrow-right', size: 18 -%}
+        </a>
+      {%- else -%}
+        <span class="bp-btn bp-btn--ghost bp-btn--block bp-card__cta is-disabled" aria-disabled="true">{{ 'products.sold_out' | t }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- render 'bp-product-json', product: product, desc: short_desc -%}
+</article>

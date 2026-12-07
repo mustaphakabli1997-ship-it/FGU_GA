@@ -1,0 +1,156 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_black }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'bp-favicon.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'bp-favicon.png' | asset_url }}">
+    {%- endif -%}
+
+    {{ 'archivo-latin-wdth-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+
+    {%- render 'bp-meta-tags' -%}
+
+    {%- style -%}
+      @font-face {
+        font-family: 'Archivo BP';
+        src: url({{ 'archivo-latin-wdth-normal.woff2' | asset_url }}) format('woff2-variations'),
+             url({{ 'archivo-latin-wdth-normal.woff2' | asset_url }}) format('woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Kaushan BP';
+        src: url({{ 'kaushan-script-latin-400.woff2' | asset_url }}) format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    {%- endstyle -%}
+
+    {%- render 'bp-css-variables' -%}
+
+    {{ 'bp-theme.css' | asset_url | stylesheet_tag }}
+
+    {%- if settings.animations -%}
+      {%- style -%}
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition { navigation: auto; }
+        }
+      {%- endstyle -%}
+    {%- endif -%}
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.className = root.className.replace('no-js', 'js');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if ({{ settings.animations | json }} && !reduce) {
+          root.classList.add('bp-anim');
+          /* Safety net: never leave content hidden if the theme script cannot run. */
+          window.setTimeout(function () {
+            if (!window.BP || !window.BP.themeReady) root.classList.remove('bp-anim');
+          }, 4000);
+        }
+      })();
+      window.BP = {
+        designMode: {{ request.design_mode | json }},
+        template: {{ template.name | json }},
+        animations: {{ settings.animations | json }},
+        cartCount: {{ cart.item_count | json }},
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }}
+        },
+        custom: {
+          days: {{ settings.production_days | json }},
+          uploadRequired: {{ settings.upload_required | json }},
+          maxMb: {{ settings.upload_max_mb | json }},
+          notesMax: {{ settings.notes_max | json }},
+          autoClick: {{ settings.cod_autoclick | json }},
+          triggerSelector: {{ settings.cod_trigger_selector | default: '[data-bp-order-button]' | json }},
+          designInUrl: {{ settings.cod_design_in_url | json }},
+          noteSelector: {{ settings.cod_note_selector | strip | json }},
+          propImage: {{ 'customizer.property_image' | t | json }},
+          propNotes: {{ 'customizer.property_notes' | t | json }}
+        },
+        strings: {
+          uploading: {{ 'customizer.uploading' | t: percent: '%{percent}' | json }},
+          verifying: {{ 'customizer.verifying' | t | json }},
+          uploaded: {{ 'customizer.uploaded' | t | json }},
+          removed: {{ 'customizer.removed' | t | json }},
+          errorType: {{ 'customizer.error_type' | t | json }},
+          errorSize: {{ 'customizer.error_size' | t: size: '%{size}', max: '%{max}' | json }},
+          errorNetwork: {{ 'customizer.error_network' | t | json }},
+          errorServer: {{ 'customizer.error_server' | t | json }},
+          errorTooLarge: {{ 'customizer.error_too_large' | t | json }},
+          errorRequired: {{ 'customizer.error_required' | t | json }},
+          errorBusy: {{ 'customizer.error_busy' | t | json }},
+          errorUnavailable: {{ 'customizer.error_unavailable' | t | json }},
+          errorRestore: {{ 'customizer.error_restore' | t | json }},
+          notesCount: {{ 'customizer.notes_count' | t: count: '%{count}', max: '%{max}' | json }},
+          restored: {{ 'customizer.restored' | t | json }},
+          opening: {{ 'customizer.opening' | t | json }},
+          formSlow: {{ 'customizer.form_slow' | t | json }},
+          summaryModel: {{ 'customizer.summary_model' | t | json }},
+          summaryImage: {{ 'customizer.summary_image' | t | json }},
+          summaryNotes: {{ 'customizer.summary_notes' | t | json }},
+          soldOut: {{ 'products.sold_out' | t | json }},
+          variantUnavailable: {{ 'customizer.variant_unavailable' | t | json }},
+          imageN: {{ 'products.image_n' | t: number: '%{number}' | json }},
+          optionsLegend: {{ 'products.options_legend' | t: option: '%{option}' | json }},
+          designModeNotice: {{ 'general.design_mode_notice' | t | json }},
+          loading: {{ 'general.loading' | t | json }}
+        }
+      };
+      /* Order guard, registered before any app script:
+         - no native submission of the product form (no cart, no checkout);
+         - lets assets/bp-customizer.js block the order form while the
+           reference image is missing or still uploading. */
+      window.addEventListener('click', function (event) {
+        var bp = window.BP;
+        if (bp && bp.gateClick) bp.gateClick(event);
+      }, true);
+      window.addEventListener('submit', function (event) {
+        var bp = window.BP;
+        if (bp && bp.gateSubmit) bp.gateSubmit(event);
+      }, true);
+      window.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!form || !form.matches || !form.matches('form[action*="/cart/add"]')) return;
+        var handled = event.defaultPrevented;
+        event.preventDefault();
+        var bp = window.BP;
+        if (bp && bp.onProductSubmit) bp.onProductSubmit(event, handled);
+      });
+    </script>
+    <script src="{{ 'bp-theme.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'bp-customizer.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="bp-body template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}">
+    <a class="bp-skip-link" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="bp-main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+  </body>
+</html>

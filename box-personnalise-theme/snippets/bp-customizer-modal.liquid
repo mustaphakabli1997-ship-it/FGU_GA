@@ -1,0 +1,70 @@
+{%- comment -%}
+  Product-specific customization window, opened by the "Personnaliser ce modèle"
+  buttons of the product cards. A single dialog per section, filled by
+  assets/bp-customizer.js from the card's product data.
+  Params: id_prefix (required)
+  No cart, no checkout: "Commander ce modèle" leads to the product page, where
+  the order is placed exclusively with the Codleform order form.
+{%- endcomment -%}
+{%- liquid
+  assign prefix = id_prefix | default: 'bp'
+  assign fields_prefix = prefix | append: '-m'
+-%}
+<dialog class="bp-modal" id="{{ prefix }}-modal" data-bp-modal aria-labelledby="{{ prefix }}-modal-title">
+  <div class="bp-modal__panel">
+    <button type="button" class="bp-modal__close" data-bp-modal-close aria-label="{{ 'general.close' | t }}">
+      {%- render 'bp-icon', icon: 'close', size: 22 -%}
+    </button>
+
+    <div class="bp-modal__grid">
+      <div class="bp-modal__media">
+        <div class="bp-modal__stage" data-bp-stage>
+          <img class="bp-modal__stage-img" data-bp-stage-img alt="" width="1200" height="1200" decoding="async">
+        </div>
+        <div class="bp-modal__thumbs" data-bp-thumbs></div>
+      </div>
+
+      <div class="bp-modal__content">
+        <div class="bp-modal__scroll">
+          <p class="bp-kicker">{{ settings.custom_title | escape }}</p>
+          <h2 class="bp-modal__title" id="{{ prefix }}-modal-title" data-bp-panel-title></h2>
+          <div class="bp-price bp-price--lg" data-bp-price>
+            <span class="bp-price__current" data-bp-price-current></span>
+            <s class="bp-price__compare" data-bp-price-compare hidden></s>
+          </div>
+          <p class="bp-prep-label">
+            {%- render 'bp-icon', icon: 'clock', size: 16 -%}
+            <span>{{ 'general.prep_label' | t: count: settings.production_days }}</span>
+          </p>
+          <p class="bp-modal__desc" data-bp-panel-desc hidden></p>
+
+          <div class="bp-options" data-bp-options></div>
+
+          {%- render 'bp-customizer-fields',
+            id_prefix: fields_prefix,
+            context: 'modal',
+            required: settings.upload_required,
+            show_title: false
+          -%}
+
+          {%- render 'bp-prep-notice', compact: true -%}
+        </div>
+
+        <div class="bp-modal__footer">
+          <p class="bp-form-error" data-bp-panel-error role="alert" hidden></p>
+          <button type="button" class="bp-btn bp-btn--primary bp-btn--block bp-btn--lg" data-bp-continue>
+            <span data-bp-continue-label>{{ settings.continue_label | escape }}</span>
+            {%- render 'bp-icon', icon: 'arrow-right', size: 20 -%}
+          </button>
+          {%- if settings.continue_note != blank -%}
+            <p class="bp-modal__note">
+              {%- render 'bp-icon', icon: 'cash', size: 16 -%}
+              <span>{{ settings.continue_note | escape }}</span>
+            </p>
+          {%- endif -%}
+          <a class="bp-modal__link" href="#" data-bp-panel-link>{{ 'customizer.view_product' | t }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

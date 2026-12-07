@@ -1,0 +1,103 @@
+{
+  "type": "header",
+  "name": "Groupe d’en-tête",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg-custom": {
+          "type": "message",
+          "settings": {
+            "icon": "brush",
+            "text": "Fabrication sur mesure",
+            "link": ""
+          }
+        },
+        "msg-prep": {
+          "type": "message",
+          "settings": {
+            "icon": "clock",
+            "text": "Préparation : [jours]",
+            "link": ""
+          }
+        },
+        "msg-cod": {
+          "type": "message",
+          "settings": {
+            "icon": "cash",
+            "text": "Paiement à la livraison",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "msg-custom",
+        "msg-prep",
+        "msg-cod"
+      ],
+      "settings": {
+        "marquee": true,
+        "speed": 30
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "nav-models": {
+          "type": "anchor",
+          "settings": {
+            "label": "Nos modèles",
+            "target": "modeles"
+          }
+        },
+        "nav-atelier": {
+          "type": "anchor",
+          "settings": {
+            "label": "Personnalisation",
+            "target": "personnalisation"
+          }
+        },
+        "nav-steps": {
+          "type": "anchor",
+          "settings": {
+            "label": "Comment ça marche",
+            "target": "etapes"
+          }
+        },
+        "nav-production": {
+          "type": "anchor",
+          "settings": {
+            "label": "Fabrication",
+            "target": "fabrication"
+          }
+        },
+        "nav-contact": {
+          "type": "anchor",
+          "settings": {
+            "label": "Contact",
+            "target": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "nav-models",
+        "nav-atelier",
+        "nav-steps",
+        "nav-production",
+        "nav-contact"
+      ],
+      "settings": {
+        "transparent_home": true,
+        "show_wordmark": false,
+        "wordmark": "Box personnalisé",
+        "cta_label": "Personnaliser",
+        "cta_target": "modeles",
+        "show_whatsapp": true
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

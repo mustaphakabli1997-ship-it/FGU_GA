@@ -1,0 +1,192 @@
+{%- liquid
+  assign home = routes.root_url
+  assign wa = settings.contact_whatsapp | remove: ' ' | remove: '+' | remove: '-' | remove: '.' | remove: '(' | remove: ')'
+  assign phone = settings.contact_phone | remove: ' ' | remove: '.' | remove: '-'
+  assign has_contact = false
+  if wa != blank or phone != blank or settings.contact_email != blank
+    assign has_contact = true
+  endif
+  assign has_social = false
+  if settings.social_instagram != blank or settings.social_facebook != blank or settings.social_tiktok != blank
+    assign has_social = true
+  endif
+  assign anchor = section.settings.anchor | handle | default: 'contact'
+-%}
+<footer id="{{ anchor }}" class="bp-footer">
+  <div class="bp-container">
+    <div class="bp-footer__grid">
+      <div class="bp-footer__brand" data-bp-reveal>
+        <a href="{{ home }}" aria-label="{{ shop.name | escape }} — {{ 'general.home' | t }}">
+          {%- render 'bp-logo', loading: 'lazy', sizes: '120px' -%}
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="bp-footer__tagline">{{ section.settings.tagline | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.show_cod -%}
+          <p class="bp-footer__cod">{% render 'bp-icon', icon: 'cash', size: 16 %}<span>{{ 'general.cod' | t }}</span></p>
+        {%- endif -%}
+      </div>
+
+      <div data-bp-reveal style="--bp-stagger: 1;">
+        <p class="bp-footer__title">{{ section.settings.links_title | escape }}</p>
+        <ul class="bp-footer__list" role="list">
+          {%- if section.settings.show_anchor_links -%}
+            <li><a class="bp-footer__link" href="{{ home }}#modeles">{{ 'footer.models' | t }}</a></li>
+            <li><a class="bp-footer__link" href="{{ home }}#personnalisation">{{ 'footer.customize' | t }}</a></li>
+            <li><a class="bp-footer__link" href="{{ home }}#fabrication">{{ 'footer.production' | t }}</a></li>
+          {%- endif -%}
+          {%- for link in section.settings.menu.links -%}
+            <li><a class="bp-footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      {%- if has_contact or request.design_mode -%}
+      <div data-bp-reveal style="--bp-stagger: 2;">
+        <p class="bp-footer__title">{{ section.settings.contact_title | escape }}</p>
+        {%- if has_contact -%}
+          <ul class="bp-footer__list" role="list">
+            {%- if wa != blank -%}
+              <li><a class="bp-footer__link" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{% render 'bp-icon', icon: 'whatsapp', size: 18 %}<span>{{ 'social.whatsapp' | t }}</span></a></li>
+            {%- endif -%}
+            {%- if phone != blank -%}
+              <li><a class="bp-footer__link" href="tel:{{ phone }}">{% render 'bp-icon', icon: 'phone', size: 18 %}<span>{{ settings.contact_phone | escape }}</span></a></li>
+            {%- endif -%}
+            {%- if settings.contact_email != blank -%}
+              <li><a class="bp-footer__link" href="mailto:{{ settings.contact_email | strip }}">{% render 'bp-icon', icon: 'mail', size: 18 %}<span>{{ settings.contact_email | escape }}</span></a></li>
+            {%- endif -%}
+          </ul>
+        {%- elsif request.design_mode -%}
+          <p class="bp-editor-note">{{ 'footer.contact_missing' | t }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- endif -%}
+
+      {%- if has_social or request.design_mode -%}
+      <div data-bp-reveal style="--bp-stagger: 3;">
+        <p class="bp-footer__title">{{ section.settings.social_title | escape }}</p>
+        {%- if has_social -%}
+          <ul class="bp-footer__social" role="list">
+            {%- if settings.social_instagram != blank -%}
+              <li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="{{ 'social.instagram' | t }}">{% render 'bp-icon', icon: 'instagram', size: 20 %}</a></li>
+            {%- endif -%}
+            {%- if settings.social_facebook != blank -%}
+              <li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="{{ 'social.facebook' | t }}">{% render 'bp-icon', icon: 'facebook', size: 20 %}</a></li>
+            {%- endif -%}
+            {%- if settings.social_tiktok != blank -%}
+              <li><a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="{{ 'social.tiktok' | t }}">{% render 'bp-icon', icon: 'tiktok', size: 20 %}</a></li>
+            {%- endif -%}
+          </ul>
+        {%- elsif request.design_mode -%}
+          <p class="bp-editor-note">{{ 'footer.social_missing' | t }}</p>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.wordmark != blank -%}
+      <svg class="bp-footer__wordmark" viewBox="0 0 1000 124" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <text x="500" y="110" text-anchor="middle" font-size="112" textLength="990" lengthAdjust="spacingAndGlyphs">{{ section.settings.wordmark | upcase | escape }}</text>
+      </svg>
+    {%- endif -%}
+
+    <div class="bp-footer__bottom">
+      {%- assign current_year = 'now' | date: '%Y' -%}
+      <p>{{ 'general.copyright' | t: year: current_year, shop: shop.name }}</p>
+      {%- if section.settings.show_policies and shop.policies.size > 0 -%}
+        <ul class="bp-footer__policies" role="list" aria-label="{{ 'general.policies' | t }}">
+          {%- for policy in shop.policies -%}
+            <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pied de page",
+  "class": "bp-footer-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre du pied de page",
+      "info": "Utilisée par les liens « Contact ».",
+      "default": "contact"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Texte de présentation",
+      "default": "Boîtes et créations en bois personnalisées, fabriquées sur mesure à partir de votre idée et de votre design."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cod",
+      "label": "Afficher « Paiement à la livraison »",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colonnes"
+    },
+    {
+      "type": "text",
+      "id": "links_title",
+      "label": "Titre des liens",
+      "default": "La boutique"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_anchor_links",
+      "label": "Liens vers les sections de l’accueil",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu de liens supplémentaire",
+      "info": "Facultatif : pages d’informations (livraison, conditions…)."
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Titre du contact",
+      "default": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "social_title",
+      "label": "Titre des réseaux",
+      "default": "Suivez-nous"
+    },
+    {
+      "type": "paragraph",
+      "content": "Coordonnées et réseaux sociaux : Paramètres du thème › Contact et réseaux."
+    },
+    {
+      "type": "header",
+      "content": "Bas de page"
+    },
+    {
+      "type": "text",
+      "id": "wordmark",
+      "label": "Grand texte décoratif",
+      "info": "Laissez vide pour le masquer.",
+      "default": "Box personnalisé"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Afficher les liens des politiques de la boutique",
+      "default": true
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

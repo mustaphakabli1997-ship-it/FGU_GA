@@ -1,0 +1,127 @@
+{%- comment -%}
+  Customization interface: reference image upload (real upload, see
+  assets/bp-customizer.js) + optional instructions.
+  Params:
+    id_prefix   unique prefix for ids (required)
+    context     'page' (inside the product form) | 'modal' | 'inline'
+    required    true when a reference image is mandatory
+    show_title  show the "Personnalisez votre modèle" title
+    handle      product handle (product page only)
+  On the product page the values are written in the product form as
+  line item properties: properties[Image de référence] and properties[Instructions].
+{%- endcomment -%}
+{%- liquid
+  assign prefix = id_prefix | default: 'bp'
+  assign prop_image = 'customizer.property_image' | t
+  assign prop_notes = 'customizer.property_notes' | t
+  assign notes_max = settings.notes_max | default: 600
+-%}
+<div
+  class="bp-customizer"
+  data-bp-customizer
+  data-context="{{ context | default: 'page' }}"
+  data-required="{{ required | default: false }}"
+  {% if handle != blank %}data-handle="{{ handle }}"{% endif %}
+>
+  {%- if show_title -%}
+    <div class="bp-customizer__head">
+      <span class="bp-customizer__icon">{% render 'bp-icon', icon: 'brush', size: 20 %}</span>
+      <h3 class="bp-customizer__title">{{ settings.custom_title | escape }}</h3>
+    </div>
+  {%- endif -%}
+
+  <div class="bp-upload" data-bp-upload data-state="empty">
+    <div class="bp-upload__intro">
+      <p class="bp-upload__label" id="{{ prefix }}-upload-label">
+        {{ settings.upload_label | escape }}
+        {%- if required -%}
+          <span class="bp-upload__req" aria-hidden="true">*</span>
+          <span class="bp-visually-hidden">({{ 'customizer.required' | t }})</span>
+        {%- endif -%}
+      </p>
+      {%- if settings.upload_help != blank -%}
+        <p class="bp-upload__help" id="{{ prefix }}-upload-help">{{ settings.upload_help | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="bp-upload__zone" data-bp-dropzone>
+      <input
+        type="file"
+        id="{{ prefix }}-file"
+        class="bp-upload__input"
+        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+        aria-labelledby="{{ prefix }}-upload-label"
+        aria-describedby="{{ prefix }}-upload-help {{ prefix }}-upload-formats"
+        data-bp-file
+      >
+      <div class="bp-upload__empty" data-bp-empty>
+        <span class="bp-upload__glyph" aria-hidden="true">{% render 'bp-icon', icon: 'upload', size: 26 %}</span>
+        <label class="bp-btn bp-btn--secondary bp-upload__choose" for="{{ prefix }}-file">
+          {%- render 'bp-icon', icon: 'image', size: 18 -%}
+          <span>{{ settings.upload_button | escape }}</span>
+        </label>
+        <span class="bp-upload__or">{{ 'customizer.or_drop' | t }}</span>
+        <span class="bp-upload__formats" id="{{ prefix }}-upload-formats">{{ 'customizer.formats' | t: size: settings.upload_max_mb }}</span>
+      </div>
+
+      <figure class="bp-upload__preview" data-bp-preview hidden>
+        <div class="bp-upload__frame">
+          <img class="bp-upload__img" data-bp-preview-img alt="{{ 'customizer.preview_alt' | t }}" width="480" height="480" decoding="async">
+          <div class="bp-upload__progress" data-bp-progress aria-hidden="true"><span data-bp-progress-bar></span></div>
+          <span class="bp-upload__ok" aria-hidden="true">{% render 'bp-icon', icon: 'check', size: 18 %}</span>
+        </div>
+        <figcaption class="bp-upload__meta">
+          <span class="bp-upload__status" data-bp-status role="status" aria-live="polite"></span>
+          <span class="bp-upload__file" data-bp-file-name></span>
+          <span class="bp-upload__actions">
+            <button type="button" class="bp-link-btn" data-bp-replace>
+              {%- render 'bp-icon', icon: 'refresh', size: 16 -%}
+              <span>{{ 'customizer.replace' | t }}</span>
+            </button>
+            <button type="button" class="bp-link-btn" data-bp-retry hidden>
+              {%- render 'bp-icon', icon: 'refresh', size: 16 -%}
+              <span>{{ 'customizer.retry' | t }}</span>
+            </button>
+            <button type="button" class="bp-link-btn bp-link-btn--danger" data-bp-remove>
+              {%- render 'bp-icon', icon: 'trash', size: 16 -%}
+              <span>{{ 'customizer.remove' | t }}</span>
+            </button>
+          </span>
+        </figcaption>
+      </figure>
+
+      <div class="bp-upload__drop-hint" aria-hidden="true">
+        {%- render 'bp-icon', icon: 'upload', size: 30 -%}
+        <span>{{ 'customizer.drop_here' | t }}</span>
+      </div>
+    </div>
+
+    <p class="bp-upload__error" data-bp-error role="alert" hidden>
+      {%- render 'bp-icon', icon: 'alert', size: 18 -%}
+      <span data-bp-error-text></span>
+    </p>
+  </div>
+
+  <div class="bp-field bp-customizer__notes">
+    <label class="bp-field__label" for="{{ prefix }}-notes">{{ settings.notes_label | escape }}</label>
+    <textarea
+      id="{{ prefix }}-notes"
+      class="bp-field__input bp-field__textarea"
+      rows="3"
+      maxlength="{{ notes_max }}"
+      placeholder="{{ settings.notes_placeholder | escape }}"
+      data-bp-notes
+      {% if context == 'page' %}name="properties[{{ prop_notes }}]"{% endif %}
+    ></textarea>
+    <span class="bp-field__count" data-bp-notes-count aria-hidden="true">0 / {{ notes_max }}</span>
+  </div>
+
+  {%- if context == 'page' -%}
+    <input type="hidden" name="properties[{{ prop_image }}]" value="" data-bp-prop-image disabled>
+  {%- endif -%}
+
+  <p class="bp-customizer__confirm" data-bp-confirm hidden>
+    {%- render 'bp-icon', icon: 'check-circle', size: 20 -%}
+    <span>{{ settings.confirm_text | escape }}</span>
+  </p>
+</div>

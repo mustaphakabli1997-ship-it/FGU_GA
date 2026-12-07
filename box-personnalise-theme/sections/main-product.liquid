@@ -1,0 +1,532 @@
+{%- comment -%}
+  Product page: gallery + customization (real reference image upload) + order.
+  ORDERING = CODLEFORM ONLY (WEBI LeadForm).
+  The product form below keeps the standard Shopify markup that order form
+  apps detect (form[action*="/cart/add"], input[name="id"], button[name="add"]):
+  Codleform intercepts the button and opens its order form. The theme never
+  submits this form to the cart: layout/theme.liquid cancels any native
+  submission, so there is no cart, no checkout and no online payment.
+{%- endcomment -%}
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: section.id
+  assign img_required = settings.upload_required
+  if product.tags contains 'image-facultative' or product.tags contains 'sans-image'
+    assign img_required = false
+  endif
+  assign short_desc = product.metafields.custom.short_description | metafield_text
+  if short_desc == blank
+    assign short_desc = product.metafields.custom.description_courte | metafield_text
+  endif
+  if short_desc == blank
+    assign short_desc = product.description | replace: '</p>', ' </p>' | newline_to_br | replace: '<br />', ' ' | replace: '<br>', ' ' | strip_html | strip_newlines | truncatewords: 30, '…'
+  endif
+  assign short_desc = short_desc | strip
+
+  case section.settings.media_ratio
+    when 'square'
+      assign gallery_ratio = 1
+    when 'portrait'
+      assign gallery_ratio = 0.8
+    else
+      assign gallery_ratio = product.featured_media.preview_image.aspect_ratio | default: 1
+  endcase
+  assign media_count = product.media.size
+  assign prep_days_label = 'general.prep_short' | t: count: settings.production_days
+  assign home = routes.root_url
+-%}
+<section
+  class="bp-product"
+  data-bp-product-page
+  data-section-id="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+  data-handle="{{ product.handle }}"
+>
+  <div class="bp-container">
+    {%- if section.settings.show_breadcrumb -%}
+      <nav class="bp-breadcrumb" aria-label="{{ 'general.breadcrumb' | t }}">
+        <ol>
+          <li><a href="{{ home }}">{{ 'general.home' | t }}</a></li>
+          <li><a href="{{ home }}#modeles">{{ 'collections.title' | t }}</a></li>
+          <li><span aria-current="page">{{ product.title | escape }}</span></li>
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    <div class="bp-product__grid">
+      <div class="bp-product__media">
+        <div
+          class="bp-gallery{% if media_count > 1 %} bp-gallery--multi{% endif %}{% if section.settings.media_fit == 'contain' %} bp-gallery--contain{% endif %}"
+          data-bp-gallery
+          style="--gallery-ratio: {{ gallery_ratio }};"
+          role="region"
+          aria-label="{{ 'products.gallery' | t }}"
+        >
+          <div class="bp-gallery__viewport">
+            <div class="bp-gallery__track" data-bp-gallery-track>
+              {%- for media in product.media -%}
+                <div class="bp-gallery__slide" data-bp-slide data-media-id="{{ media.id }}">
+                  {%- case media.media_type -%}
+                    {%- when 'video' -%}
+                      {{- media | video_tag: controls: true, playsinline: true, image_size: '1500x' -}}
+                    {%- when 'external_video' -%}
+                      {{- media | external_video_tag -}}
+                    {%- else -%}
+                      {%- liquid
+                        assign img_loading = 'lazy'
+                        assign img_priority = 'auto'
+                        if forloop.first
+                          assign img_loading = 'eager'
+                          assign img_priority = 'high'
+                        endif
+                      -%}
+                      {{- media.preview_image | image_url: width: 1800 | image_tag:
+                        widths: '480, 750, 1000, 1300, 1600, 1800',
+                        sizes: '(min-width: 990px) 55vw, 100vw',
+                        loading: img_loading,
+                        fetchpriority: img_priority,
+                        alt: media.alt | default: product.title
+                      -}}
+                  {%- endcase -%}
+                </div>
+              {%- else -%}
+                <div class="bp-gallery__slide">
+                  {{- 'product-1' | placeholder_svg_tag: 'bp-placeholder' -}}
+                </div>
+              {%- endfor -%}
+            </div>
+            {%- if media_count > 1 -%}
+              <button type="button" class="bp-gallery__nav bp-gallery__nav--prev" data-bp-gallery-prev aria-label="{{ 'products.previous_image' | t }}">
+                {%- render 'bp-icon', icon: 'chevron-left', size: 20 -%}
+              </button>
+              <button type="button" class="bp-gallery__nav bp-gallery__nav--next" data-bp-gallery-next aria-label="{{ 'products.next_image' | t }}">
+                {%- render 'bp-icon', icon: 'chevron-right', size: 20 -%}
+              </button>
+              <span class="bp-gallery__count" data-bp-gallery-count aria-hidden="true">1 / {{ media_count }}</span>
+            {%- endif -%}
+          </div>
+          {%- if media_count > 1 -%}
+            <div class="bp-gallery__thumbs">
+              {%- for media in product.media -%}
+                <button
+                  type="button"
+                  class="bp-thumb{% if forloop.first %} is-active{% endif %}"
+                  data-bp-gallery-thumb
+                  data-index="{{ forloop.index0 }}"
+                  aria-label="{{ 'products.image_n' | t: number: forloop.index }}"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  {{- media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' -}}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="bp-product__info">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {%- render block -%}
+
+            {%- when 'title' -%}
+              <div {{ block.shopify_attributes }}>
+                {%- if block.settings.show_badge -%}
+                  <div class="bp-product__badges" style="margin-bottom: 0.85rem;">
+                    <span class="bp-badge bp-badge--custom">{% render 'bp-icon', icon: 'brush', size: 14 %}<span>{{ 'products.customizable' | t }}</span></span>
+                    {%- unless product.available -%}
+                      <span class="bp-badge bp-badge--soldout">{{ 'products.sold_out' | t }}</span>
+                    {%- endunless -%}
+                  </div>
+                {%- endif -%}
+                <h1 class="bp-product__title">{{ product.title | escape }}</h1>
+              </div>
+
+            {%- when 'price' -%}
+              <div data-bp-product-price="{{ product.id }}" {{ block.shopify_attributes }}>
+                {%- render 'bp-price', product: product, variant: selected_variant, size: 'xl' -%}
+              </div>
+
+            {%- when 'prep' -%}
+              <div class="bp-product__prep" {{ block.shopify_attributes }}>
+                <span class="bp-prep-label">{% render 'bp-icon', icon: 'clock', size: 16 %}<span>{{ 'general.prep_label' | t: count: settings.production_days }}</span></span>
+                {%- if block.settings.show_cod -%}
+                  <span class="bp-prep-label">{% render 'bp-icon', icon: 'cash', size: 16 %}<span>{{ 'general.cod' | t }}</span></span>
+                {%- endif -%}
+              </div>
+
+            {%- when 'short_description' -%}
+              {%- if short_desc != blank -%}
+                <p class="bp-product__short" {{ block.shopify_attributes }}>{{ short_desc | escape }}</p>
+              {%- endif -%}
+
+            {%- when 'order' -%}
+              <div class="bp-order" id="bp-order" data-bp-order {{ block.shopify_attributes }}>
+                <product-form class="product-form" data-section-id="{{ section.id }}">
+                  {%- form 'product', product, id: form_id, class: 'form bp-order__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                    <input type="hidden" name="id" value="{{ selected_variant.id }}" class="product-variant-id">
+
+                    <div class="bp-order__inner">
+                      <p class="bp-order__step">
+                        <span class="bp-order__step-num" aria-hidden="true">1</span>
+                        <span>{{ 'products.step_customize' | t }}</span>
+                      </p>
+
+                      {%- unless product.has_only_default_variant -%}
+                        <div class="bp-options" data-bp-variant-picker>
+                          {%- for option in product.options_with_values -%}
+                            {%- assign option_index = forloop.index0 -%}
+                            {%- if block.settings.picker_type == 'dropdown' -%}
+                              <div class="bp-field" data-bp-option-index="{{ option_index }}">
+                                <label class="bp-option__legend" for="Option-{{ section.id }}-{{ option_index }}">{{ option.name | escape }}</label>
+                                <select id="Option-{{ section.id }}-{{ option_index }}" class="bp-select" name="bp-option-{{ option_index }}">
+                                  {%- for value in option.values -%}
+                                    <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value | escape }}</option>
+                                  {%- endfor -%}
+                                </select>
+                              </div>
+                            {%- else -%}
+                              <fieldset class="bp-option" data-bp-option-index="{{ option_index }}">
+                                <legend class="bp-option__legend">
+                                  {{- option.name | escape -}}
+                                  <strong data-bp-option-value-label="{{ option_index }}">{{ option.selected_value | escape }}</strong>
+                                </legend>
+                                <div class="bp-option__values">
+                                  {%- for value in option.values -%}
+                                    <label class="bp-chip">
+                                      <input
+                                        type="radio"
+                                        name="bp-option-{{ section.id }}-{{ option_index }}"
+                                        value="{{ value | escape }}"
+                                        {% if option.selected_value == value %}checked{% endif %}
+                                      >
+                                      <span>{{ value | escape }}</span>
+                                    </label>
+                                  {%- endfor -%}
+                                </div>
+                              </fieldset>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+                      {%- endunless -%}
+
+                      {%- render 'bp-customizer-fields',
+                        id_prefix: section.id,
+                        context: 'page',
+                        required: img_required,
+                        show_title: true,
+                        handle: product.handle
+                      -%}
+
+                      {%- render 'bp-prep-notice' -%}
+
+                      <div class="bp-order__divider" role="presentation"></div>
+
+                      <p class="bp-order__step">
+                        <span class="bp-order__step-num" aria-hidden="true">2</span>
+                        <span>{{ 'products.step_order' | t }}</span>
+                      </p>
+
+                      <input type="hidden" name="product-id" value="{{ product.id }}">
+                      <input type="hidden" name="section-id" value="{{ section.id }}">
+
+                      <div class="bp-order__buttons product-form__buttons">
+                        <button
+                          type="submit"
+                          name="add"
+                          class="bp-btn bp-btn--primary bp-btn--block bp-btn--lg bp-order__submit product-form__submit"
+                          data-bp-order-button
+                          data-default-label="{{ settings.order_button_label | escape }}"
+                          {% unless selected_variant.available %}disabled{% endunless %}
+                        >
+                          <span data-bp-order-label>
+                            {%- if selected_variant.available -%}
+                              {{- settings.order_button_label | escape -}}
+                            {%- else -%}
+                              {{- 'products.sold_out' | t -}}
+                            {%- endif -%}
+                          </span>
+                          {%- render 'bp-icon', icon: 'arrow-right', size: 20 -%}
+                        </button>
+                        <p class="bp-status-msg bp-order__status" data-bp-order-status role="status" aria-live="polite"></p>
+                        <p class="bp-form-error" data-bp-order-error role="alert" hidden></p>
+                        {%- if settings.continue_note != blank -%}
+                          <p class="bp-order__cod">{% render 'bp-icon', icon: 'cash', size: 16 %}<span>{{ settings.continue_note | escape }}</span></p>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- endform -%}
+                </product-form>
+              </div>
+
+            {%- when 'text' -%}
+              {%- if block.settings.text != blank -%}
+                <div class="bp-rte" {{ block.shopify_attributes }}>{{ block.settings.text | replace: '[jours]', prep_days_label }}</div>
+              {%- endif -%}
+
+            {%- when 'trust' -%}
+              <ul class="bp-trust-mini" role="list" {{ block.shopify_attributes }}>
+                {%- if block.settings.item_1 != blank -%}
+                  <li>{% render 'bp-icon', icon: 'brush', size: 20 %}<span>{{ block.settings.item_1 | replace: '[jours]', prep_days_label | escape }}</span></li>
+                {%- endif -%}
+                {%- if block.settings.item_2 != blank -%}
+                  <li>{% render 'bp-icon', icon: 'clock', size: 20 %}<span>{{ block.settings.item_2 | replace: '[jours]', prep_days_label | escape }}</span></li>
+                {%- endif -%}
+                {%- if block.settings.item_3 != blank -%}
+                  <li>{% render 'bp-icon', icon: 'cash', size: 20 %}<span>{{ block.settings.item_3 | replace: '[jours]', prep_days_label | escape }}</span></li>
+                {%- endif -%}
+              </ul>
+
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <details class="bp-accordion"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+                  <summary>
+                    {%- assign desc_heading = block.settings.heading -%}
+                    {%- if desc_heading == blank -%}{%- assign desc_heading = 'products.description' | t -%}{%- endif -%}
+                    <span>{{ desc_heading | escape }}</span>
+                    {%- render 'bp-icon', icon: 'chevron-down', size: 18 -%}
+                  </summary>
+                  <div class="bp-accordion__content bp-rte">{{ product.description }}</div>
+                </details>
+              {%- endif -%}
+
+            {%- when 'collapsible' -%}
+              {%- if block.settings.heading != blank -%}
+                <details class="bp-accordion" {{ block.shopify_attributes }}>
+                  <summary>
+                    <span>{{ block.settings.heading | escape }}</span>
+                    {%- render 'bp-icon', icon: 'chevron-down', size: 18 -%}
+                  </summary>
+                  <div class="bp-accordion__content bp-rte">
+                    {{- block.settings.content | replace: '[jours]', prep_days_label -}}
+                    {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+                  </div>
+                </details>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.show_sticky -%}
+    <div class="bp-sticky-order" data-bp-sticky-order inert>
+      <div class="bp-sticky-order__info">
+        <span class="bp-sticky-order__title">{{ product.title | escape }}</span>
+        <div data-bp-product-price="{{ product.id }}">
+          {%- render 'bp-price', product: product, variant: selected_variant, size: 'sm' -%}
+        </div>
+      </div>
+      <button type="button" class="bp-btn bp-btn--primary" data-bp-sticky-button {% unless selected_variant.available %}disabled{% endunless %}>
+        <span>{{ 'products.sticky_order' | t }}</span>
+        {%- render 'bp-icon', icon: 'arrow-right', size: 18 -%}
+      </button>
+    </div>
+  {%- endif -%}
+
+  {%- render 'bp-product-json', product: product, desc: short_desc -%}
+</section>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Page modèle",
+  "tag": "div",
+  "class": "bp-main-product-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "La commande passe uniquement par Codleform : gardez le bloc « Personnalisation et commande ». Si Codleform propose un bloc d’application, ajoutez-le juste après."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Afficher le fil d’Ariane",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Format de la galerie",
+      "default": "adapt",
+      "options": [
+        { "value": "adapt", "label": "Selon la première image" },
+        { "value": "square", "label": "Carré" },
+        { "value": "portrait", "label": "Portrait (4:5)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "media_fit",
+      "label": "Ajustement des images",
+      "default": "cover",
+      "options": [
+        { "value": "cover", "label": "Remplir le cadre" },
+        { "value": "contain", "label": "Image entière" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky",
+      "label": "Barre « Commander » fixe sur mobile",
+      "info": "Désactivez-la si Codleform affiche déjà son propre bouton fixe.",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "Titre",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_badge",
+          "label": "Afficher le badge « Personnalisable »",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Prix",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "prep",
+      "name": "Délai de préparation",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_cod",
+          "label": "Afficher aussi « Paiement à la livraison »",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "short_description",
+      "name": "Description courte",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Métachamp produit custom.short_description si rempli, sinon début de la description."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "name": "Personnalisation et commande",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Envoi de l’image de référence, instructions, délai et bouton qui ouvre le formulaire de commande Codleform. Textes : Paramètres du thème › Personnalisation et Commande (Codleform)."
+        },
+        {
+          "type": "select",
+          "id": "picker_type",
+          "label": "Choix des variantes",
+          "default": "buttons",
+          "options": [
+            { "value": "buttons", "label": "Boutons" },
+            { "value": "dropdown", "label": "Liste déroulante" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Texte",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Texte",
+          "info": "[jours] affiche le délai de préparation.",
+          "default": "<p>Une question sur votre design ? Contactez-nous avant de commander.</p>"
+        }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Garanties",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "item_1",
+          "label": "Ligne 1",
+          "default": "Fabrication sur mesure selon votre design"
+        },
+        {
+          "type": "text",
+          "id": "item_2",
+          "label": "Ligne 2",
+          "info": "[jours] affiche le délai de préparation.",
+          "default": "Préparation : [jours]"
+        },
+        {
+          "type": "text",
+          "id": "item_3",
+          "label": "Ligne 3",
+          "default": "Paiement à la livraison"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description complète",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titre",
+          "default": "Description"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Ouverte par défaut",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "collapsible",
+      "name": "Onglet repliable",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titre",
+          "default": "Livraison et délais"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Contenu",
+          "info": "[jours] affiche le délai de préparation.",
+          "default": "<p>Chaque création est préparée sur mesure : comptez [jours] de préparation avant l’expédition.</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Ou contenu d’une page"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

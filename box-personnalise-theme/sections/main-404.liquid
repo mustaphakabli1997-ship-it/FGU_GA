@@ -1,0 +1,20 @@
+<section class="bp-center-page">
+  <div class="bp-center-page__inner">
+    <p class="bp-center-page__code" aria-hidden="true">404</p>
+    <h1 class="bp-h2">{{ 'not_found.title' | t }}</h1>
+    <p class="bp-center-page__text">{{ 'not_found.text' | t }}</p>
+    <a class="bp-btn bp-btn--primary bp-btn--lg" href="{{ routes.root_url }}#modeles">
+      <span>{{ 'not_found.cta' | t }}</span>
+      {%- render 'bp-icon', icon: 'arrow-right', size: 18 -%}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page introuvable",
+  "tag": "div",
+  "class": "bp-main-404-section",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+<section class="bp-section">
+  <div class="bp-container bp-auth">
+    <div id="bp-login">
+      <header class="bp-page-head"><h1 class="bp-h2">{{ 'customer.login_title' | t }}</h1></header>
+      {%- form 'customer_login', class: 'bp-form' -%}
+        {%- if form.errors -%}<div class="bp-form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="bp-field">
+          <label class="bp-field__label" for="CustomerEmail">{{ 'customer.email' | t }}</label>
+          <input class="bp-field__input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocapitalize="off" required>
+        </div>
+        {%- if form.password_needed -%}
+          <div class="bp-field">
+            <label class="bp-field__label" for="CustomerPassword">{{ 'customer.password' | t }}</label>
+            <input class="bp-field__input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+          </div>
+          <a class="bp-text-link" href="#recover">{{ 'customer.forgot' | t }}</a>
+        {%- endif -%}
+        <button type="submit" class="bp-btn bp-btn--primary bp-btn--block">{{ 'customer.sign_in' | t }}</button>
+        <p>{{ 'customer.no_account' | t }} <a class="bp-text-link" href="{{ routes.account_register_url }}">{{ 'customer.create' | t }}</a></p>
+      {%- endform -%}
+    </div>
+
+    <div id="recover" class="bp-card-box" style="margin-top: 2.5rem;">
+      <h2 class="bp-h3">{{ 'customer.recover_title' | t }}</h2>
+      <p>{{ 'customer.recover_text' | t }}</p>
+      {%- form 'recover_customer_password', class: 'bp-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="bp-form-success" role="status">{{ 'customer.recover_success' | t }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}<div class="bp-form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="bp-field">
+          <label class="bp-field__label" for="RecoverEmail">{{ 'customer.email' | t }}</label>
+          <input class="bp-field__input" type="email" name="email" id="RecoverEmail" autocomplete="email" required>
+        </div>
+        <button type="submit" class="bp-btn bp-btn--secondary">{{ 'customer.recover_submit' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>

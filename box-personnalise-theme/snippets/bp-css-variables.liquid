@@ -1,0 +1,57 @@
+{%- comment -%}
+  Global design tokens, generated from the theme settings (Personnaliser › Paramètres du thème).
+{%- endcomment -%}
+{%- liquid
+  assign c_pink = settings.color_pink
+  assign c_cyan = settings.color_cyan
+  assign c_purple = settings.color_purple
+  assign c_black = settings.color_black
+  assign c_white = settings.color_white
+  assign heading_case = 'none'
+  if settings.heading_uppercase
+    assign heading_case = 'uppercase'
+  endif
+  assign accent_family = "'Archivo BP', 'Arial Narrow', Arial, sans-serif"
+  if settings.accent_font
+    assign accent_family = "'Kaushan BP', 'Brush Script MT', cursive"
+  endif
+  assign glow = 1
+  unless settings.glow
+    assign glow = 0
+  endunless
+-%}
+{%- style -%}
+  :root {
+    --bp-black: {{ c_black }};
+    --bp-white: {{ c_white }};
+    --bp-cyan: {{ c_cyan }};
+    --bp-pink: {{ c_pink }};
+    --bp-purple: {{ c_purple }};
+    --bp-black-rgb: {{ c_black.red }}, {{ c_black.green }}, {{ c_black.blue }};
+    --bp-white-rgb: {{ c_white.red }}, {{ c_white.green }}, {{ c_white.blue }};
+    --bp-cyan-rgb: {{ c_cyan.red }}, {{ c_cyan.green }}, {{ c_cyan.blue }};
+    --bp-pink-rgb: {{ c_pink.red }}, {{ c_pink.green }}, {{ c_pink.blue }};
+    --bp-purple-rgb: {{ c_purple.red }}, {{ c_purple.green }}, {{ c_purple.blue }};
+    --bp-surface: {{ settings.color_surface }};
+    --bp-surface-2: {{ settings.color_surface | color_lighten: 4 }};
+    --bp-muted: {{ settings.color_muted }};
+    --bp-button-text: {{ settings.color_button_text }};
+    --bp-line: rgba({{ c_white.red }}, {{ c_white.green }}, {{ c_white.blue }}, 0.1);
+    --bp-line-strong: rgba({{ c_white.red }}, {{ c_white.green }}, {{ c_white.blue }}, 0.2);
+
+    --bp-font-body: 'Archivo BP', 'Helvetica Neue', Arial, sans-serif;
+    --bp-font-heading: 'Archivo BP', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+    --bp-font-accent: {{ accent_family }};
+    --bp-heading-stretch: {{ settings.heading_stretch }}%;
+    --bp-heading-weight: {{ settings.heading_weight }};
+    --bp-heading-case: {{ heading_case }};
+    --bp-body-size: {{ settings.body_size }}px;
+
+    --bp-radius: {{ settings.radius }}px;
+    --bp-radius-lg: calc({{ settings.radius }}px * 1.5);
+    --bp-glow: {{ glow }};
+
+    --bp-logo-h: {{ settings.logo_height }}px;
+    --bp-logo-h-mobile: {{ settings.logo_height_mobile }}px;
+  }
+{%- endstyle -%}

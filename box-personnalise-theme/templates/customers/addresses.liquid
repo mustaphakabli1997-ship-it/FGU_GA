@@ -1,0 +1,39 @@
+<section class="bp-section">
+  <div class="bp-container">
+    <header class="bp-page-head">
+      <a class="bp-text-link" href="{{ routes.account_url }}">{% render 'bp-icon', icon: 'chevron-left', size: 16 %}<span>{{ 'customer.back_to_account' | t }}</span></a>
+      <h1 class="bp-h2 bp-page-head__title">{{ 'customer.addresses' | t }}</h1>
+    </header>
+    <div class="bp-account">
+      <div class="bp-form">
+        {%- paginate customer.addresses by 10 -%}
+          {%- for address in customer.addresses -%}
+            <div class="bp-card-box">
+              {%- if address == customer.default_address -%}<p class="bp-kicker">{{ 'customer.default_address' | t }}</p>{%- endif -%}
+              <p>{{ address | format_address }}</p>
+              <details class="bp-accordion">
+                <summary><span>{{ 'customer.edit' | t }}</span>{% render 'bp-icon', icon: 'chevron-down', size: 18 %}</summary>
+                <div class="bp-accordion__content">
+                  {%- form 'customer_address', address, class: 'bp-form' -%}
+                    {%- render 'bp-address-fields', form: form, prefix: address.id -%}
+                  {%- endform -%}
+                </div>
+              </details>
+              <form method="post" action="{{ address.url }}" onsubmit="return confirm({{ 'customer.delete_confirm' | t | json | escape }});">
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" class="bp-link-btn">{% render 'bp-icon', icon: 'trash', size: 16 %}<span>{{ 'customer.delete' | t }}</span></button>
+              </form>
+            </div>
+          {%- endfor -%}
+          {%- if paginate.pages > 1 -%}{%- render 'bp-pagination', paginate: paginate -%}{%- endif -%}
+        {%- endpaginate -%}
+      </div>
+      <div class="bp-card-box">
+        <h2 class="bp-h3">{{ 'customer.add_address' | t }}</h2>
+        {%- form 'customer_address', customer.new_address, class: 'bp-form' -%}
+          {%- render 'bp-address-fields', form: form, prefix: 'new' -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+<section class="bp-section">
+  <div class="bp-container">
+    <header class="bp-page-head">
+      <h1 class="bp-h2">{{ 'customer.account_title' | t }}</h1>
+      <p class="bp-page-head__meta"><a class="bp-text-link" href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a></p>
+    </header>
+    <div class="bp-account">
+      <div class="bp-card-box">
+        <h2 class="bp-h3">{{ 'customer.orders' | t }}</h2>
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <div class="bp-table-wrap">
+              <table class="bp-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'customer.order' | t }}</th>
+                    <th scope="col">{{ 'customer.date' | t }}</th>
+                    <th scope="col">{{ 'customer.payment_status' | t }}</th>
+                    <th scope="col">{{ 'customer.fulfillment_status' | t }}</th>
+                    <th scope="col">{{ 'customer.total' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for order in customer.orders -%}
+                    <tr>
+                      <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                      <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                      <td>{{ order.financial_status_label }}</td>
+                      <td>{{ order.fulfillment_status_label }}</td>
+                      <td>{{ order.total_net_amount | money }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+            {%- if paginate.pages > 1 -%}{%- render 'bp-pagination', paginate: paginate -%}{%- endif -%}
+          {%- else -%}
+            <p>{{ 'customer.no_orders' | t }}</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+      <div class="bp-card-box">
+        <h2 class="bp-h3">{{ 'customer.account_details' | t }}</h2>
+        <p>{{ customer.name | escape }}<br>{{ customer.email | escape }}</p>
+        {%- if customer.default_address -%}
+          <p>{{ customer.default_address | format_address }}</p>
+        {%- endif -%}
+        <a class="bp-text-link" href="{{ routes.account_addresses_url }}">{{ 'customer.view_addresses' | t }} ({{ customer.addresses_count }})</a>
+      </div>
+    </div>
+  </div>
+</section>

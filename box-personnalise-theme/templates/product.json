@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title", "settings": { "show_badge": true } },
+        "price": { "type": "price", "settings": {} },
+        "prep": { "type": "prep", "settings": { "show_cod": true } },
+        "short_description": { "type": "short_description", "settings": {} },
+        "order": { "type": "order", "settings": { "picker_type": "buttons" } },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "item_1": "Fabrication sur mesure selon votre design",
+            "item_2": "Préparation : [jours]",
+            "item_3": "Paiement à la livraison"
+          }
+        },
+        "description": { "type": "description", "settings": { "heading": "Description", "open": false } },
+        "collapsible": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Délai de préparation",
+            "content": "<p>Chaque création est préparée sur mesure, selon votre design : comptez [jours] de préparation avant l’expédition.</p>"
+          }
+        }
+      },
+      "block_order": ["title", "price", "prep", "short_description", "order", "trust", "description", "collapsible"],
+      "settings": {
+        "show_breadcrumb": true,
+        "media_ratio": "adapt",
+        "media_fit": "cover",
+        "show_sticky": true
+      }
+    },
+    "production": {
+      "type": "bp-production",
+      "settings": {
+        "anchor": "fabrication",
+        "kicker": "Délai de préparation",
+        "heading": "Fabrication sur mesure",
+        "lead": "Chaque commande est préparée spécialement selon votre design et vos préférences.",
+        "text": "Un délai de préparation de [jours] est nécessaire pour réaliser votre création personnalisée.",
+        "note": "Délai de préparation, avant expédition",
+        "show_meter": true,
+        "meter_start": "Lancement",
+        "meter_end": "Création prête",
+        "caption": "Fait à la main, pour vous",
+        "media_position": "right"
+      }
+    },
+    "trust": {
+      "type": "bp-trust",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "wood", "title": "Bois de qualité", "text": "Des matériaux sélectionnés pour des créations solides et durables." } },
+        "t2": { "type": "item", "settings": { "icon": "finish", "title": "Finitions soignées", "text": "Chaque détail est travaillé avec soin pour un rendu net et élégant." } },
+        "t3": { "type": "item", "settings": { "icon": "cash", "title": "Paiement à la livraison", "text": "Vous réglez votre commande au moment de la réception." } },
+        "t4": { "type": "item", "settings": { "icon": "support", "title": "Accompagnement", "text": "Nous restons disponibles pour vous conseiller sur votre design." } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": { "anchor": "confiance", "kicker": "Nos engagements", "heading": "Qualité &", "heading_accent": "confiance" }
+    }
+  },
+  "order": ["main", "production", "trust"]
+}

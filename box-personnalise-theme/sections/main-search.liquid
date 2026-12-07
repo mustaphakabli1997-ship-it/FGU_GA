@@ -1,0 +1,82 @@
+{%- assign grid_id = 'BpGrid-' | append: section.id -%}
+<section class="bp-section bp-search">
+  <div class="bp-container">
+    <div class="bp-page-head">
+      <p class="bp-kicker">{{ 'search.title' | t }}</p>
+      <h1 class="bp-h2 bp-page-head__title">
+        {%- if search.performed -%}
+          {{- 'search.results_for' | t: terms: search.terms -}}
+        {%- else -%}
+          {{- 'search.label' | t -}}
+        {%- endif -%}
+      </h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="bp-search-form" style="margin-top: 1.5rem;">
+        <label class="bp-visually-hidden" for="Search-{{ section.id }}">{{ 'search.label' | t }}</label>
+        <input
+          id="Search-{{ section.id }}"
+          class="bp-field__input"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'search.placeholder' | t }}"
+          autocomplete="off"
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="bp-btn bp-btn--primary">
+          {%- render 'bp-icon', icon: 'search', size: 18 -%}
+          <span>{{ 'search.submit' | t }}</span>
+        </button>
+      </form>
+      {%- if search.performed -%}
+        <p class="bp-page-head__meta">{{ 'search.results_count' | t: count: search.results_count }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        {%- if search.results_count > 0 -%}
+          <div class="bp-search-results">
+            <div id="{{ grid_id }}" class="bp-grid bp-grid--compact" style="--cols-d: 4; --cols-t: 3; --cols-m: 2;">
+              {%- for item in search.results -%}
+                {%- if item.object_type == 'product' -%}
+                  {%- render 'bp-product-card', product: item, ratio: 'portrait', show_secondary: true, show_desc: false, show_prep: true, index: forloop.index0 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <ul class="bp-articles" role="list">
+              {%- for item in search.results -%}
+                {%- unless item.object_type == 'product' -%}
+                  <li class="bp-article-card">
+                    <div class="bp-article-card__body">
+                      <a class="bp-article-card__title" href="{{ item.url }}">{{ item.title | escape }}</a>
+                      <p class="bp-article-card__excerpt">{{ item.content | strip_html | truncatewords: 30 }}</p>
+                    </div>
+                  </li>
+                {%- endunless -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+          {%- if paginate.pages > 1 -%}
+            {%- render 'bp-pagination', paginate: paginate -%}
+          {%- endif -%}
+        {%- else -%}
+          <div class="bp-empty">
+            {%- render 'bp-icon', icon: 'search', size: 32 -%}
+            <p class="bp-empty__text">{{ 'search.no_results' | t }}</p>
+            <a class="bp-btn bp-btn--secondary" href="{{ routes.root_url }}#modeles">{{ 'general.all_models' | t }}</a>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+  {%- render 'bp-customizer-modal', id_prefix: section.id -%}
+</section>
+
+{% schema %}
+{
+  "name": "Résultats de recherche",
+  "tag": "div",
+  "class": "bp-main-search-section",
+  "settings": []
+}
+{% endschema %}

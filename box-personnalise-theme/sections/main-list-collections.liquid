@@ -1,0 +1,30 @@
+{%- comment -%}
+  The store has no categories: every model is on the home page.
+  Visitors reaching /collections are sent to the unified grid.
+{%- endcomment -%}
+{%- assign target = routes.root_url | append: '#modeles' -%}
+<section class="bp-center-page">
+  <div class="bp-center-page__inner">
+    <p class="bp-kicker">{{ 'collections.title' | t }}</p>
+    <h1 class="bp-h2">{{ 'collections.redirecting' | t }}</h1>
+    <p class="bp-redirect-note" data-bp-redirect="{{ target }}" data-bp-redirect-delay="600">{{ 'cart.redirecting' | t }}</p>
+    <a class="bp-btn bp-btn--primary bp-btn--lg" href="{{ target }}">
+      <span>{{ 'general.all_models' | t }}</span>
+      {%- render 'bp-icon', icon: 'arrow-right', size: 18 -%}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Redirection modèles",
+  "tag": "div",
+  "class": "bp-main-list-collections-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "La boutique n’a pas de catégories : cette page renvoie automatiquement vers la grille des modèles de la page d’accueil."
+    }
+  ]
+}
+{% endschema %}

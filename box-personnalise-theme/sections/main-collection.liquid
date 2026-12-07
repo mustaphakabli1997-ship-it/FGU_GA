@@ -1,0 +1,132 @@
+{%- comment -%}
+  Collection URL: the same unified grid as the home page (no category
+  navigation). Every card opens the customization panel.
+{%- endcomment -%}
+{%- liquid
+  assign grid_id = 'BpGrid-' | append: section.id
+  assign cols_d = section.settings.columns_desktop
+  assign cols_m = section.settings.columns_mobile | plus: 0
+  assign cols_t = cols_d | at_most: 3
+-%}
+<section class="bp-section bp-collection" id="modeles">
+  <div class="bp-container">
+    <div class="bp-section-head bp-section-head--split" data-bp-reveal>
+      <div class="bp-section-head__main">
+        <p class="bp-kicker">{{ 'collections.title' | t }}</p>
+        <h1 class="bp-h2">{{ collection.title | escape }}</h1>
+      </div>
+      <div class="bp-section-head__aside">
+        {%- if collection.description != blank -%}
+          <div class="bp-section-head__text bp-rte">{{ collection.description }}</div>
+        {%- endif -%}
+        <p class="bp-products__head-meta">
+          <span class="bp-products__count">{{ 'products.models_count' | t: count: collection.products_count }}</span>
+          <span class="bp-prep-label">{% render 'bp-icon', icon: 'clock', size: 16 %}<span>{{ 'general.prep_label' | t: count: settings.production_days }}</span></span>
+        </p>
+      </div>
+    </div>
+
+    {%- paginate collection.products by section.settings.per_page -%}
+      {%- if collection.products.size > 0 -%}
+        <div
+          id="{{ grid_id }}"
+          class="bp-grid{% if cols_m == 2 %} bp-grid--compact{% endif %}"
+          style="--cols-d: {{ cols_d }}; --cols-t: {{ cols_t }}; --cols-m: {{ cols_m }};"
+        >
+          {%- for product in collection.products -%}
+            {%- liquid
+              assign eager = false
+              if paginate.current_page == 1 and forloop.index <= cols_d
+                assign eager = true
+              endif
+            -%}
+            {%- render 'bp-product-card',
+              product: product,
+              ratio: section.settings.image_ratio,
+              show_secondary: true,
+              show_desc: true,
+              show_prep: true,
+              eager: eager,
+              index: forloop.index0
+            -%}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.next -%}
+          <div class="bp-load-more" data-bp-load-more-wrap>
+            <a
+              class="bp-btn bp-btn--ghost bp-btn--lg"
+              href="{{ paginate.next.url }}"
+              data-bp-load-more
+              data-section-id="{{ section.id }}"
+              data-grid="{{ grid_id }}"
+            >
+              <span>{{ 'products.load_more' | t }}</span>
+              {%- render 'bp-icon', icon: 'arrow-down', size: 18 -%}
+            </a>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="bp-empty">
+          {%- render 'bp-icon', icon: 'box', size: 32 -%}
+          <p class="bp-empty__title">{{ 'products.empty_title' | t }}</p>
+          <p class="bp-empty__text">{{ 'products.empty_text' | t }}</p>
+          <a class="bp-btn bp-btn--secondary" href="{{ routes.root_url }}#modeles">{{ 'general.all_models' | t }}</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+  {%- render 'bp-customizer-modal', id_prefix: section.id -%}
+</section>
+
+{% schema %}
+{
+  "name": "Grille des modèles",
+  "tag": "div",
+  "class": "bp-main-collection-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Même grille que la page d’accueil, sans navigation par catégorie. « Personnaliser ce modèle » ouvre le panneau de personnalisation."
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "label": "Modèles par page",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Colonnes sur ordinateur",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Colonnes sur mobile",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Format des images",
+      "default": "portrait",
+      "options": [
+        { "value": "square", "label": "Carré" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "landscape", "label": "Paysage" }
+      ]
+    }
+  ]
+}
+{% endschema %}

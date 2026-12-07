@@ -1,0 +1,259 @@
+{%- liquid
+  assign source = section.settings.collection
+  if source == blank
+    assign source = collections.all
+  endif
+  assign anchor = section.settings.anchor | handle | default: 'modeles'
+  assign cols_d = section.settings.columns_desktop
+  assign cols_t = cols_d | at_most: 3 | at_least: 2
+  assign cols_m = section.settings.columns_mobile | plus: 0
+  assign grid_id = 'BpGrid-' | append: section.id
+-%}
+<section id="{{ anchor }}" class="bp-section bp-products">
+  <div class="bp-container">
+    <div class="bp-section-head bp-section-head--split" data-bp-reveal>
+      <div class="bp-section-head__main">
+        {%- if section.settings.kicker != blank -%}
+          <p class="bp-kicker">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="bp-h2">
+          {{- section.settings.heading | escape -}}
+          {%- if section.settings.heading_accent != blank %}
+            <span class="bp-accent">{{ section.settings.heading_accent | escape }}</span>
+          {%- endif -%}
+        </h2>
+      </div>
+      <div class="bp-section-head__aside">
+        {%- if section.settings.text != blank -%}
+          <p class="bp-section-head__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        <div class="bp-products__head-meta">
+          {%- if section.settings.show_count and source.products_count > 0 -%}
+            <span class="bp-products__count">{{ 'products.models_count' | t: count: source.products_count }}</span>
+          {%- endif -%}
+          <span class="bp-prep-label">
+            {%- render 'bp-icon', icon: 'clock', size: 16 -%}
+            <span>{{ 'general.prep_label' | t: count: settings.production_days }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    {%- paginate source.products by section.settings.per_page -%}
+      {%- if source.products.size > 0 -%}
+        <div
+          id="{{ grid_id }}"
+          class="bp-grid{% if cols_m == 2 %} bp-grid--compact{% endif %}"
+          style="--cols-d: {{ cols_d }}; --cols-t: {{ cols_t }}; --cols-m: {{ cols_m }};"
+        >
+          {%- for product in source.products -%}
+            {%- liquid
+              assign eager = false
+              if paginate.current_page == 1 and forloop.index <= cols_d
+                assign eager = true
+              endif
+            -%}
+            {%- render 'bp-product-card',
+              product: product,
+              ratio: section.settings.image_ratio,
+              show_secondary: section.settings.show_secondary,
+              show_desc: section.settings.show_desc,
+              show_prep: section.settings.show_prep,
+              cta_label: section.settings.cta_label,
+              badge_label: section.settings.badge_label,
+              eager: eager,
+              index: forloop.index0
+            -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.next -%}
+          <div class="bp-load-more" data-bp-load-more-wrap>
+            <a
+              class="bp-btn bp-btn--ghost bp-btn--lg"
+              href="{{ paginate.next.url }}#{{ anchor }}"
+              data-bp-load-more
+              data-section-id="{{ section.id }}"
+              data-grid="{{ grid_id }}"
+            >
+              <span>{{ 'products.load_more' | t }}</span>
+              {%- render 'bp-icon', icon: 'arrow-down', size: 18 -%}
+            </a>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="bp-empty" data-bp-reveal>
+          {%- render 'bp-icon', icon: 'box', size: 32 -%}
+          <p class="bp-empty__title">{{ 'products.empty_title' | t }}</p>
+          <p class="bp-empty__text">{{ 'products.empty_text' | t }}</p>
+        </div>
+        {%- if request.design_mode -%}
+          <div class="bp-grid bp-grid--compact" style="--cols-d: {{ cols_d }}; --cols-t: {{ cols_t }}; --cols-m: {{ cols_m }}; margin-top: 1.5rem;">
+            {%- for i in (1..3) -%}
+              <article class="bp-card">
+                <div class="bp-card__media bp-ratio--{{ section.settings.image_ratio }}">
+                  {{- 'product-' | append: i | placeholder_svg_tag: 'bp-card__img bp-placeholder' -}}
+                  <span class="bp-badge bp-badge--custom">{% render 'bp-icon', icon: 'brush', size: 14 %}<span>{{ section.settings.badge_label | escape }}</span></span>
+                </div>
+                <div class="bp-card__body">
+                  <h3 class="bp-card__title">{{ 'products.placeholder_title' | t }}</h3>
+                  <p class="bp-card__prep">{% render 'bp-icon', icon: 'clock', size: 15 %}<span>{{ 'general.prep_label' | t: count: settings.production_days }}</span></p>
+                  <div class="bp-card__actions">
+                    <span class="bp-btn bp-btn--primary bp-btn--block bp-card__cta">{{ section.settings.cta_label | escape }}</span>
+                  </div>
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+
+  {%- if section.settings.enable_modal -%}
+    {%- render 'bp-customizer-modal', id_prefix: section.id -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Grille des modèles",
+  "tag": "div",
+  "class": "bp-products-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre",
+      "info": "Le bouton du hero et le menu pointent vers « modeles ».",
+      "default": "modeles"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Nos modèles"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Choisissez votre"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Fin du titre (écriture pinceau)",
+      "default": "modèle"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte",
+      "default": "Chaque modèle se personnalise : ajoutez l’image de votre design et vos instructions, nous réalisons votre création sur mesure."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Afficher le nombre de modèles",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Produits"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Source des produits",
+      "info": "Laissez vide pour afficher automatiquement TOUS les produits de la boutique."
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "label": "Modèles affichés avant « Afficher plus »",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Colonnes sur ordinateur",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Colonnes sur mobile",
+      "default": "2",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Cartes produit"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Format des images",
+      "default": "portrait",
+      "options": [
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "square", "label": "Carré" },
+        { "value": "landscape", "label": "Paysage (4:3)" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary",
+      "label": "Afficher la 2e image au survol",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desc",
+      "label": "Afficher la description courte",
+      "info": "Métachamp custom.short_description si rempli, sinon début de la description.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prep",
+      "label": "Afficher « Préparation : X jours »",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Badge de personnalisation",
+      "default": "Personnalisable"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texte du bouton",
+      "default": "Personnaliser ce modèle"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_modal",
+      "label": "Ouvrir la fenêtre de personnalisation sur la page d’accueil",
+      "info": "Désactivé : le bouton mène directement à la page du modèle.",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grille des modèles"
+    }
+  ]
+}
+{% endschema %}

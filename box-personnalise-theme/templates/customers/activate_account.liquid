@@ -1,0 +1,21 @@
+<section class="bp-section">
+  <div class="bp-container bp-auth">
+    <header class="bp-page-head">
+      <h1 class="bp-h2">{{ 'customer.activate_title' | t }}</h1>
+      <p class="bp-page-head__meta">{{ 'customer.activate_text' | t }}</p>
+    </header>
+    {%- form 'activate_customer_password', class: 'bp-form' -%}
+      {%- if form.errors -%}<div class="bp-form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="bp-field">
+        <label class="bp-field__label" for="ActivatePassword">{{ 'customer.password' | t }}</label>
+        <input class="bp-field__input" type="password" name="customer[password]" id="ActivatePassword" autocomplete="new-password" required>
+      </div>
+      <div class="bp-field">
+        <label class="bp-field__label" for="ActivatePasswordConfirm">{{ 'customer.password_confirm' | t }}</label>
+        <input class="bp-field__input" type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="bp-btn bp-btn--primary bp-btn--block">{{ 'customer.activate_submit' | t }}</button>
+      <button type="submit" class="bp-btn bp-btn--ghost bp-btn--block" name="decline">{{ 'customer.decline' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>

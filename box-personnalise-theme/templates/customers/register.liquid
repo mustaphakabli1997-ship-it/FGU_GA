@@ -1,0 +1,25 @@
+<section class="bp-section">
+  <div class="bp-container bp-auth">
+    <header class="bp-page-head"><h1 class="bp-h2">{{ 'customer.register_title' | t }}</h1></header>
+    {%- form 'create_customer', class: 'bp-form' -%}
+      {%- if form.errors -%}<div class="bp-form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="bp-field">
+        <label class="bp-field__label" for="RegisterFirstName">{{ 'customer.first_name' | t }}</label>
+        <input class="bp-field__input" type="text" name="customer[first_name]" id="RegisterFirstName" autocomplete="given-name">
+      </div>
+      <div class="bp-field">
+        <label class="bp-field__label" for="RegisterLastName">{{ 'customer.last_name' | t }}</label>
+        <input class="bp-field__input" type="text" name="customer[last_name]" id="RegisterLastName" autocomplete="family-name">
+      </div>
+      <div class="bp-field">
+        <label class="bp-field__label" for="RegisterEmail">{{ 'customer.email' | t }}</label>
+        <input class="bp-field__input" type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" autocapitalize="off" required>
+      </div>
+      <div class="bp-field">
+        <label class="bp-field__label" for="RegisterPassword">{{ 'customer.password' | t }}</label>
+        <input class="bp-field__input" type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="bp-btn bp-btn--primary bp-btn--block">{{ 'customer.create' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>

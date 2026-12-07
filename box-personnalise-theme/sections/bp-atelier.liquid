@@ -1,0 +1,250 @@
+{%- liquid
+  assign source = section.settings.collection
+  if source == blank
+    assign source = collections.all
+  endif
+  assign anchor = section.settings.anchor | handle | default: 'personnalisation'
+  assign fields_prefix = 'atelier-' | append: section.id
+  assign prep_days_label = 'general.prep_short' | t: count: settings.production_days
+  assign text = section.settings.text | replace: '[jours]', prep_days_label
+  assign default_set = false
+-%}
+<section id="{{ anchor }}" class="bp-section bp-section--line bp-atelier">
+  <div class="bp-container">
+    <div class="bp-section-head bp-section-head--split" data-bp-reveal>
+      <div class="bp-section-head__main">
+        {%- if section.settings.kicker != blank -%}
+          <p class="bp-kicker bp-kicker--pink">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="bp-h2">
+          {{- section.settings.heading | escape -}}
+          {%- if section.settings.heading_accent != blank %}
+            <span class="bp-accent">{{ section.settings.heading_accent | escape }}</span>
+          {%- endif -%}
+        </h2>
+      </div>
+      {%- if text != blank -%}
+        <div class="bp-section-head__aside">
+          <p class="bp-section-head__text">{{ text | escape }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if source.products.size > 0 -%}
+      <div class="bp-atelier__frame" data-bp-atelier data-bp-reveal>
+        <div class="bp-atelier__col bp-atelier__col--choose">
+          <p class="bp-atelier__step">
+            <span class="bp-atelier__step-num" aria-hidden="true">01</span>
+            <span id="{{ fields_prefix }}-choose">{{ section.settings.step_1 | escape }}</span>
+          </p>
+
+          <div class="bp-chooser" role="radiogroup" aria-labelledby="{{ fields_prefix }}-choose">
+            {%- for product in source.products limit: section.settings.limit -%}
+              {%- liquid
+                assign is_default = false
+                if default_set == false and product.available
+                  assign is_default = true
+                  assign default_set = true
+                endif
+                assign short_desc = product.metafields.custom.short_description | metafield_text
+                if short_desc == blank
+                  assign short_desc = product.description | replace: '</p>', ' </p>' | newline_to_br | replace: '<br />', ' ' | replace: '<br>', ' ' | strip_html | strip_newlines | truncatewords: 22, '…'
+                endif
+              -%}
+              <label class="bp-choice{% unless product.available %} bp-choice--soldout{% endunless %}" data-bp-choice>
+                <input
+                  type="radio"
+                  name="bp-atelier-{{ section.id }}"
+                  value="{{ product.handle }}"
+                  data-bp-choice-input
+                  {% if is_default %}checked{% endif %}
+                >
+                <span class="bp-choice__card">
+                  <span class="bp-choice__img">
+                    {%- if product.featured_media -%}
+                      {{- product.featured_media.preview_image | image_url: width: 300 | image_tag:
+                        widths: '150, 300',
+                        sizes: '136px',
+                        loading: 'lazy',
+                        alt: ''
+                      -}}
+                    {%- else -%}
+                      {{- 'product-1' | placeholder_svg_tag: 'bp-placeholder' -}}
+                    {%- endif -%}
+                  </span>
+                  <span class="bp-choice__title">{{ product.title | escape }}</span>
+                  <span class="bp-choice__price">
+                    {%- if product.price_varies -%}
+                      {%- assign min_price = product.price_min | money -%}
+                      {{- 'products.from_price' | t: price: min_price -}}
+                    {%- else -%}
+                      {{- product.price | money -}}
+                    {%- endif -%}
+                  </span>
+                </span>
+                {%- render 'bp-product-json', product: product, desc: short_desc -%}
+              </label>
+            {%- endfor -%}
+          </div>
+
+          <div class="bp-atelier__stage" data-bp-stage>
+            <img data-bp-stage-img alt="" width="1200" height="1200" decoding="async">
+          </div>
+          <div class="bp-modal__thumbs" data-bp-thumbs></div>
+
+          <div class="bp-atelier__summary">
+            <h3 class="bp-atelier__title" data-bp-panel-title></h3>
+            <div class="bp-atelier__meta">
+              <div class="bp-price bp-price--lg" data-bp-price>
+                <span class="bp-price__current" data-bp-price-current></span>
+                <s class="bp-price__compare" data-bp-price-compare hidden></s>
+              </div>
+              <p class="bp-prep-label">
+                {%- render 'bp-icon', icon: 'clock', size: 16 -%}
+                <span>{{ 'general.prep_label' | t: count: settings.production_days }}</span>
+              </p>
+            </div>
+            <p class="bp-modal__desc" data-bp-panel-desc hidden></p>
+            <a class="bp-text-link" href="#" data-bp-panel-link>
+              <span>{{ 'customizer.view_product' | t }}</span>
+              {%- render 'bp-icon', icon: 'arrow-right', size: 16 -%}
+            </a>
+          </div>
+        </div>
+
+        <div class="bp-atelier__col">
+          <p class="bp-atelier__step">
+            <span class="bp-atelier__step-num" aria-hidden="true">02</span>
+            <span>{{ section.settings.step_2 | escape }}</span>
+          </p>
+
+          <div class="bp-options" data-bp-options></div>
+
+          {%- render 'bp-customizer-fields',
+            id_prefix: fields_prefix,
+            context: 'inline',
+            required: settings.upload_required,
+            show_title: false
+          -%}
+
+          {%- render 'bp-prep-notice', compact: true -%}
+
+          <p class="bp-atelier__step">
+            <span class="bp-atelier__step-num" aria-hidden="true">03</span>
+            <span>{{ section.settings.step_3 | escape }}</span>
+          </p>
+          <div class="bp-atelier__actions">
+            <p class="bp-form-error" data-bp-panel-error role="alert" hidden></p>
+            <button type="button" class="bp-btn bp-btn--primary bp-btn--block bp-btn--lg" data-bp-continue>
+              <span data-bp-continue-label>{{ settings.continue_label | escape }}</span>
+              {%- render 'bp-icon', icon: 'arrow-right', size: 20 -%}
+            </button>
+            {%- if settings.continue_note != blank -%}
+              <p class="bp-atelier__note">
+                {%- render 'bp-icon', icon: 'cash', size: 16 -%}
+                <span>{{ settings.continue_note | escape }}</span>
+              </p>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="bp-empty" data-bp-reveal>
+        {%- render 'bp-icon', icon: 'brush', size: 32 -%}
+        <p class="bp-empty__title">{{ 'products.empty_title' | t }}</p>
+        <p class="bp-empty__text">{{ 'products.empty_text' | t }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Atelier personnalisation",
+  "tag": "div",
+  "class": "bp-atelier-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Le client choisit un modèle, envoie son image de référence et ses instructions, puis passe commande avec Codleform sur la page du modèle. Textes de l’envoi d’image : Paramètres du thème › Personnalisation."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre",
+      "default": "personnalisation"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Atelier de personnalisation"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Personnalisez"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Fin du titre (écriture pinceau)",
+      "default": "votre modèle"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte",
+      "info": "[jours] affiche le délai de préparation.",
+      "default": "Choisissez un modèle, ajoutez l’image de votre design et décrivez vos envies : nous préparons votre création sur mesure en [jours]."
+    },
+    {
+      "type": "header",
+      "content": "Modèles proposés"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Source des produits",
+      "info": "Laissez vide pour proposer tous les produits de la boutique."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 4,
+      "max": 50,
+      "step": 2,
+      "label": "Nombre maximum de modèles",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Étapes"
+    },
+    {
+      "type": "text",
+      "id": "step_1",
+      "label": "Étape 1",
+      "default": "Choisissez votre modèle"
+    },
+    {
+      "type": "text",
+      "id": "step_2",
+      "label": "Étape 2",
+      "default": "Ajoutez votre design"
+    },
+    {
+      "type": "text",
+      "id": "step_3",
+      "label": "Étape 3",
+      "default": "Validez votre commande"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Atelier de personnalisation"
+    }
+  ]
+}
+{% endschema %}

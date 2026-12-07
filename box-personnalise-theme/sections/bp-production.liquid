@@ -1,0 +1,177 @@
+{%- liquid
+  assign anchor = section.settings.anchor | handle | default: 'fabrication'
+  assign days = settings.production_days
+  assign prep_days_label = 'general.prep_short' | t: count: days
+  assign lead = section.settings.lead | replace: '[jours]', prep_days_label
+  assign text = section.settings.text | replace: '[jours]', prep_days_label
+  assign note = section.settings.note | replace: '[jours]', prep_days_label
+  assign segments = days
+  assign meter_class = ''
+  if days > 20
+    assign segments = 1
+    assign meter_class = ' bp-meter--bar'
+  endif
+-%}
+<section id="{{ anchor }}" class="bp-section bp-section--line bp-production{% if section.settings.media_position == 'left' %} bp-production--media-left{% endif %}">
+  <div class="bp-container">
+    <div class="bp-production__grid">
+      <div class="bp-production__content" data-bp-reveal>
+        {%- if section.settings.kicker != blank -%}
+          <p class="bp-kicker">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="bp-h2">
+          {{- section.settings.heading | escape -}}
+          {%- if section.settings.heading_accent != blank %}
+            <span class="bp-accent">{{ section.settings.heading_accent | escape }}</span>
+          {%- endif -%}
+        </h2>
+        {%- if lead != blank -%}
+          <p class="bp-production__lead">{{ lead | escape }}</p>
+        {%- endif -%}
+        {%- if text != blank -%}
+          <p class="bp-production__text">{{ text | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.show_meter -%}
+          <div class="bp-meter{{ meter_class }}" style="--segments: {{ segments }};" data-bp-visible>
+            <div class="bp-meter__track" aria-hidden="true">
+              {%- for i in (1..segments) -%}
+                <span class="bp-meter__seg" style="--i: {{ forloop.index0 }};"></span>
+              {%- endfor -%}
+            </div>
+            <div class="bp-meter__labels">
+              <span>{{ 'production.day_short' | t: day: 1 }} · {{ section.settings.meter_start | escape }}</span>
+              <span>{{ 'production.day_short' | t: day: days }} · {{ section.settings.meter_end | escape }}</span>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if note != blank -%}
+          <p class="bp-production__note">{% render 'bp-icon', icon: 'clock', size: 16 %}<span>{{ note | escape }}</span></p>
+        {%- endif -%}
+      </div>
+
+      <div class="bp-production__figure{% if section.settings.image != blank %} bp-production__figure--image{% endif %}" data-bp-reveal style="--bp-stagger: 1;">
+        {%- if section.settings.image != blank -%}
+          {{- section.settings.image | image_url: width: 1400 | image_tag:
+            widths: '600, 900, 1200, 1400',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            loading: 'lazy',
+            alt: ''
+          -}}
+        {%- endif -%}
+        <p class="bp-production__days" aria-hidden="true">{{ days }}</p>
+        <p class="bp-production__unit">{{ 'production.days_unit' | t: count: days }}</p>
+        <p class="bp-production__caption">{{ section.settings.caption | escape }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fabrication sur mesure",
+  "tag": "div",
+  "class": "bp-production-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Le nombre de jours vient de Paramètres du thème › Personnalisation › Délai de préparation. [jours] dans un texte l’affiche automatiquement."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre",
+      "default": "fabrication"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Délai de préparation"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Fabrication sur mesure"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Fin du titre (écriture pinceau, facultatif)"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Texte principal",
+      "default": "Chaque commande est préparée spécialement selon votre design et vos préférences."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte secondaire",
+      "default": "Un délai de préparation de [jours] est nécessaire pour réaliser votre création personnalisée."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Précision",
+      "default": "Délai de préparation, avant expédition"
+    },
+    {
+      "type": "header",
+      "content": "Frise des jours"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_meter",
+      "label": "Afficher la frise des jours",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "meter_start",
+      "label": "Libellé du premier jour",
+      "default": "Lancement"
+    },
+    {
+      "type": "text",
+      "id": "meter_end",
+      "label": "Libellé du dernier jour",
+      "default": "Création prête"
+    },
+    {
+      "type": "header",
+      "content": "Visuel"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image d’atelier (facultatif)",
+      "info": "Affichée en fond, derrière le nombre de jours."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Légende sous le nombre",
+      "default": "Fait à la main, pour vous"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Position du visuel sur ordinateur",
+      "default": "right",
+      "options": [
+        { "value": "right", "label": "À droite" },
+        { "value": "left", "label": "À gauche" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fabrication sur mesure"
+    }
+  ]
+}
+{% endschema %}
