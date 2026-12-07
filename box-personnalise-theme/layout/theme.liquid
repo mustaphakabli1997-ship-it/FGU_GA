@@ -87,12 +87,12 @@
           propNotes: {{ 'customizer.property_notes' | t | json }}
         },
         strings: {
-          uploading: {{ 'customizer.uploading' | t: percent: '%{percent}' | json }},
+          uploading: {{ 'customizer.uploading' | t: percent: '[[percent]]' | json }},
           verifying: {{ 'customizer.verifying' | t | json }},
           uploaded: {{ 'customizer.uploaded' | t | json }},
           removed: {{ 'customizer.removed' | t | json }},
           errorType: {{ 'customizer.error_type' | t | json }},
-          errorSize: {{ 'customizer.error_size' | t: size: '%{size}', max: '%{max}' | json }},
+          errorSize: {{ 'customizer.error_size' | t: size: '[[size]]', max: '[[max]]' | json }},
           errorNetwork: {{ 'customizer.error_network' | t | json }},
           errorServer: {{ 'customizer.error_server' | t | json }},
           errorTooLarge: {{ 'customizer.error_too_large' | t | json }},
@@ -100,7 +100,7 @@
           errorBusy: {{ 'customizer.error_busy' | t | json }},
           errorUnavailable: {{ 'customizer.error_unavailable' | t | json }},
           errorRestore: {{ 'customizer.error_restore' | t | json }},
-          notesCount: {{ 'customizer.notes_count' | t: count: '%{count}', max: '%{max}' | json }},
+          notesCount: {{ 'customizer.notes_count' | t: count: '[[count]]', max: '[[max]]' | json }},
           restored: {{ 'customizer.restored' | t | json }},
           opening: {{ 'customizer.opening' | t | json }},
           formSlow: {{ 'customizer.form_slow' | t | json }},
@@ -109,8 +109,8 @@
           summaryNotes: {{ 'customizer.summary_notes' | t | json }},
           soldOut: {{ 'products.sold_out' | t | json }},
           variantUnavailable: {{ 'customizer.variant_unavailable' | t | json }},
-          imageN: {{ 'products.image_n' | t: number: '%{number}' | json }},
-          optionsLegend: {{ 'products.options_legend' | t: option: '%{option}' | json }},
+          imageN: {{ 'products.image_n' | t: number: '[[number]]' | json }},
+          optionsLegend: {{ 'products.options_legend' | t: option: '[[option]]' | json }},
           designModeNotice: {{ 'general.design_mode_notice' | t | json }},
           loading: {{ 'general.loading' | t | json }}
         }

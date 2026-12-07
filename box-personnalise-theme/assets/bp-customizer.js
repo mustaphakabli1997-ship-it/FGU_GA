@@ -45,8 +45,8 @@
   /* ---------- Helpers ---------- */
 
   function fmt(template, vars) {
-    /* Placeholders: %{key} (passed from Liquid) or {{ key }}. */
-    return String(template == null ? '' : template).replace(/%\{(\w+)\}|\{\{\s*(\w+)\s*\}\}/g, function (match, k1, k2) {
+    /* Placeholders: [[key]] (passed from Liquid) or {{ key }}. */
+    return String(template == null ? '' : template).replace(/\[\[(\w+)\]\]|\{\{\s*(\w+)\s*\}\}/g, function (match, k1, k2) {
       var key = k1 || k2;
       return vars && vars[key] != null ? String(vars[key]) : match;
     });
