@@ -1111,7 +1111,7 @@
 
   document.addEventListener('click', function (event) {
     var trigger = event.target.closest && event.target.closest('[data-bp-open]');
-    if (!trigger || event.defaultPrevented) return;
+    if (!trigger || event.defaultPrevented || document.body.hasAttribute('data-bp-direct')) return;
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var card = trigger.closest('[data-bp-card]');
     if (!card) return;
