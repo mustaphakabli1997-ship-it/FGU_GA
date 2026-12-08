@@ -163,18 +163,20 @@
               {%- endif -%}
 
             {%- when 'order' -%}
-              <div class="bp-order" id="bp-order" data-bp-order {{ block.shopify_attributes }}>
+              {%- assign lf_mode = false -%}
+              {%- if block.settings.order_mode == 'leadform' -%}{%- assign lf_mode = true -%}{%- endif -%}
+              <div class="bp-order{% if lf_mode %} bp-order--leadform{% endif %}" id="bp-order" data-bp-order {{ block.shopify_attributes }}>
                 <product-form class="product-form" data-section-id="{{ section.id }}">
                   {%- form 'product', product, id: form_id, class: 'form bp-order__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                     <input type="hidden" name="id" value="{{ selected_variant.id }}" class="product-variant-id">
 
                     <div class="bp-order__inner">
-                      <p class="bp-order__step">
+                      <p class="bp-order__step"{% if lf_mode %} hidden{% endif %}>
                         <span class="bp-order__step-num" aria-hidden="true">1</span>
                         <span>{{ 'products.step_customize' | t }}</span>
                       </p>
 
-                      {%- unless product.has_only_default_variant -%}
+                      {%- unless product.has_only_default_variant or lf_mode -%}
                         <div class="bp-options" data-bp-variant-picker>
                           {%- for option in product.options_with_values -%}
                             {%- assign option_index = forloop.index0 -%}
@@ -222,9 +224,9 @@
 
                       {%- render 'bp-prep-notice' -%}
 
-                      <div class="bp-order__divider" role="presentation"></div>
+                      <div class="bp-order__divider" role="presentation"{% if lf_mode %} hidden{% endif %}></div>
 
-                      <p class="bp-order__step">
+                      <p class="bp-order__step"{% if lf_mode %} hidden{% endif %}>
                         <span class="bp-order__step-num" aria-hidden="true">2</span>
                         <span>{{ 'products.step_order' | t }}</span>
                       </p>
@@ -232,7 +234,7 @@
                       <input type="hidden" name="product-id" value="{{ product.id }}">
                       <input type="hidden" name="section-id" value="{{ section.id }}">
 
-                      <div class="bp-order__buttons product-form__buttons">
+                      <div class="bp-order__buttons product-form__buttons"{% if lf_mode %} hidden{% endif %}>
                         <button
                           type="submit"
                           name="add"
@@ -311,7 +313,8 @@
     </div>
   </div>
 
-  {%- if section.settings.show_sticky -%}
+  {%- assign order_block = section.blocks | where: 'type', 'order' | first -%}
+  {%- if section.settings.show_sticky and order_block.settings.order_mode != 'leadform' -%}
     <div class="bp-sticky-order" data-bp-sticky-order inert>
       <div class="bp-sticky-order__info">
         <span class="bp-sticky-order__title">{{ product.title | escape }}</span>
@@ -433,6 +436,17 @@
         {
           "type": "paragraph",
           "content": "Envoi de l’image de référence, instructions, délai et bouton qui ouvre le formulaire de commande Codleform. Textes : Paramètres du thème › Personnalisation et Commande (Codleform)."
+        },
+        {
+          "type": "select",
+          "id": "order_mode",
+          "label": "Bouton de commande",
+          "default": "leadform",
+          "options": [
+            { "value": "leadform", "label": "Formulaire LeadForm seul" },
+            { "value": "theme", "label": "Bouton du thème" }
+          ],
+          "info": "LeadForm seul : le thème garde l’envoi de l’image ; variantes et bouton viennent de LeadForm."
         },
         {
           "type": "select",

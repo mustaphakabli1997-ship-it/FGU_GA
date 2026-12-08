@@ -7,7 +7,7 @@
         "price": { "type": "price", "settings": {} },
         "prep": { "type": "prep", "settings": { "show_cod": true } },
         "short_description": { "type": "short_description", "settings": {} },
-        "order": { "type": "order", "settings": { "picker_type": "buttons" } },
+        "order": { "type": "order", "settings": { "order_mode": "leadform", "picker_type": "buttons" } },
         "trust": {
           "type": "trust",
           "settings": {
