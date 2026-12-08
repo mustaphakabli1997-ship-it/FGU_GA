@@ -165,7 +165,7 @@
             {%- when 'order' -%}
               {%- assign lf_mode = false -%}
               {%- if block.settings.order_mode == 'leadform' -%}{%- assign lf_mode = true -%}{%- endif -%}
-              <div class="bp-order{% if lf_mode %} bp-order--leadform{% endif %}" id="bp-order" data-bp-order {{ block.shopify_attributes }}>
+              <div class="bp-order{% if lf_mode %} bp-order--leadform{% endif %}"{% if lf_mode %} style="background:none;border:0;padding:0;box-shadow:none"{% endif %} id="bp-order" data-bp-order {{ block.shopify_attributes }}>
                 <product-form class="product-form" data-section-id="{{ section.id }}">
                   {%- form 'product', product, id: form_id, class: 'form bp-order__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                     <input type="hidden" name="id" value="{{ selected_variant.id }}" class="product-variant-id">
@@ -214,6 +214,8 @@
                         </div>
                       {%- endunless -%}
 
+                      {%- if lf_mode -%}{%- assign img_required = false -%}{%- endif -%}
+                      <div{% if lf_mode %} hidden{% endif %}>
                       {%- render 'bp-customizer-fields',
                         id_prefix: section.id,
                         context: 'page',
@@ -224,6 +226,7 @@
 
                       {%- render 'bp-prep-notice' -%}
 
+                      </div>
                       <div class="bp-order__divider" role="presentation"{% if lf_mode %} hidden{% endif %}></div>
 
                       <p class="bp-order__step"{% if lf_mode %} hidden{% endif %}>
