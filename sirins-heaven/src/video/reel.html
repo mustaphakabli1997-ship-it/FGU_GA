@@ -1,0 +1,38 @@
+<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:500;src:url(font/ibm-plex-sans-arabic-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+FE70-FEFF}
+@font-face{font-family:P;font-weight:700;src:url(font/ibm-plex-sans-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+FE70-FEFF}
+@font-face{font-family:P;font-weight:500;src:url(font/ibm-plex-sans-arabic-latin-500-normal.woff2);unicode-range:U+0000-024F,U+2019}
+@font-face{font-family:P;font-weight:700;src:url(font/ibm-plex-sans-arabic-latin-700-normal.woff2);unicode-range:U+0000-024F,U+2019}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#F6E5EC;font:500 52px/1.5 P;color:#542B45}
+.s{position:absolute;inset:0;overflow:hidden;opacity:0;background:#F6E5EC}.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(#542B45e6 0,#542B45b0 26%,#542B4500 46%)}
+.t{position:absolute;right:80px;left:80px;text-align:center}h1{font-size:96px;line-height:1.3;font-weight:700}
+.jar{position:absolute;left:110px;top:470px;width:860px;height:860px;border-radius:48px;overflow:hidden;box-shadow:0 30px 70px #542b4533}
+.jar img{position:absolute;left:0;top:0;transform-origin:0 0}
+.name{position:absolute;left:80px;right:80px;top:1385px;text-align:center;font-weight:700;font-size:78px}
+.dots{position:absolute;top:1530px;left:0;right:0;display:flex;gap:18px;justify-content:center}.dots i{width:18px;height:18px;border-radius:9px;background:#D8C2A6}.dots i.on{background:#D982A8;width:54px}
+</style><body>
+<div class=s id=a><img class=full src=tray.png><div class=shade></div><div class=t style="top:270px;color:#fff"><h1 id=a1>دلّلي نفسكِ</h1><h1 id=a2 style="font-weight:500;font-size:70px">باك العناية المتكاملة</h1></div></div>
+<div class=s id=b><div class=t style="top:280px"><h1 style="font-size:80px">5 منتجات في باك واحد</h1></div><div class=jar id=j></div><div class=name id=n></div><div class=dots id=d></div></div>
+<div class=s id=c><div class=t style="top:270px"><h1 style="font-size:76px">محضّرة باليد وبعناية</h1></div><img id=o src=open.png style="position:absolute;left:125px;top:450px;width:830px;border-radius:48px;box-shadow:0 30px 70px #542b4533"></div>
+<div class=s id=e><img src=main.jpg style="position:absolute;left:0;top:0;width:1080px;height:1080px" id=m><div style="position:absolute;top:1000px;left:0;right:0;bottom:0;background:#F6E5EC;border-radius:64px 64px 0 0"></div>
+<div class=t style="top:1060px"><div id=e1 style="font-weight:700;font-size:150px;line-height:1.25">4000 دج</div><div id=e2 style="font-size:64px;color:#80566f">بدل <s>4500 دج</s></div><div id=e3 style="margin-top:28px;font-size:52px;line-height:1.6">الدفع عند الاستلام<br>التوصيل يتزاد حسب ولايتكِ</div></div></div>
+<div class=s id=f><img src=logo.png id=l style="position:absolute;left:140px;top:430px;width:800px"><div class=t style="top:910px;font-size:62px" id=f1>جمالكِ يبدأ من الطبيعة</div>
+<div class=t id=f2 style="top:1090px;left:240px;right:240px;background:#542B45;color:#fff;border-radius:28px;padding:26px;font-weight:700;font-size:72px">اطلبي الآن</div><div class=t id=f3 dir=ltr style="top:1290px;font-size:46px">sirins-heaven.youcan.store</div></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3);
+// name, then the crop square in pack-main.jpg (x, y, size)
+const J=[['الصابون البلدي',640,370,400],['التبريمة الملكية للعروس',280,370,400],['مقشر النيلة للجسم',75,770,410],['مخمرية فرمونية',445,815,400],['صابونية النيلة الزرقاء',815,770,410]];
+J.forEach(()=>$('d').append(document.createElement('i')));
+J.forEach(k=>{const i=new Image;i.src='main.jpg';$('j').append(i)});
+const S=[['a',0,2.8],['b',2.8,9.3],['c',9.3,11.8],['e',11.8,14.8],['f',14.8,18]],X=.35;
+function up(el,t,t0){const k=ez((t-t0)/.6);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*50}px)`}
+window.seek=t=>{S.forEach(([i,s,e],n)=>{$(i).style.zIndex=n;$(i).style.opacity=n==0?1:cl((t-s)/X)*1;$(i).style.visibility=t>=s&&t<e+X+.05?'visible':'hidden'});
+ document.querySelector('#a .full').style.transform=`scale(${1+.07*t/3.2})`;up($('a1'),t,-.35);up($('a2'),t,.35);
+ const u=(t-2.8)/1.3,k=Math.max(0,Math.min(4,Math.floor(u))),v=cl(u-k);
+ [...$('j').children].forEach((im,n)=>{const [,x,y,z]=J[n],q=860/z*(1+.05*(n==k?v:1));im.style.transform=`translate(${430-(x+z/2)*q}px,${430-(y+z/2)*q}px) scale(${q})`;im.style.opacity=n<k?1:n==k?(k?cl(v/.2):1):0});
+ $('n').textContent=J[k][0];$('n').style.opacity=cl(v/.15);[...$('d').children].forEach((x,n)=>x.className=n==k?'on':'');
+ $('o').style.transform=`scale(${1+.04*cl((t-9.3)/2.8)})`;
+ $('m').style.transform=`scale(${1.08-.08*cl((t-11.8)/3)})`;up($('e1'),t,11.95);up($('e2'),t,12.35);up($('e3'),t,12.75);
+ up($('l'),t,14.9);up($('f1'),t,15.3);up($('f2'),t,15.6);up($('f3'),t,15.9)};
+seek(0)</script>
