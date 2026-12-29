@@ -5,7 +5,7 @@
   "label": "الهيدر والستايل",
   "blocks": {
    "parameters": {
-    "htmlText": "<div class='aq'><div class='aq-head'><div class='aq-in'><a class='aq-logo' href='/' aria-label='على قد الجيب، الرئيسية'><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp' alt='على قد الجيب' width='640' height='177'></a><div class='aq-nav'><a class='on' href='/'>الرئيسية</a><a href='#aq-products'>المنتجات</a><a href='/pages/shipping-delivery'>التوصيل</a><a href='/pages/faq'>الأسئلة المتكررة</a><a href='/pages/contact-us'>اتصل بنا</a></div><form class='aq-find' action='/search' method='get'><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='10.8' cy='10.8' r='6.8'/><path d='m16 16 4.6 4.6'/></svg><input type='search' name='q' required placeholder='ابحث عن هاتفك أو المنتج الذي تحتاجه…' aria-label='ابحث عن هاتفك أو المنتج الذي تحتاجه'><button type='submit'>بحث</button></form><details class='aq-menu'><summary aria-label='القائمة'><svg viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h10'/></svg></summary><div class='aq-drop'><a href='/collections/phones'>الهواتف</a><a href='/pages/shipping-delivery'>الشحن والتسليم</a><a href='/pages/how-to-pay'>طرق الدفع</a><a href='/pages/return-policy'>الاستبدال والاسترجاع</a><a href='/pages/faq'>الأسئلة المتكررة</a><a href='/pages/about-us'>من نحن</a></div></details></div></div></div>"
+    "htmlText": "<div class='aq'><div class='aq-ann'><div class='aq-in'><span>الدفع نقدا عند الاستلام</span><a href='tel:+213799858948'>اتصل بنا: <b class='aq-n'>0799 85 89 48</b></a></div></div><div class='aq-head'><div class='aq-in'><a class='aq-logo' href='/' aria-label='على قد الجيب، الرئيسية'><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp' alt='على قد الجيب' width='640' height='177'></a><div class='aq-nav'><a class='on' href='/'>الرئيسية</a><a href='#aq-products'>المنتجات</a><a href='/pages/shipping-delivery'>التوصيل</a><a href='/pages/faq'>الأسئلة المتكررة</a><a href='/pages/contact-us'>اتصل بنا</a></div><form class='aq-find' action='/search' method='get'><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='10.8' cy='10.8' r='6.8'/><path d='m16 16 4.6 4.6'/></svg><input type='search' name='q' required placeholder='ابحث عن هاتفك أو المنتج الذي تحتاجه…' aria-label='ابحث عن هاتفك أو المنتج الذي تحتاجه'><button type='submit'>بحث</button></form><details class='aq-menu'><summary aria-label='القائمة'><svg viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h10'/></svg></summary><div class='aq-drop'><a href='/collections/accessories'>الإكسسوارات</a><a href='/collections/phones'>الهواتف</a><a href='/pages/shipping-delivery'>الشحن والتسليم</a><a href='/pages/how-to-pay'>طرق الدفع</a><a href='/pages/return-policy'>الاستبدال والاسترجاع</a><a href='/pages/faq'>الأسئلة المتكررة</a><a href='/pages/about-us'>من نحن</a></div></details></div></div></div>"
    },
    "style": {
     "is-full-width": true,
@@ -19,11 +19,11 @@
   "label": "الواجهة",
   "blocks": {
    "parameters": {
-    "htmlText": "<div class='aq'><div class='aq-hero'><div class='aq-in'><div class='aq-stage'><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/hero-pocket-FIKJVMh3yxCjfaxNkaNK9wULoWx.webp' alt='' width='690' height='551' fetchpriority='high'><h1>تكنولوجيتك المفضلة… <b>بسعر على قد جيبك!</b></h1><p>اكتشف أحدث الهواتف والإكسسوارات الإلكترونية بأسعار تناسب ميزانيتك.</p><a class='aq-btn' href='#aq-products'>اكتشف المنتجات</a></div></div></div></div>"
+    "htmlText": "<div class='aq'><div class='aq-in'><div class='aq-camp'><div class='aq-say'><h1>تكنولوجيتك المفضلة… <b>بسعر على قد جيبك!</b></h1><p>مصباح يضيء مكتبك بألوان متعددة، ويريك الوقت بأرقام كبيرة.</p><a class='aq-btn' href='/pages/rgb-lamp'>اكتشف المصباح</a></div><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/lamp-desk-FIKOhclOz1FaoPvByjDOZFbx4fy.webp' alt='مصباح دائري بإضاءة ملوّنة وساعة رقمية على مكتب' width='1024' height='1024' fetchpriority='high'></div></div></div>"
    },
    "style": {
     "is-full-width": true,
-    "css-content": "{display:block}\n.aq .aq-hero{background:none!important}\n.aq .aq-foot{background:var(--nv)!important;padding:20px 0 106px!important}\n@media(min-width:1000px){.aq .aq-foot{padding:44px 0 34px!important}}"
+    "css-content": "{display:block}\n:is(#aq-life,#aq-brand),:is(#aq-life,#aq-brand) :has(.aq){width:100%!important;max-width:none!important;padding:0!important;margin:0!important}\n#aq-top{top:-37px}\n.aq-ann{background:var(--nv);color:#fff;font-size:14px}\n.aq-ann .aq-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:37px;white-space:nowrap}\n.aq .aq-ann a{color:#A5F3FC}\n.aq-ann b{font-weight:700}\n.aq .aq-foot{background:var(--nv)!important;padding:20px 0 106px!important}\n#aq-hero .aq-in{padding-top:12px}\n.aq-camp{position:relative;overflow:hidden;border-radius:28px;background:#171B2C;color:#fff}\n.aq-say{position:relative;z-index:1;padding:26px 22px 0}\n.aq .aq-camp h1{font-size:clamp(24px,7.2vw,34px);line-height:1.4}\n.aq-camp h1 b{display:block;font-weight:700;color:var(--cy)}\n.aq .aq-camp p{margin:8px 0 16px;max-width:34ch;color:#D5DEEC}\n.aq .aq-camp .aq-btn{min-height:50px;border-radius:14px;background:#fff;color:var(--nv);font-size:17px}\n.aq .aq-camp .aq-btn:hover{background:#DDF8FD}\n.aq .aq-camp img{width:100%;height:auto;margin-top:-14px;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}\n#aq-show{width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0 16px!important;box-sizing:border-box;direction:rtl}\n#aq-show .feature-product-inner{gap:0!important;overflow:hidden;background:#fff;border:1px solid var(--ln);border-radius:28px;transition:box-shadow .3s}\n#aq-show :is(h2,p,span,a){font-family:'AQ','IBM Plex Sans Arabic',sans-serif!important}\n#aq-show .product-media-slide{object-fit:cover!important}\n#aq-show #aq-sinfo{gap:8px!important;padding:20px 20px 22px!important;box-sizing:border-box}\n#aq-show #aq-stitle :is(h2,p){margin:0;font-size:clamp(21px,5.8vw,34px)!important;line-height:1.45!important;font-weight:700;color:var(--nv);text-align:right;text-wrap:balance}\n#aq-show #aq-spics{position:relative}\n#aq-show .product-media-dots{position:absolute;inset:auto 0 10px;margin:0!important}\n#aq-show .product-media-dot{background:#fff!important}\n#aq-show .product-media-dot:not(.is-active){opacity:.45}\n#aq-show #aq-stext p{margin:0;font-size:16px!important;line-height:1.75;color:#475569;text-align:right}\n#aq-show #aq-sprice .product-price-current{font-size:32px!important;font-weight:700!important;line-height:1.4;color:var(--bl)!important}\n#aq-show #aq-sbtn,#aq-show #aq-sbtn>*{width:100%!important;max-width:none!important}\n#aq-show #aq-sbtn a{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:56px;box-sizing:border-box;margin-top:6px;border-radius:16px!important;background:var(--bl)!important;color:#fff!important;font-size:18px!important;font-weight:700!important;text-decoration:none;transition:background-color .2s,transform .15s}\n#aq-show #aq-sbtn a:hover{background:#1D4ED8!important}\n#aq-show #aq-sbtn a:active{transform:scale(.98)}\n#aq-grid{margin-top:16px!important}\n#aq-grid #aq-media img{object-fit:cover!important;padding:0!important;mix-blend-mode:normal}\nbody:not(:has(#aq-grid *+*>a[href*='/products/'])) #aq-grid{display:none!important}\n.aq .aq-life{display:grid;gap:22px;padding-top:44px}\n.aq .aq-life img,.aq .aq-us img{width:100%;height:auto}\n.aq .aq-life img{border-radius:28px}\n.aq-life h2+p{margin-top:8px;color:#475569}\n.aq .aq-life ul{list-style:none;margin:14px 0 0;padding:0}\n.aq .aq-life li{margin:0;padding:13px 0;border-top:1.5px dashed #B9CEFB}\n.aq-life li b{display:block;font-size:17px;font-weight:700}\n.aq-life li span{color:#475569}\n.aq .aq-us{padding-top:34px;padding-bottom:26px}\n.aq-us>div{display:grid;overflow:hidden;padding:28px 22px 0;border-radius:28px;background:#E3ECFF}\n.aq-us p{margin-top:8px;color:#334155;max-width:44ch}\n.aq .aq-us a{display:inline-flex;align-items:center;min-height:46px;font-weight:700;color:#1D4ED8}\n.aq .aq-us img{width:min(82%,380px);margin:4px auto -26px}\n@media(min-width:700px){.aq-camp{display:grid;grid-template-columns:1fr 1.1fr;align-items:center}.aq-say{padding:36px 40px}.aq .aq-camp img{margin:0;-webkit-mask-image:linear-gradient(to left,transparent,#000 26%);mask-image:linear-gradient(to left,transparent,#000 26%)}.aq .aq-life{grid-template-columns:1.1fr 1fr;align-items:center;gap:36px}.aq-us>div{grid-template-columns:1.2fr 1fr;align-items:center;padding:0 40px}#aq-show .feature-product-inner{align-items:center!important}}\n@media(min-width:1000px){.aq .aq-foot{padding:44px 0 34px!important}#aq-hero .aq-in{padding-top:22px}.aq-camp,.aq .aq-life img,.aq-us>div,#aq-show .feature-product-inner{border-radius:36px}.aq-say{padding:0 64px}.aq .aq-camp h1{font-size:clamp(38px,3.7vw,50px)}.aq .aq-camp p{font-size:19px;margin:14px 0 26px}.aq .aq-camp .aq-btn{min-height:58px;padding:6px 36px;font-size:18px}.aq .aq-camp img{height:560px;object-fit:cover}#aq-show{padding:0 28px!important}#aq-show #aq-sinfo{gap:14px!important;padding:40px 52px!important}#aq-show #aq-sprice .product-price-current{font-size:42px!important}#aq-show #aq-stext p{font-size:18px!important}#aq-show .feature-product-inner:hover{box-shadow:0 18px 44px rgba(16,24,39,.1)}.aq .aq-life{gap:64px;padding-top:84px}.aq .aq-us{padding-top:44px;padding-bottom:44px}.aq-us>div{padding:0 64px}}"
    }
   }
  },
@@ -33,7 +33,7 @@
   "label": "عنوان المنتجات",
   "blocks": {
    "parameters": {
-    "htmlText": "<div class='aq'><div class='aq-in aq-hd'><h2>المنتجات</h2><a href='/collections/phones'>عرض الكل</a></div></div>"
+    "htmlText": "<div class='aq'><div class='aq-in aq-hd'><h2>اختيارنا لك</h2><a href='/collections/accessories'>كل الإكسسوارات</a></div></div>"
    },
    "style": {
     "is-full-width": true,
@@ -42,12 +42,115 @@
   }
  },
  {
+  "id": "aq-show",
+  "name": "feature-product",
+  "blocks": {
+   "parameters": {
+    "product-id": "01a2bf4b-d81b-7028-94d5-c395e8d8e638"
+   },
+   "style": {
+    "width": "page",
+    "media-position": "right",
+    "gap": 0,
+    "padding-top": 0,
+    "padding-bottom": 0
+   }
+  },
+  "children": [
+   {
+    "id": "aq-spics",
+    "name": "product-media",
+    "blocks": {
+     "parameters": {
+      "arrows-style": "chevrons",
+      "icon-background-style": "circle"
+     },
+     "style": {
+      "aspect-ratio": "square"
+     }
+    }
+   },
+   {
+    "id": "aq-sinfo",
+    "name": "group",
+    "blocks": {
+     "style": {
+      "alignment": "right",
+      "gap": 8,
+      "width-mode": "fill"
+     }
+    },
+    "children": [
+     {
+      "id": "aq-stitle",
+      "name": "product-title",
+      "blocks": {
+       "parameters": {
+        "level": "h2"
+       },
+       "style": {
+        "max-width": "none",
+        "text-alignment": "right",
+        "font-size": 24,
+        "text-color": "#101827"
+       }
+      }
+     },
+     {
+      "id": "aq-stext",
+      "name": "text",
+      "blocks": {
+       "parameters": {
+        "content": "<p>إضاءة بألوان متعددة، ساعة رقمية بأرقام كبيرة، ومكان تضع عليه هاتفك.</p>"
+       },
+       "style": {
+        "max-width": "none",
+        "text-alignment": "right",
+        "font-size": 16
+       }
+      }
+     },
+     {
+      "id": "aq-sprice",
+      "name": "product-price",
+      "blocks": {
+       "parameters": {
+        "show-sale-first": true
+       },
+       "style": {
+        "text-alignment": "right",
+        "font-size": 30,
+        "text-color": "#2563EB"
+       }
+      }
+     },
+     {
+      "id": "aq-sbtn",
+      "name": "button",
+      "blocks": {
+       "parameters": {
+        "label": "اطلب الآن",
+        "type": "external-link",
+        "target-external-section": "/pages/rgb-lamp"
+       },
+       "style": {
+        "accent-color": "#2563EB",
+        "font-size": 18
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "label": "عرض المنتج الرئيسي"
+ },
+ {
   "id": "aq-grid",
   "name": "feature-collection-grid",
   "label": "شبكة المنتجات",
   "blocks": {
    "parameters": {
-    "category-id": "01a2ba0b-757c-7e35-afa7-4805fed4ebd5",
+    "category-id": "01a2bf4b-aa12-7b3b-a4d7-b69daadf343b",
     "carousel-on-mobile": false,
     "product-count": 12,
     "columns": 4,
@@ -126,6 +229,20 @@
   }
  },
  {
+  "id": "aq-life",
+  "name": "html-editor",
+  "label": "الاستعمال اليومي",
+  "blocks": {
+   "parameters": {
+    "htmlText": "<div class='aq'><div class='aq-in aq-life'><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/lamp-bedroom-FIKOhdHFiwslNlbhtJwayhgivs3.webp' alt='المصباح على طاولة خشبية بجانب السرير' width='1024' height='1024' loading='lazy'><div><h2>على مكتبك في النهار، وقرب سريرك في الليل</h2><p>قطعة واحدة تعطيك الإضاءة والوقت، وتترك مكانا لهاتفك.</p><ul><li><b>إضاءة بألوان متعددة</b><span>ألوان متدرجة على طول القوس.</span></li><li><b>ساعة رقمية واضحة</b><span>أرقام بيضاء كبيرة على شاشة سوداء.</span></li><li><b>مكان لهاتفك</b><span>سطح فوق الساعة تضعه عليه.</span></li></ul></div></div></div>"
+   },
+   "style": {
+    "is-full-width": true,
+    "css-content": "{ }"
+   }
+  }
+ },
+ {
   "id": "aq-steps",
   "name": "html-editor",
   "label": "كيفاش تطلب",
@@ -140,12 +257,26 @@
   }
  },
  {
+  "id": "aq-brand",
+  "name": "html-editor",
+  "label": "تعريف المتجر",
+  "blocks": {
+   "parameters": {
+    "htmlText": "<div class='aq'><div class='aq-in aq-us'><div><div><h2>على قد الجيب</h2><p>متجر جزائري للهواتف والإكسسوارات الإلكترونية. نختار منتجات تعجبك بسعر يناسب ميزانيتك، وتدفع عندما تستلم.</p><a href='/pages/about-us'>تعرّف علينا</a></div><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/hero-pocket-FIKJVMh3yxCjfaxNkaNK9wULoWx.webp' alt='' width='690' height='551' loading='lazy'></div></div></div>"
+   },
+   "style": {
+    "is-full-width": true,
+    "css-content": "{ }"
+   }
+  }
+ },
+ {
   "id": "aq-foot",
   "name": "html-editor",
   "label": "الفوتر وشريط الهاتف",
   "blocks": {
    "parameters": {
-    "htmlText": "<div class='aq'><svg class='aq-rim' viewBox='0 0 1440 90' preserveAspectRatio='none' aria-hidden='true'><path fill='#101827' d='M0 8C420 84 940 84 1440 2V90H0Z'/><g fill='none'><path stroke='#2563EB' stroke-width='5' vector-effect='non-scaling-stroke' d='M0 8C420 84 940 84 1440 2'/><path stroke='#22D3EE' stroke-width='2' stroke-dasharray='10 8' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M0 26C420 102 940 102 1440 20'/></g></svg><div class='aq-foot'><div class='aq-in'><div class='aq-call'><h2>تحتاج مساعدة في الاختيار؟</h2><p>اتصل بنا وسنساعدك على إيجاد الهاتف المناسب لك ولميزانيتك.</p><a class='aq-btn' href='tel:+213799858948'>اتصل بنا: <span class='aq-n'>0799 85 89 48</span></a></div><div class='aq-links'><div><h3>المتجر</h3><a href='/collections/phones'>الهواتف</a><a href='/pages/about-us'>من نحن</a><a href='/pages/how-to-pay'>طرق الدفع</a><a href='/pages/faq'>الأسئلة المتكررة</a></div><div><h3>السياسات</h3><a href='/pages/shipping-delivery'>الشحن والتسليم</a><a href='/pages/return-policy'>الاستبدال والاسترجاع</a><a href='/pages/confidentiality'>سياسة الخصوصية</a><a href='/pages/terms-and-conditions'>شروط الاستخدام</a></div></div><div class='aq-end'><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp' alt='على قد الجيب' width='640' height='177' loading='lazy'><small>© 2026 على قد الجيب. جميع الحقوق محفوظة.</small></div></div></div><div class='aq-bar'><a class='on' href='/'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 11 12 4l8 7v8.5H4z'/></svg>الرئيسية</a><a href='#aq-products'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='6.5' y='2.5' width='11' height='19' rx='2.8'/><path d='M10.5 5.6h3'/></svg>المنتجات</a><a href='/pages/shipping-delivery'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M2.5 6h11.5v10.5H2.5zM14 10h4l3.5 3.5v3H14z'/><circle cx='7' cy='17.5' r='2'/><circle cx='17.5' cy='17.5' r='2'/></svg>التوصيل</a><a href='tel:+213799858948'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3.5h3.5l1.8 4.5-2.2 1.7a12 12 0 0 0 6.2 6.2l1.7-2.2 4.5 1.8V19a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 3.2 5.5 1.8 1.8 0 0 1 5 3.5z'/></svg>اتصل</a></div><</div>"
+    "htmlText": "<div class='aq'><svg class='aq-rim' viewBox='0 0 1440 90' preserveAspectRatio='none' aria-hidden='true'><path fill='#101827' d='M0 8C420 84 940 84 1440 2V90H0Z'/><g fill='none'><path stroke='#2563EB' stroke-width='5' vector-effect='non-scaling-stroke' d='M0 8C420 84 940 84 1440 2'/><path stroke='#22D3EE' stroke-width='2' stroke-dasharray='10 8' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M0 26C420 102 940 102 1440 20'/></g></svg><div class='aq-foot'><div class='aq-in'><div class='aq-call'><h2>تحتاج مساعدة في الاختيار؟</h2><p>اتصل بنا وسنساعدك على إيجاد المنتج المناسب لك ولميزانيتك.</p><a class='aq-btn' href='tel:+213799858948'>اتصل بنا: <span class='aq-n'>0799 85 89 48</span></a></div><div class='aq-links'><div><h3>المتجر</h3><a href='/collections/accessories'>الإكسسوارات</a><a href='/collections/phones'>الهواتف</a><a href='/pages/about-us'>من نحن</a><a href='/pages/how-to-pay'>طرق الدفع</a><a href='/pages/faq'>الأسئلة المتكررة</a></div><div><h3>السياسات</h3><a href='/pages/shipping-delivery'>الشحن والتسليم</a><a href='/pages/return-policy'>الاستبدال والاسترجاع</a><a href='/pages/confidentiality'>سياسة الخصوصية</a><a href='/pages/terms-and-conditions'>شروط الاستخدام</a></div></div><div class='aq-end'><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp' alt='على قد الجيب' width='640' height='177' loading='lazy'><small>© 2026 على قد الجيب. جميع الحقوق محفوظة.</small></div></div></div><div class='aq-bar'><a class='on' href='/'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 11 12 4l8 7v8.5H4z'/></svg>الرئيسية</a><a href='#aq-products'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='6.5' y='2.5' width='11' height='19' rx='2.8'/><path d='M10.5 5.6h3'/></svg>المنتجات</a><a href='/pages/shipping-delivery'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M2.5 6h11.5v10.5H2.5zM14 10h4l3.5 3.5v3H14z'/><circle cx='7' cy='17.5' r='2'/><circle cx='17.5' cy='17.5' r='2'/></svg>التوصيل</a><a href='tel:+213799858948'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3.5h3.5l1.8 4.5-2.2 1.7a12 12 0 0 0 6.2 6.2l1.7-2.2 4.5 1.8V19a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 3.2 5.5 1.8 1.8 0 0 1 5 3.5z'/></svg>اتصل</a></div></div>"
    },
    "style": {
     "is-full-width": true,
