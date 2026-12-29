@@ -10,15 +10,15 @@
 .aq-pkt li>i{grid-row:span 2;padding-top:7px;font:700 34px/1 'AqClock',monospace;color:var(--cy);text-align:center}
 .aq-pkt li b{font-family:'Aq',sans-serif;font-size:21px;line-height:1.5}
 .aq-pkt li span{font-size:16px;line-height:1.7;color:#C3CDE2}
+@media(min-width:700px){.aq-pkt{padding:78px 46px 104px}.aq-pkt ol{grid-template-columns:repeat(3,1fr);gap:30px}.aq-pkt li{grid-template-columns:1fr}.aq-pkt li>i{grid-row:auto;font-size:46px;text-align:right;padding-bottom:16px}}
 @media(min-width:900px){
 .aq-pk{padding:0 0 120px}
 .aq-pk .aq-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
 .aq-pk h2{padding-bottom:46px}
 .aq.aq-pk .aq-peek{width:min(40vw,500px);margin:0 0 calc(-.27*min(40vw,500px) - 16px)}
 .aq-pkt{grid-column:1/-1;padding:104px 72px 118px}
-.aq-pkt ol{grid-template-columns:repeat(3,1fr);gap:48px}
-.aq-pkt li{grid-template-columns:1fr}
-.aq-pkt li>i{grid-row:auto;font-size:52px;text-align:right;padding-bottom:16px}
+.aq-pkt ol{gap:48px}
+.aq-pkt li>i{font-size:52px}
 .aq-pkt li b{font-size:25px}
 .aq-pkt li span{font-size:17px}
 }

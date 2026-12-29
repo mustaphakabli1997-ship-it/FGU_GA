@@ -1,5 +1,5 @@
 /* product page: night gallery, paper sheet with the real YouCan order form */
-#aq-item{position:relative;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:var(--pp);direction:rtl}
+#aq-item{position:relative;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:var(--pp)!important;direction:rtl}
 #aq-item .feature-product-inner{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
 /* the studio room goes on behind the photo, so the gallery has no edges */
 #aq-item #aq-pics{--g:min(100vw,54svh);--t:72px;position:relative;width:100%!important;max-width:none!important;margin:0!important;padding:var(--t) 0 0!important;overflow:hidden;background:#1C242C url({{far-studio}}) 50% calc(var(--t) - var(--g))/calc(3*var(--g)) calc(3*var(--g)) no-repeat}
@@ -29,7 +29,7 @@
 #aq-item :is(.ec-label,.ec-input,.ec-select,.ec-textarea,.ec-error,.ec-cta-button){font-family:'IBM Plex Sans Arabic',sans-serif!important}
 #aq-item .ec-field{gap:7px!important}
 #aq-item .ec-label{font-size:15px!important;font-weight:500!important;color:var(--ink)!important}
-#aq-item .ec-required-mark{color:var(--bl)}
+body #aq-item .ec-required-mark{color:var(--bl)}
 #aq-item :is(.ec-input,.ec-select){height:56px!important;padding:0 18px!important;border:1.5px solid transparent!important;border-radius:16px!important;background-color:#EEF1F7!important;font-size:16.5px!important;font-weight:500!important;color:var(--ink)!important;text-align:right!important;transition:background-color .2s,border-color .2s,box-shadow .2s!important}
 #aq-item .ec-input::placeholder{color:transparent!important}
 #aq-item :is(.ec-input,.ec-select):focus{background-color:#fff!important;border-color:var(--bl)!important;box-shadow:0 0 0 4px rgb(34 211 238/.28)!important}

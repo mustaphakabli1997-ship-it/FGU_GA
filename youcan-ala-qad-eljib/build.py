@@ -65,16 +65,18 @@ SECTIONS = {
         own('aq-foot')],
 }
 FILES = {'aq-top': 'top', 'aq-hero': 'film', 'aq-pocket': 'pocket', 'aq-ask': 'ask', 'aq-foot': 'foot', 'aq-look': 'look', 'aq-more': 'more'}
-CSS = {'home': ['base.css', 'film.css', 'gallery.css', 'shop.css', 'pocket.css', 'ask.css', 'buy.css', 'foot.css'],
-       'item': ['base.css', 'gallery.css', 'item.css', 'look.css', 'more.css', 'pocket.css', 'ask.css', 'end.css', 'buy.css', 'foot.css']}
+# our blocks carry the css; YouCan's own blocks are styled from aq-top (and from their neighbour: aq-room in more, aq-end in foot)
+CSS = {'home': {'aq-top': 'base gallery shop buy', 'aq-hero': 'film', 'aq-pocket': 'pocket', 'aq-ask': 'ask', 'aq-foot': 'foot'},
+       'item': {'aq-top': 'base gallery item buy', 'aq-look': 'look', 'aq-more': 'more', 'aq-pocket': 'pocket', 'aq-ask': 'ask', 'aq-foot': 'end foot'}}
 mine = lambda page: [x['id'] for x in SECTIONS[page]() if x['name'] == 'html-editor']
 def squeeze(t):
     t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
     t = re.sub(r'\s*\n\s*', '', t).replace(';}', '}')
     return re.sub(r'\s*([{};])\s*', r'\1', t).strip()
 
-def css(page, urls):
-    t = squeeze('\n'.join(S(f) for f in CSS[page] if (R / 'src' / f).exists()))
+def css(page, sec, urls):
+    """YouCan puts #<section id> in front of the first rule and prints the rest as it is"""
+    t = ('' if sec == 'aq-top' else '{display:block}') + squeeze('\n'.join(S(f + '.css') for f in CSS[page][sec].split()))
     ids = ','.join('#' + i for i in mine(page) if i != 'aq-top')
     t = re.sub(r'\{\{([a-z]+-[\w-]+)\}\}', lambda m: urls[m.group(1)], t)
     return t.replace('{{WIDE}}', f':is({ids}),:is({ids}) :has(>.aq,>*>.aq,>*>*>.aq)').replace('{{F}}', CDN)
@@ -97,7 +99,9 @@ def dev(d):
         t = (d / f's-{page}.html').read_text()
         for i in mine(page):
             t = t.replace(f'<i>{i}</i>', html(i, page, loc), 1)
-        t = t.replace('</head>', '<style>#aq-top ' + css(page, loc) + '</style></head>', 1)
+        for i in mine(page):                       # as on the live page: inside the block's own <style>, before the rules YouCan prints for nested blocks
+            k = t.index('</style>', re.search(rf'<style[^>]*>\s*#{i} >', t).end())
+            t = t[:k] + f'#{i} ' + css(page, i, loc) + t[k:]
         t = re.sub(r'(out/[\w-]+\.webp)\?width=\d+', r'\1', t)
         a = t.find('comparison-slider-track">')
         if a > 0:                                  # local stand-ins for the two slider photos
@@ -116,7 +120,7 @@ def build(page, slots=False):
         x['label'] = LABEL[x['id']]
         if x['name'] != 'html-editor': continue
         x['blocks']['parameters']['htmlText'] = html(x['id'], page, URL)
-        if x['id'] == 'aq-top': x['blocks']['style']['css-content'] = css(page, URL)
+        x['blocks']['style']['css-content'] = css(page, x['id'], URL)
     return json.loads(re.sub(r'\{\{([\w-]+)\}\}', lambda m: URL[m.group(1)], json.dumps(out, ensure_ascii=False)))
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 /* full-width room changer: YouCan's own comparison slider */
-#aq-room{position:relative;z-index:3;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:0!important;background:var(--nt);direction:rtl}
+#aq-room{position:relative;z-index:3;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:0!important;background:var(--nt)!important;direction:rtl}
 #aq-room #aq-roomt{width:var(--w)!important;max-width:none!important;margin:0 auto!important;padding:0 0 26px!important;gap:0!important;box-sizing:border-box}
 #aq-room #aq-roomt>*{width:100%!important;max-width:none!important;padding:0!important}
 #aq-room #aq-roomh h2{margin:0;font-family:'Aq',sans-serif!important;font-weight:700!important;font-size:clamp(29px,7.6vw,56px)!important;line-height:1.32!important;color:#fff!important;text-align:right!important;text-wrap:balance}

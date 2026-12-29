@@ -1,9 +1,10 @@
 /* gallery shared by the home card and the product page */
-:is(#aq-show,#aq-item) .product-media-arrow{width:52px;height:52px;background:rgb(12 16 31/.6);box-shadow:inset 0 0 0 1px rgb(255 255 255/.16);transition:background-color .2s,transform .3s var(--ez)}
+/* "body" in front: YouCan prints its own #id rules after these, so an equal weight would lose */
+body :is(#aq-show,#aq-item) .product-media-arrow{width:52px;height:52px;background:rgb(12 16 31/.6);box-shadow:inset 0 0 0 1px rgb(255 255 255/.16);transition:background-color .2s,transform .3s var(--ez)}
 :is(#aq-show,#aq-item) .product-media-arrow-prev{inset-inline-start:22px}
 :is(#aq-show,#aq-item) .product-media-arrow-next{inset-inline-end:22px}
-@media(hover:hover){:is(#aq-show,#aq-item) .product-media-arrow:hover{background:rgb(12 16 31/.95)}}
-@media(max-width:999px),(hover:none){:is(#aq-show,#aq-item) .product-media-arrow{display:none}}
+@media(hover:hover){body :is(#aq-show,#aq-item) .product-media-arrow:hover{background:rgb(12 16 31/.95)}}
+@media(max-width:999px),(hover:none){body :is(#aq-show,#aq-item) .product-media-arrow{display:none}}
 :is(#aq-show,#aq-item) .product-media-dots{position:absolute;z-index:3;inset-inline:0;bottom:18px;display:flex!important;justify-content:center;gap:7px;margin:0!important;padding:0!important}
 :is(#aq-show,#aq-item) .product-media-dot{position:relative;width:26px!important;height:4px!important;padding:0!important;border:0!important;border-radius:9px!important;background:rgb(255 255 255/.42)!important;opacity:1!important;transition:width .4s var(--ez),background-color .3s}
 :is(#aq-show,#aq-item) .product-media-dot:after{content:'';position:absolute;inset:-16px -3px}

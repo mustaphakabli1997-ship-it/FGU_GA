@@ -1,5 +1,5 @@
 /* last scene: live price and order button over the lit lamp */
-#aq-end{position:relative;z-index:7;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:radial-gradient(60% 42% at 50% 62%,rgb(255 125 184/.3),transparent 70%),radial-gradient(46% 36% at 30% 74%,rgb(95 227 244/.24),transparent 70%),var(--nt);border-radius:34px 34px 0 0;direction:rtl;overflow:hidden}
+#aq-end{position:relative;z-index:7;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:radial-gradient(60% 42% at 50% 62%,rgb(255 125 184/.3),transparent 70%),radial-gradient(46% 36% at 30% 74%,rgb(95 227 244/.24),transparent 70%),var(--nt)!important;border-radius:34px 34px 0 0;direction:rtl;overflow:hidden}
 #aq-end:after{content:'';display:block;width:min(106vw,560px);aspect-ratio:1/.875;margin:22px auto 0;background:url({{cut-studio}}?width=1000) 50%/100% auto no-repeat}
 #aq-end~#aq-foot .aq-ft{margin-top:0;padding-top:56px;border-radius:0;border-top:2px solid;border-image:var(--lit) 1}
 #aq-end .feature-product-inner{display:block!important;width:var(--w)!important;max-width:none!important;margin:0 auto!important;padding:64px 0 0!important}
@@ -11,7 +11,7 @@
 #aq-end #aq-ebtn{margin-top:24px!important}
 #aq-end #aq-ebtn a{min-height:62px;padding:0 28px!important;font-size:clamp(16px,4.5vw,19px)!important}
 @media(min-width:900px){
-#aq-end{border-radius:48px 48px 0 0;background:radial-gradient(38% 60% at 27% 56%,rgb(255 125 184/.26),transparent 70%),radial-gradient(30% 46% at 20% 74%,rgb(95 227 244/.2),transparent 70%),var(--nt)}
+#aq-end{border-radius:48px 48px 0 0;background:radial-gradient(38% 60% at 27% 56%,rgb(255 125 184/.26),transparent 70%),radial-gradient(30% 46% at 20% 74%,rgb(95 227 244/.2),transparent 70%),var(--nt)!important}
 #aq-end:after{position:absolute;margin:0;inset:auto auto 0 max(3vw,(100vw - 1240px)/2 - 30px);width:min(46vw,680px)}
 #aq-end .feature-product-inner{padding:130px 0 190px!important}
 #aq-end #aq-ein{align-items:flex-start!important;width:46%!important;margin:0!important}
