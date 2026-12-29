@@ -18,14 +18,16 @@
 
 @media(min-width:900px) and (min-aspect-ratio:11/10){#aq-buy{bottom:26px;width:min(40vw,540px)!important;margin:0 max(28px,(100vw - 1240px)/2) 0 auto!important}#aq-buy .product-price-current{font-size:32px!important}#aq-item~#aq-buy{margin:0 auto!important}}
 @media(min-width:900px) and (max-width:1239px) and (min-aspect-ratio:11/10){#aq-buy{width:400px!important}#aq-buy #aq-btitle{display:none!important}}
-/* step aside while the card, the form or the last scene shows its own order button */
+/* step aside while the card, the form or the last scene shows its own order button, and at the end of the page */
 body:has(#aq-form :is(input,select):focus) #aq-buy{visibility:hidden}
 @supports (animation-timeline:view()) and (timeline-scope:--a){
 .page-builder{timeline-scope:--aq-own,--aq-own2}
 :is(#aq-show #aq-sinfo,#aq-form){view-timeline:--aq-own block}
-#aq-end{view-timeline:--aq-own2 block}
-#aq-buy{animation:aq-away linear both,aq-gone linear both;animation-timeline:--aq-own,--aq-own2;animation-range:normal,entry 0% entry 26%}
+:is(#aq-end,.page-builder:not(:has(#aq-end)) .aq-ft){view-timeline:--aq-own2 block}
+#aq-buy{animation:aq-away linear both,aq-gone linear both;animation-timeline:--aq-own,--aq-own2;animation-range:normal,entry 30px entry 160px}
 #aq-buy:has(:focus-visible){animation:none}
-@keyframes aq-away{0%,100%{transform:none}14%,86%{transform:translateY(170%)}}
-@keyframes aq-gone{to{opacity:0;visibility:hidden}}
+/* only transforms here: an animated opacity would switch the bar's glass off */
+@keyframes aq-away{0%,12.5%,100%{transform:none}22%,84%{transform:translateY(170%)}}
+@keyframes aq-gone{to{transform:translateY(340%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#aq-buy{animation-name:aq-off,aq-off2}@keyframes aq-off{17%,84%{visibility:hidden}}@keyframes aq-off2{to{visibility:hidden}}}
 }

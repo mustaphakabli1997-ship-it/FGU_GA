@@ -45,4 +45,4 @@ body:has(cart-side-summary) .aq-dark{animation:aq-lit 1.5s .1s backwards}
 .aq .aq-say h2{bottom:calc(100svh - 53svh);font-size:min(4.5vw,8.6svh)}
 .aq .aq-say p{top:55svh;font-size:min(1.45vw,20px);font-size:clamp(16px,1.45vw,21px);line-height:1.75;color:#C9D2E6}
 }
-@media(prefers-reduced-motion:reduce){.aq-st{position:absolute}.aq-s2,.aq-s3{height:100svh}}
+@media(prefers-reduced-motion:reduce){.aq-sc{overflow:clip}.aq-st{position:absolute}.aq-s2,.aq-s3{height:100svh}}

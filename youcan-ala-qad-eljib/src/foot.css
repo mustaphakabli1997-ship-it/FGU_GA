@@ -10,3 +10,6 @@
 .aq-cr{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
 .aq .aq-cr img{width:150px;height:auto}
 @media(min-width:900px){.aq-ft{padding:170px 0 44px;border-radius:48px 48px 0 0}.aq-ft .aq-in{grid-template-columns:1.25fr 1fr;gap:64px 80px}.aq-lk{padding:0 56px 0 0;border-top:0;border-inline-start:2px dashed rgb(34 211 238/.4)}.aq-cr{grid-column:1/-1}.aq .aq-cr img{width:190px}}
+
+/* where the buy bar leaves before the end (see buy.css), its place is not kept free */
+@supports (animation-timeline:view()) and (timeline-scope:--a){.page-builder:not(:has(#aq-end)) .aq-ft{padding-top:66px}@media(min-width:900px){.page-builder:not(:has(#aq-end)) .aq-ft{padding-top:96px}}}
