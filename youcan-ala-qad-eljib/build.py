@@ -38,9 +38,9 @@ SECTIONS = {
             title('aq-stitle', 'h2'),
             text('aq-stext', 'إضاءة بألوان متعددة، ساعة رقمية بأرقام كبيرة، ومكان تضع عليه هاتفك.'),
             price('aq-sprice'), button('aq-sbtn', 'اطلب الآن', ORDER), button('aq-sbtn2', 'شاهد كل التفاصيل', '/pages/rgb-lamp')])]),
-        block('aq-grid', 'feature-collection-grid', {'category-id': CAT, 'carousel-on-mobile': False, 'product-count': 12, 'columns': 4, 'mobile-columns': 2, 'horizontal-gap': 12, 'vertical-gap': 12}, {'width': 'page', 'alignment': 'right', 'gap': 0}, [
+        block('aq-grid', 'feature-collection-grid', {'category-id': CAT, 'carousel-on-mobile': False, 'product-count': 12, 'columns': 4, 'mobile-columns': 2, 'horizontal-gap': 12, 'vertical-gap': 30}, {'width': 'page', 'alignment': 'right', 'gap': 0}, [
             head('aq-gridh', 'الإكسسوارات'),
-            block('aq-card', 'feature-collection-product-card', None, {'vertical-gap': 0}, [block('aq-media', 'product-card-media', None, {'aspect-ratio': 'square'}), title('aq-name', 'h3'), price('aq-price')])]),
+            block('aq-card', 'feature-collection-product-card', None, {'vertical-gap': 0}, [block('aq-media', 'product-card-media', None, {'aspect-ratio': 'square'}), title('aq-name', 'h3'), price('aq-price'), text('aq-cta', 'اطلب الآن')])]),
         own('aq-pocket'), own('aq-ask'), bar(ORDER), own('aq-foot')],
     'item': lambda: [
         own('aq-top'),

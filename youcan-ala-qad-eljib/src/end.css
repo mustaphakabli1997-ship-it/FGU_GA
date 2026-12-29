@@ -10,6 +10,7 @@
 #aq-end .product-price-current{font-size:44px!important;color:#fff!important}
 #aq-end #aq-ebtn{margin-top:24px!important}
 #aq-end #aq-ebtn a{min-height:62px;padding:0 28px!important;font-size:clamp(16px,4.5vw,19px)!important}
+@media(max-width:359px){#aq-end #aq-ebtn a{padding:0 18px!important;font-size:15px!important}}
 @media(min-width:900px){
 #aq-end{border-radius:48px 48px 0 0;background:radial-gradient(38% 60% at 27% 56%,rgb(255 125 184/.26),transparent 70%),radial-gradient(30% 46% at 20% 74%,rgb(95 227 244/.2),transparent 70%),var(--nt)!important}
 #aq-end:after{position:absolute;margin:0;inset:auto auto 0 max(3vw,(100vw - 1240px)/2 - 30px);width:min(46vw,680px)}

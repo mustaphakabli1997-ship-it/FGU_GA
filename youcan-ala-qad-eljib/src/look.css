@@ -13,6 +13,7 @@
 #aq-l0:checked~* [for=aq-l0],#aq-l1:checked~* [for=aq-l1],#aq-l2:checked~* [for=aq-l2],#aq-l3:checked~* [for=aq-l3],#aq-l4:checked~* [for=aq-l4]{background:#fff;color:var(--ink)}
 #aq-l0:checked~* [for=aq-l0]+p,#aq-l1:checked~* [for=aq-l1]+p,#aq-l2:checked~* [for=aq-l2]+p,#aq-l3:checked~* [for=aq-l3]+p,#aq-l4:checked~* [for=aq-l4]+p{opacity:1;visibility:visible;transform:none}
 #aq-l0:focus-visible~* [for=aq-l0],#aq-l1:focus-visible~* [for=aq-l1],#aq-l2:focus-visible~* [for=aq-l2],#aq-l3:focus-visible~* [for=aq-l3],#aq-l4:focus-visible~* [for=aq-l4]{outline:3px solid var(--cy);outline-offset:3px}
+@media(max-width:374px){.aq-opt{gap:16px 0}.aq-opt label{padding:9px 7px;font-size:14.5px}}
 @media(min-width:600px) and (max-width:899px){.aq-lens{width:min(100%,58svh);margin:0 auto}.aq-opt{justify-content:center;gap:16px 10px}.aq-lk2 :is(h2,.aq-opt p){text-align:center}}
 @media(min-width:900px){
 .aq-lk2{padding:130px 0;border-radius:48px 48px 0 0}

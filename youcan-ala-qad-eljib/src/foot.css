@@ -1,7 +1,7 @@
 .aq-ft{position:relative;z-index:7;margin-top:-86px;padding:150px 0 34px;background:var(--nt);color:#C3CDE2;border-radius:34px 34px 0 0}
 .aq-ft .aq-in{display:grid;gap:40px}
 .aq-ft h2{color:#fff}
-.aq-tel{display:inline-block;margin-top:14px;color:#fff!important;font:700 clamp(29px,8.3vw,56px)/1.2 'AqClock',monospace;direction:ltr;letter-spacing:.01em;white-space:nowrap}
+.aq-tel{display:inline-block;margin-top:14px;color:#fff!important;font:700 clamp(22px,8.3vw,56px)/1.2 'AqClock',monospace;direction:ltr;letter-spacing:.01em;white-space:nowrap}
 .aq-tel+p{margin-top:12px;max-width:34ch}
 .aq-lk{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding-top:28px;border-top:2px dashed rgb(34 211 238/.4)}
 .aq-lk a{display:block;padding:8px 0;font-size:16px;transition:color .2s}
