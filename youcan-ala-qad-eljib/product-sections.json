@@ -1,0 +1,223 @@
+[
+ {
+  "id": "aq-top",
+  "name": "html-editor",
+  "label": "الهيدر والستايل",
+  "blocks": {
+   "parameters": {
+    "htmlText": "<div class='aq'><div class='aq-head'><div class='aq-in'><a class='aq-logo' href='/' aria-label='على قد الجيب، الرئيسية'><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp' alt='على قد الجيب' width='640' height='177'></a><div class='aq-nav'><a href='/'>الرئيسية</a><a href='/collections/phones'>المنتجات</a><a href='/pages/shipping-delivery'>التوصيل</a><a href='/pages/faq'>الأسئلة المتكررة</a><a href='/pages/contact-us'>اتصل بنا</a></div><form class='aq-find' action='/search' method='get'><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='10.8' cy='10.8' r='6.8'/><path d='m16 16 4.6 4.6'/></svg><input type='search' name='q' required placeholder='ابحث عن هاتفك أو المنتج الذي تحتاجه…' aria-label='ابحث عن هاتفك أو المنتج الذي تحتاجه'><button type='submit'>بحث</button></form><details class='aq-menu'><summary aria-label='القائمة'><svg viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h10'/></svg></summary><div class='aq-drop'><a href='/collections/phones'>الهواتف</a><a href='/pages/shipping-delivery'>الشحن والتسليم</a><a href='/pages/how-to-pay'>طرق الدفع</a><a href='/pages/return-policy'>الاستبدال والاسترجاع</a><a href='/pages/faq'>الأسئلة المتكررة</a><a href='/pages/about-us'>من نحن</a></div></details></div></div></div>"
+   },
+   "style": {
+    "is-full-width": true,
+    "css-content": "{display:block}\n@font-face{font-family:'AQ';src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.2.8/files/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}\n@font-face{font-family:'AQ';src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.2.8/files/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F}\n@font-face{font-family:'AQ';src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.2.8/files/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}\n@font-face{font-family:'AQ';src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.2.8/files/ibm-plex-sans-arabic-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F}\n@font-face{font-family:'AQ';src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.2.8/files/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}\n@font-face{font-family:'AQ';src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.2.8/files/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F}\nhtml{scroll-behavior:smooth}\nbody{overflow-x:clip;background:#F8FAFC!important;--nv:#101827;--bl:#2563EB;--cy:#22D3EE;--tx:#111827;--mu:#64748B;--ln:#E5E7EB}\n:is(#aq-top,#aq-hero,#aq-products,#aq-soon,#aq-steps,#aq-sure,#aq-foot),:is(#aq-top,#aq-hero,#aq-products,#aq-soon,#aq-steps,#aq-sure,#aq-foot) :has(.aq){width:100%!important;max-width:none!important;padding:0!important;margin:0!important}\n.aq,.aq *{box-sizing:border-box}\n.aq{font-family:'AQ','IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl;text-align:right;color:var(--tx);font-size:16px;line-height:1.7;width:100%}\n.aq p{margin:0;font-size:inherit;line-height:inherit;color:inherit}\n.aq a{color:inherit;text-decoration:none}\n.aq img,.aq svg{display:block}\n.aq svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}\n.aq h1,.aq h2,.aq h3{font-family:inherit;margin:0;color:inherit;font-weight:700;line-height:1.35;letter-spacing:0;text-wrap:balance}\n.aq h2{font-size:clamp(23px,6vw,36px)}\n.aq-in{max-width:1240px;margin:0 auto;padding:0 16px}\n.aq-n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}\n.aq .aq-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:6px 30px;border:0;border-radius:16px;background:var(--bl);color:#fff;font:700 18px/1.3 'AQ','IBM Plex Sans Arabic',sans-serif;transition:background-color .2s,transform .15s}\n.aq .aq-btn:hover{background:#1D4ED8}\n.aq .aq-btn:active{transform:scale(.97)}\n.aq :is(a,button,summary,input):focus-visible{outline:3px solid var(--cy);outline-offset:2px}\n[id^=aq-]{scroll-margin-top:128px}\n#aq-top{position:sticky;top:0;z-index:60}\n.aq-head{background:#fff;border-bottom:1px solid var(--ln)}\n.aq-head .aq-in{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding-top:8px;padding-bottom:10px;position:relative}\n.aq .aq-logo img{width:152px;height:auto;max-width:none}\n.aq-nav{display:none}\n.aq .aq-find{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:8px;height:46px;margin:0;padding:0 14px 0 5px;border:1px solid var(--ln);border-radius:14px;background:#F8FAFC;transition:border-color .2s}\n.aq .aq-find:focus-within{border-color:var(--bl);background:#fff}\n.aq-find svg{width:21px;height:21px;flex:none;color:var(--bl);stroke-width:2.2}\n.aq .aq-find input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;color:var(--tx);font:500 16px 'AQ','IBM Plex Sans Arabic',sans-serif;text-overflow:ellipsis}\n.aq .aq-find input::placeholder{color:var(--mu);opacity:1;font-size:14.5px}\n.aq .aq-find button{display:none;height:36px;padding:0 16px;border:0;border-radius:10px;background:var(--bl);color:#fff;font:700 15px 'AQ','IBM Plex Sans Arabic',sans-serif}\n.aq .aq-find:focus-within button{display:block}\n.aq-menu summary{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;cursor:pointer;list-style:none;margin-left:-8px}\n.aq-menu summary::-webkit-details-marker{display:none}\n.aq-menu summary svg{width:27px;height:27px;stroke-width:2.2}\n.aq-drop{position:absolute;top:62px;left:16px;right:16px;padding:6px 18px;border:1px solid var(--ln);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(16,24,39,.16);z-index:5}\n.aq-drop a{display:block;padding:12px 0;font-weight:500;font-size:17px;border-bottom:1px solid var(--ln)}\n.aq .aq-drop a:last-child{border:0}\n.aq .aq-rim{width:100%;height:52px;margin:14px 0 -1px;overflow:visible;stroke:none}\n.aq-foot{position:relative;background:var(--nv);color:#fff;padding:20px 0 106px}\n.aq-foot .aq-in{display:grid;gap:34px}\n.aq .aq-call p{color:#CBD5E1;margin:4px 0 16px;max-width:42ch}\n.aq-links{display:grid;grid-template-columns:1fr 1fr;gap:16px}\n.aq .aq-links h3{font-size:17px}\n.aq .aq-links a{display:block;padding:9px 0;color:#CBD5E1}\n.aq .aq-links a:hover{color:var(--cy)}\n.aq-end{display:grid;gap:14px;padding-top:22px;border-top:1px solid #2B3649}\n.aq .aq-end img{width:180px;height:auto}\n.aq-end small{font-size:14px;color:#94A3B8}\n@media(max-width:350px){.aq .aq-find input::placeholder{font-size:13px}}\n@media(min-width:700px){.aq .aq-stage{padding:44px 44px 40px;min-height:330px}.aq .aq-stage p{width:46%;font-size:17px}.aq .aq-stage img{left:10px;width:min(46%,430px)}.aq-deal{padding:36px 36px 24px}.aq .aq-deal ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}}\n@media(min-width:1000px){[id^=aq-]{scroll-margin-top:90px}.aq-in{padding:0 28px}.aq-head .aq-in{display:flex;gap:30px;height:80px;padding-top:0;padding-bottom:0}.aq .aq-logo img{width:186px}.aq-nav{display:flex;gap:24px;font-weight:500;white-space:nowrap}.aq .aq-nav a{padding:6px 0;border-bottom:3px solid transparent}.aq .aq-nav a:hover,.aq .aq-nav a.on{border-color:var(--cy)}.aq .aq-find{width:360px;flex:0 1 360px;margin-right:auto}.aq-menu,.aq-bar{display:none}.aq .aq-hero .aq-in{padding-top:22px}.aq .aq-stage{min-height:430px;padding:66px 64px;border-radius:36px}.aq-stage::before{inset:12px;border-radius:26px}.aq .aq-stage h1{font-size:clamp(40px,3.9vw,54px)}.aq .aq-stage p{width:42%;font-size:19px;margin:12px 0 26px}.aq .aq-stage .aq-btn{min-height:56px;padding:6px 34px;font-size:18px}.aq .aq-stage img{left:52px;bottom:-34px;width:min(44%,530px)}.aq-hd{padding-top:34px!important;padding-bottom:24px!important}#aq-grid{padding:0 28px!important}#aq-grid #aq-name,#aq-grid #aq-name *{font-size:17px!important}#aq-grid #aq-price,#aq-grid #aq-price *{font-size:21px!important}#aq-grid #aq-media img{padding:18px}.aq .aq-promo{padding-top:64px;padding-bottom:40px}.aq-deal{padding:46px 52px 34px;border-radius:36px}.aq .aq-rim{height:90px}.aq-foot{padding:44px 0 34px}.aq-foot .aq-in{grid-template-columns:1.2fr 1fr;gap:44px}.aq-end{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aq *,#aq-grid *{transition:none!important;animation:none!important}}"
+   }
+  }
+ },
+ {
+  "id": "aq-item",
+  "name": "feature-product",
+  "blocks": {
+   "parameters": {
+    "product-id": "01a2b9e5-c159-76c0-b564-bbefa7e6f1b7"
+   },
+   "style": {
+    "width": "page",
+    "media-position": "right",
+    "gap": 40,
+    "padding-top": 14,
+    "padding-bottom": 30,
+    "css-content": "{display:block;max-width:1240px!important;width:100%!important;margin:0 auto!important;padding:14px 16px 30px!important;box-sizing:border-box;direction:rtl}\n#aq-item,#aq-item :is(h1,h2,p,span,label,input,button,li,td){font-family:'AQ','IBM Plex Sans Arabic',sans-serif!important}\n#aq-item .product-media-track{border:1px solid #E5E7EB;border-radius:26px;overflow:hidden;background:#fff}\n#aq-item .product-media-slide{object-fit:contain!important}\n#aq-item #aq-ptitle h1{margin:0;font-size:clamp(23px,6.2vw,36px)!important;font-weight:700!important;line-height:1.45!important;text-align:right}\n#aq-item #aq-pprice .product-price-amounts{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}\n#aq-item #aq-pprice .product-price-current{font-size:30px!important;font-weight:700!important;line-height:1.4;color:#2563EB!important}\n#aq-item #aq-pprice .product-price-compare-at{font-size:18px!important;color:#64748B!important;opacity:1}\n#aq-item #aq-form{width:100%;padding:20px 16px 18px!important;box-sizing:border-box;background:#fff;border:1.5px dashed #93B4F8;border-radius:24px}\n#aq-item #aq-formhead{align-items:flex-start!important;text-align:right!important;width:100%}\n#aq-item #aq-formhead :is(#aq-formh,#aq-formt){width:100%!important;text-align:right!important}\n#aq-item #aq-formhead h2{margin:0;font-size:20px!important;font-weight:700;color:#101827;text-align:right}\n#aq-item #aq-formhead p{margin:2px 0 0;font-size:15px!important;color:#64748B;text-align:right}\n#aq-item .ec-label{font-size:15px!important;font-weight:500;color:#111827}\n#aq-item .ec-input{height:50px;font-size:16px!important;text-align:right!important;background:#F8FAFC!important}\n#aq-item .ec-input::placeholder{color:#64748B;opacity:1}\n#aq-item .ec-input:focus{background:#fff!important;border-color:#2563EB!important;outline:3px solid rgba(34,211,238,.45)}\n#aq-item .ec-cta-button{min-height:56px;font-size:18px!important;font-weight:700!important;transition:background-color .2s,transform .15s}\n#aq-item .ec-cta-button:active{transform:scale(.98)}\n#aq-item #aq-desc{font-size:16px;line-height:1.85;color:#334155;overflow-wrap:anywhere}\n.aq .aq-sure{list-style:none;margin:0;padding:6px 16px;display:grid;background:#EAF1FF;border-radius:24px}\n.aq .aq-sure li{display:flex;align-items:center;gap:12px;margin:0;padding:12px 0;font-weight:500}\n.aq .aq-sure li+li{border-top:1.5px dashed #B9CEFB}\n.aq .aq-sure a{font-weight:700;color:#1D4ED8}\n.aq-sure svg{width:26px;height:26px;flex:none;color:#2563EB}\n.aq .aq-foot{background:#101827!important;padding:20px 0 40px!important}\n@media(min-width:1000px){#aq-item{padding:34px 28px 50px!important}#aq-item #aq-pics{position:sticky;top:104px;align-self:start}#aq-item #aq-pprice .product-price-current{font-size:38px!important}#aq-item #aq-form{padding:26px 24px 24px!important}.aq .aq-sure{grid-template-columns:repeat(3,1fr);gap:24px;padding:10px 28px}.aq .aq-sure li+li{border-top:0;border-right:1.5px dashed #B9CEFB;padding-right:24px}.aq .aq-foot{padding:44px 0 34px!important}}"
+   }
+  },
+  "children": [
+   {
+    "id": "aq-pics",
+    "name": "product-media",
+    "blocks": {
+     "parameters": {
+      "zoom-enabled": true,
+      "arrows-style": "chevrons",
+      "icon-background-style": "circle"
+     },
+     "style": {
+      "aspect-ratio": "square",
+      "corner-radius": 24
+     }
+    }
+   },
+   {
+    "id": "aq-info",
+    "name": "group",
+    "blocks": {
+     "style": {
+      "alignment": "right",
+      "gap": 14,
+      "width-mode": "fill"
+     }
+    },
+    "children": [
+     {
+      "id": "aq-ptitle",
+      "name": "product-title",
+      "blocks": {
+       "parameters": {
+        "level": "h1"
+       },
+       "style": {
+        "max-width": "none",
+        "text-alignment": "right",
+        "font-size": 26,
+        "text-color": "#101827"
+       }
+      }
+     },
+     {
+      "id": "aq-pprice",
+      "name": "product-price",
+      "blocks": {
+       "parameters": {
+        "show-sale-first": true
+       },
+       "style": {
+        "text-alignment": "right",
+        "font-size": 26,
+        "text-color": "#2563EB"
+       }
+      }
+     },
+     {
+      "id": "aq-vars",
+      "name": "product-variants-picker",
+      "blocks": {
+       "style": {
+        "alignment": "right",
+        "selected-color": "#2563EB",
+        "text-color": "#101827"
+       }
+      }
+     },
+     {
+      "id": "aq-buy",
+      "name": "product-buy-buttons",
+      "blocks": {
+       "parameters": {
+        "stack-buttons": true
+       },
+       "style": {
+        "full-width": true
+       }
+      },
+      "children": [
+       {
+        "id": "aq-form",
+        "name": "express-checkout",
+        "blocks": {
+         "parameters": {
+          "layout-mode": "inline",
+          "button-text": "اطلب الآن"
+         },
+         "style": {
+          "button-background-color": "#2563EB",
+          "button-border-color": "#2563EB",
+          "button-hover-background-color": "#1D4ED8",
+          "button-hover-border-color": "#1D4ED8",
+          "button-corner-radius": 16
+         }
+        },
+        "children": [
+         {
+          "id": "aq-formhead",
+          "name": "header-block",
+          "blocks": {
+           "style": {
+            "alignment": "right",
+            "gap": 2
+           }
+          },
+          "children": [
+           {
+            "id": "aq-formh",
+            "name": "heading",
+            "blocks": {
+             "parameters": {
+              "content": "<p>اطلب الآن وادفع عند الاستلام</p>"
+             },
+             "style": {
+              "font-size": 20
+             }
+            }
+           },
+           {
+            "id": "aq-formt",
+            "name": "text",
+            "blocks": {
+             "parameters": {
+              "content": "<p>أدخل معلوماتك وسنتصل بك لتأكيد الطلب.</p>"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "aq-fields",
+          "name": "express-checkout-fields",
+          "blocks": {
+           "style": {
+            "gap": 12,
+            "input-focus-border-color": "#2563EB",
+            "input-corner-radius": 14
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "aq-desc",
+      "name": "product-description",
+      "blocks": {
+       "parameters": {
+        "product-id": "01a2b9e5-c159-76c0-b564-bbefa7e6f1b7"
+       },
+       "style": {
+        "max-width": "none",
+        "text-alignment": "right",
+        "text-color": "#334155"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "label": "المنتج (بدّل المنتج من هنا)"
+ },
+ {
+  "id": "aq-sure",
+  "name": "html-editor",
+  "label": "ضمانات",
+  "blocks": {
+   "parameters": {
+    "htmlText": "<div class='aq'><div class='aq-in'><ul class='aq-sure'><li><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7.5c5 2.2 11 2.2 16 0v8.2c0 1-.5 1.7-1.4 2.1L12 21l-6.6-3.2C4.5 17.4 4 16.7 4 15.7zM8.5 8.7V3h7v5.7'/></svg><span>الدفع نقدا عند الاستلام</span></li><li><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4'/></svg><a href='/pages/return-policy'>شروط الاستبدال والاسترجاع</a></li><li><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3.5h3.5l1.8 4.5-2.2 1.7a12 12 0 0 0 6.2 6.2l1.7-2.2 4.5 1.8V19a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 3.2 5.5 1.8 1.8 0 0 1 5 3.5z'/></svg><a href='tel:+213799858948'>اسأل قبل أن تطلب: <span class='aq-n'>0799 85 89 48</span></a></li></ul></div></div>"
+   },
+   "style": {
+    "is-full-width": true,
+    "css-content": "{ }"
+   }
+  }
+ },
+ {
+  "id": "aq-foot",
+  "name": "html-editor",
+  "label": "الفوتر",
+  "blocks": {
+   "parameters": {
+    "htmlText": "<div class='aq'><svg class='aq-rim' viewBox='0 0 1440 90' preserveAspectRatio='none' aria-hidden='true'><path fill='#101827' d='M0 8C420 84 940 84 1440 2V90H0Z'/><g fill='none'><path stroke='#2563EB' stroke-width='5' vector-effect='non-scaling-stroke' d='M0 8C420 84 940 84 1440 2'/><path stroke='#22D3EE' stroke-width='2' stroke-dasharray='10 8' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M0 26C420 102 940 102 1440 20'/></g></svg><div class='aq-foot'><div class='aq-in'><div class='aq-call'><h2>تحتاج مساعدة في الاختيار؟</h2><p>اتصل بنا وسنساعدك على إيجاد الهاتف المناسب لك ولميزانيتك.</p><a class='aq-btn' href='tel:+213799858948'>اتصل بنا: <span class='aq-n'>0799 85 89 48</span></a></div><div class='aq-links'><div><h3>المتجر</h3><a href='/collections/phones'>الهواتف</a><a href='/pages/about-us'>من نحن</a><a href='/pages/how-to-pay'>طرق الدفع</a><a href='/pages/faq'>الأسئلة المتكررة</a></div><div><h3>السياسات</h3><a href='/pages/shipping-delivery'>الشحن والتسليم</a><a href='/pages/return-policy'>الاستبدال والاسترجاع</a><a href='/pages/confidentiality'>سياسة الخصوصية</a><a href='/pages/terms-and-conditions'>شروط الاستخدام</a></div></div><div class='aq-end'><img src='https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp' alt='على قد الجيب' width='640' height='177' loading='lazy'><small>© 2026 على قد الجيب. جميع الحقوق محفوظة.</small></div></div></div></div>"
+   },
+   "style": {
+    "is-full-width": true,
+    "css-content": "{ }"
+   }
+  }
+ }
+]
