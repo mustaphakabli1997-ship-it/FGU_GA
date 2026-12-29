@@ -1,0 +1,124 @@
+{
+ "store_settings": {
+  "header": {
+   "notice": {
+    "mobile": {
+     "content": "<div style=\"width:100%;margin:-15px 0 14px;padding:5px 0;text-align:center;background-color:#FFC400;color:#111111;font-weight:700;font-size:15px;line-height:1.8;box-shadow:0 0 0 100vmax #FFC400;clip-path:inset(0 -100vmax)\">هواتف بأسعار تناسب جيبك!</div><a href=\"/\" style=\"display:block;margin-bottom:-8px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/d6c71078-a4be-4dad-a333-26d87e6f7e6a-FIHWrGsLCZWiDgG8R9WaGbw6e0I.png\" alt=\"على قد الجيب\" width=\"900\" height=\"158\" style=\"display:block;width:222px;height:auto;max-width:100%\"></a>",
+     "color": "#111111",
+     "bgColor": "#111111"
+    },
+    "desktop": {
+     "content": "<div style=\"width:100%;margin:-15px 0 16px;padding:5px 0;text-align:center;background-color:#FFC400;color:#111111;font-weight:700;font-size:15px;line-height:1.8;box-shadow:0 0 0 100vmax #FFC400;clip-path:inset(0 -100vmax)\">هواتف بأسعار تناسب جيبك!</div><a href=\"/\" style=\"display:block;margin-bottom:-6px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/d6c71078-a4be-4dad-a333-26d87e6f7e6a-FIHWrGsLCZWiDgG8R9WaGbw6e0I.png\" alt=\"على قد الجيب\" width=\"900\" height=\"158\" style=\"display:block;width:262px;height:auto;max-width:100%\"></a>",
+     "color": "#111111",
+     "bgColor": "#111111"
+    }
+   },
+   "mobile": {
+    "color": {
+     "background": "#111111",
+     "icons": "#FFFFFF"
+    },
+    "border": {
+     "exists": true,
+     "color": "#FFC400"
+    }
+   },
+   "desktop": {
+    "color": {
+     "background": "#111111",
+     "icons": "#FFFFFF"
+    },
+    "border": {
+     "exists": true,
+     "color": "#FFC400"
+    }
+   }
+  },
+  "footer": {
+   "style": {
+    "color": {
+     "background": "#111111",
+     "text": "#FFFFFF"
+    },
+    "border": {
+     "exists": true,
+     "color": "#FFC400"
+    }
+   },
+   "content": "<div style=\"direction:rtl;text-align:right;display:flex;flex-wrap:wrap;gap:28px 24px;padding:40px 0 24px;font-size:17px;line-height:1.7;background-color:#111111;color:#FFFFFF;border-top:2px dashed #FFC400;box-shadow:0 0 0 100vmax #111111;clip-path:inset(0 -100vmax)\"><div style=\"flex:1 1 300px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/d6c71078-a4be-4dad-a333-26d87e6f7e6a-FIHWrGsLCZWiDgG8R9WaGbw6e0I.png\" alt=\"على قد الجيب\" width=\"900\" height=\"158\" style=\"display:block;width:270px;max-width:100%;height:auto\"><span style=\"display:inline-block;margin-top:14px;padding:2px 14px;border-radius:8px;background-color:#FFC400;color:#111111;font-weight:700\">هواتف بأسعار في متناول الجميع</span></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:18px;margin-bottom:6px;color:#FFFFFF\">المتجر</strong><a href=\"/collections/phones\" style=\"display:block;padding:7px 0;color:#d0d0d0\">الهواتف</a><a href=\"/pages/about-us\" style=\"display:block;padding:7px 0;color:#d0d0d0\">من نحن</a><a href=\"/pages/how-to-pay\" style=\"display:block;padding:7px 0;color:#d0d0d0\">طرق الدفع</a><a href=\"/pages/faq\" style=\"display:block;padding:7px 0;color:#d0d0d0\">الأسئلة المتكررة</a></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:18px;margin-bottom:6px;color:#FFFFFF\">السياسات</strong><a href=\"/pages/shipping-delivery\" style=\"display:block;padding:7px 0;color:#d0d0d0\">الشحن والتسليم</a><a href=\"/pages/return-policy\" style=\"display:block;padding:7px 0;color:#d0d0d0\">الاستبدال والاسترجاع</a><a href=\"/pages/confidentiality\" style=\"display:block;padding:7px 0;color:#d0d0d0\">سياسة الخصوصية</a><a href=\"/pages/terms-and-conditions\" style=\"display:block;padding:7px 0;color:#d0d0d0\">شروط الاستخدام</a></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:18px;margin-bottom:6px;color:#FFFFFF\">اتصل بنا</strong><a href=\"tel:+213799858948\" style=\"display:block;padding:7px 0;color:#FFC400;font-weight:800\"><span style=\"direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block\">0799 85 89 48</span></a><a href=\"/pages/contact-us\" style=\"display:block;padding:7px 0;color:#d0d0d0\">صفحة الاتصال</a></div><div style=\"flex:1 1 100%;border-top:1px solid #333333;padding-top:16px;font-size:14px;color:#b5b5b5\">© 2026 على قد الجيب. جميع الحقوق محفوظة.</div></div>"
+  }
+ },
+ "colors_settings": {
+  "primary": "#111111",
+  "light-primary": "#333333",
+  "dark-primary": "#111111",
+  "secondary": "#FFC400",
+  "body-background": "#FFFFFF",
+  "success": "#00C853",
+  "danger": "#F44336"
+ },
+ "product_settings": {
+  "style": {
+   "text": {
+    "color": "#333333"
+   },
+   "link": {
+    "color": "#111111"
+   },
+   "title": {
+    "color": "#111111"
+   },
+   "price": {
+    "before": {
+     "color": "#747474"
+    },
+    "after": {
+     "color": "#111111"
+    }
+   },
+   "addToCart": {
+    "text": {
+     "color": "#111111"
+    },
+    "background": {
+     "color": "#FFC400"
+    },
+    "border": {
+     "color": "#FFC400"
+    },
+    "hover": {
+     "text": {
+      "color": "#FFC400"
+     },
+     "background": {
+      "color": "#111111"
+     },
+     "border": {
+      "color": "#111111"
+     }
+    }
+   },
+   "primary": {
+    "color": "#111111"
+   },
+   "secondary": {
+    "color": "#FFC400"
+   },
+   "option": {
+    "border": {
+     "color": "#111111"
+    }
+   }
+  }
+ },
+ "checkout_settings": {
+  "colors": {
+   "page_background_color": "#FFFFFF",
+   "page_foreground_color": "#111111",
+   "header_background_color": "#111111",
+   "sum_box_background_color": "#F5F5F5",
+   "sum_box_foreground_color": "#111111",
+   "accent_color": "#FFC400"
+  }
+ }
+}

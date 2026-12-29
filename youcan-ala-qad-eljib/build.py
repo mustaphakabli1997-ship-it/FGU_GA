@@ -7,7 +7,7 @@ from PIL import Image
 H=Image.open(R/'assets/hero-pocket.webp').height
 def html(i,l,f,css='{ }',u=urls): return {'id':i,'name':'html-editor','label':l,'blocks':{'parameters':{'htmlText':subst(S(f),u)},'style':{'is-full-width':True,'css-content':css}}}
 def secs(u):
-    return [html('aq-top','الهيدر والستايل','top.html',S('style.css'),u),html('aq-hero','الواجهة','hero.html',u=u),html('aq-products','عنوان المنتجات','products.html',u=u),
+    return [html('aq-top','الهيدر والستايل','top.html',S('style.css'),u),html('aq-hero','الواجهة','hero.html',S('hero.css'),u),html('aq-products','عنوان المنتجات','products.html',u=u),
     {'id':'aq-grid','name':'feature-collection-grid','label':'شبكة المنتجات','blocks':{'parameters':{'category-id':'01a2ba0b-757c-7e35-afa7-4805fed4ebd5','carousel-on-mobile':False,'product-count':12,'columns':4,'mobile-columns':2,'horizontal-gap':12,'vertical-gap':12},'style':{'width':'page','alignment':'right','gap':0}},
      'children':[{'id':'aq-card','name':'feature-collection-product-card','blocks':{'style':{'vertical-gap':0}},'children':[{'id':'aq-media','name':'product-card-media','blocks':{'style':{'aspect-ratio':'square'}}},{'id':'aq-name','name':'product-title','blocks':{'parameters':{'level':'h3'},'style':{'max-width':'none','text-alignment':'right','text-color':'#111827'}}},{'id':'aq-price','name':'product-price','blocks':{'parameters':{'show-sale-first':True},'style':{'text-alignment':'right','text-color':'#2563EB'}}}]}]},
     html('aq-soon','رسالة مؤقتة (تختفي مع أول منتج)','soon.html',u=u),html('aq-steps','كيفاش تطلب','steps.html',u=u),html('aq-foot','الفوتر وشريط الهاتف','foot.html',u=u)]

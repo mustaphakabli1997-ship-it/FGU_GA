@@ -1,0 +1,124 @@
+{
+ "store_settings": {
+  "header": {
+   "notice": {
+    "mobile": {
+     "content": "<a href=\"/\" style=\"display:block;margin:-3px 0 -8px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:170px;height:auto;max-width:100%\"></a>",
+     "color": "#101827",
+     "bgColor": "#FFFFFF"
+    },
+    "desktop": {
+     "content": "<a href=\"/\" style=\"display:block;margin:-3px 0 -6px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:210px;height:auto;max-width:100%\"></a>",
+     "color": "#101827",
+     "bgColor": "#FFFFFF"
+    }
+   },
+   "mobile": {
+    "color": {
+     "background": "#FFFFFF",
+     "icons": "#101827"
+    },
+    "border": {
+     "exists": true,
+     "color": "#E5E7EB"
+    }
+   },
+   "desktop": {
+    "color": {
+     "background": "#FFFFFF",
+     "icons": "#101827"
+    },
+    "border": {
+     "exists": true,
+     "color": "#E5E7EB"
+    }
+   }
+  },
+  "footer": {
+   "style": {
+    "color": {
+     "background": "#101827",
+     "text": "#FFFFFF"
+    },
+    "border": {
+     "exists": true,
+     "color": "#22D3EE"
+    }
+   },
+   "content": "<div style=\"direction:rtl;text-align:right;display:flex;flex-wrap:wrap;gap:28px 24px;padding:36px 0 24px;font-size:16px;line-height:1.7;background-color:#101827;color:#FFFFFF;border-top:2px dashed #22D3EE;box-shadow:0 0 0 100vmax #101827;clip-path:inset(0 -100vmax)\"><div style=\"flex:1 1 300px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:200px;max-width:100%;height:auto\"></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:17px;margin-bottom:6px;color:#FFFFFF\">المتجر</strong><a href=\"/collections/phones\" style=\"display:block;padding:8px 0;color:#CBD5E1\">الهواتف</a><a href=\"/pages/about-us\" style=\"display:block;padding:8px 0;color:#CBD5E1\">من نحن</a><a href=\"/pages/how-to-pay\" style=\"display:block;padding:8px 0;color:#CBD5E1\">طرق الدفع</a><a href=\"/pages/faq\" style=\"display:block;padding:8px 0;color:#CBD5E1\">الأسئلة المتكررة</a></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:17px;margin-bottom:6px;color:#FFFFFF\">السياسات</strong><a href=\"/pages/shipping-delivery\" style=\"display:block;padding:8px 0;color:#CBD5E1\">الشحن والتسليم</a><a href=\"/pages/return-policy\" style=\"display:block;padding:8px 0;color:#CBD5E1\">الاستبدال والاسترجاع</a><a href=\"/pages/confidentiality\" style=\"display:block;padding:8px 0;color:#CBD5E1\">سياسة الخصوصية</a><a href=\"/pages/terms-and-conditions\" style=\"display:block;padding:8px 0;color:#CBD5E1\">شروط الاستخدام</a></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:17px;margin-bottom:6px;color:#FFFFFF\">اتصل بنا</strong><a href=\"tel:+213799858948\" style=\"display:block;padding:8px 0;color:#22D3EE;font-weight:800\"><span style=\"direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block\">0799 85 89 48</span></a><a href=\"/pages/contact-us\" style=\"display:block;padding:8px 0;color:#CBD5E1\">صفحة الاتصال</a></div><div style=\"flex:1 1 100%;border-top:1px solid #2B3649;padding-top:16px;font-size:14px;color:#94A3B8\">© 2026 على قد الجيب. جميع الحقوق محفوظة.</div></div>"
+  }
+ },
+ "colors_settings": {
+  "primary": "#2563EB",
+  "light-primary": "#3B82F6",
+  "dark-primary": "#1D4ED8",
+  "secondary": "#22D3EE",
+  "body-background": "#FFFFFF",
+  "success": "#16A34A",
+  "danger": "#EF4444"
+ },
+ "product_settings": {
+  "style": {
+   "text": {
+    "color": "#334155"
+   },
+   "link": {
+    "color": "#2563EB"
+   },
+   "title": {
+    "color": "#111827"
+   },
+   "price": {
+    "before": {
+     "color": "#64748B"
+    },
+    "after": {
+     "color": "#2563EB"
+    }
+   },
+   "addToCart": {
+    "text": {
+     "color": "#FFFFFF"
+    },
+    "background": {
+     "color": "#2563EB"
+    },
+    "border": {
+     "color": "#2563EB"
+    },
+    "hover": {
+     "text": {
+      "color": "#FFFFFF"
+     },
+     "background": {
+      "color": "#1D4ED8"
+     },
+     "border": {
+      "color": "#1D4ED8"
+     }
+    }
+   },
+   "primary": {
+    "color": "#2563EB"
+   },
+   "secondary": {
+    "color": "#22D3EE"
+   },
+   "option": {
+    "border": {
+     "color": "#2563EB"
+    }
+   }
+  }
+ },
+ "checkout_settings": {
+  "colors": {
+   "page_background_color": "#FFFFFF",
+   "page_foreground_color": "#111827",
+   "header_background_color": "#FFFFFF",
+   "sum_box_background_color": "#F8FAFC",
+   "sum_box_foreground_color": "#111827",
+   "accent_color": "#2563EB"
+  }
+ }
+}
