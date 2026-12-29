@@ -3,49 +3,60 @@
   "header": {
    "notice": {
     "mobile": {
-     "content": "<a href=\"/\" style=\"display:block;margin:-3px 0 -8px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:170px;height:auto;max-width:100%\"></a>",
-     "color": "#101827",
-     "bgColor": "#FFFFFF"
+     "above": false,
+     "enabled": true,
+     "content": "<div dir=\"rtl\" style=\"display:flex;flex-direction:column;align-items:center;width:100%;text-align:right;line-height:1.75\"><div style=\"position:fixed;z-index:-1;inset:0;background:#F4F6FB\"></div><div style=\"position:absolute;z-index:0;top:0;right:0;left:0;height:61px;background:#090C17\"></div><div style=\"position:fixed;z-index:90;right:0;left:0;margin:0 auto;box-sizing:border-box;display:flex;align-items:center;border-radius:999px;color:#fff;background:rgb(12 16 31/.9);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),0 12px 32px -14px rgb(4 7 18/.7);top:8px;gap:4px;width:calc(100vw - 24px);max-width:1240px;height:56px;padding:0 18px 0 8px\"><a href=\"/\" aria-label=\"على قد الجيب، الصفحة الرئيسية\" style=\"flex:none;margin-inline-end:auto\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp?width=320\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:auto;height:36px;max-width:none\"></a><details name=\"aq-h\" style=\"flex:none\"><summary aria-label=\"البحث\" style=\"display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer;list-style:none;font-size:0;color:#fff\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" style=\"display:block\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10.8\" cy=\"10.8\" r=\"6.6\"></circle><path d=\"m15.8 15.8 4.4 4.4\"></path></svg></summary><div style=\"position:absolute;box-sizing:border-box;padding:22px;border-radius:30px;background:#0B0F1D;box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),0 30px 60px -20px rgb(4 7 18/.8);top:66px;right:0;left:0\"><form action=\"/search\" method=\"get\" role=\"search\" style=\"display:flex;gap:8px;margin:0\"><input type=\"search\" name=\"q\" required placeholder=\"عن ماذا تبحث؟\" aria-label=\"ابحث في المتجر\" style=\"flex:1;min-width:0;height:52px;box-sizing:border-box;margin:0;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#0F1526;font:inherit;font-size:16px;text-align:right\"><button type=\"submit\" style=\"flex:none;height:52px;padding:0 22px;border:0;border-radius:999px;background:#2563EB;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer\">بحث</button></form></div></details><details name=\"aq-h\" style=\"flex:none\"><summary aria-label=\"القائمة\" style=\"display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer;list-style:none;font-size:0;color:#fff\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" style=\"display:block\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8.5h16M9 15.5h11\"></path></svg></summary><nav aria-label=\"القائمة\" style=\"position:absolute;box-sizing:border-box;padding:22px;border-radius:30px;background:#0B0F1D;box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),0 30px 60px -20px rgb(4 7 18/.8);top:66px;right:0;left:0\"><a href=\"/\" style=\"display:block;padding:9px 4px;font-weight:700;font-size:24px;line-height:1.6;color:#fff;border-bottom:1px solid rgb(255 255 255/.1)\">الرئيسية</a><a href=\"/pages/rgb-lamp\" style=\"display:block;padding:9px 4px;font-weight:700;font-size:24px;line-height:1.6;color:#fff;border-bottom:1px solid rgb(255 255 255/.1)\">المصباح</a><a href=\"/collections/accessories\" style=\"display:block;padding:9px 4px;font-weight:700;font-size:24px;line-height:1.6;color:#fff;border-bottom:1px solid rgb(255 255 255/.1)\">الإكسسوارات</a><a href=\"tel:+213799858948\" style=\"display:block;padding:9px 4px;font-weight:700;font-size:24px;line-height:1.6;color:#fff;border-bottom:1px solid rgb(255 255 255/.1)\">اتصل بنا</a><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:12px\"><a href=\"/pages/shipping-delivery\" style=\"display:block;padding:11px 4px;font-size:16px;line-height:1.75;color:#C9D2E6\">التوصيل</a><a href=\"/pages/how-to-pay\" style=\"display:block;padding:11px 4px;font-size:16px;line-height:1.75;color:#C9D2E6\">طرق الدفع</a><a href=\"/pages/faq\" style=\"display:block;padding:11px 4px;font-size:16px;line-height:1.75;color:#C9D2E6\">الأسئلة المتكررة</a><a href=\"/pages/return-policy\" style=\"display:block;padding:11px 4px;font-size:16px;line-height:1.75;color:#C9D2E6\">الاستبدال والاسترجاع</a><a href=\"/pages/about-us\" style=\"display:block;padding:11px 4px;font-size:16px;line-height:1.75;color:#C9D2E6\">من نحن</a><a href=\"/pages/terms-and-conditions\" style=\"display:block;padding:11px 4px;font-size:16px;line-height:1.75;color:#C9D2E6\">شروط الاستخدام</a></div></nav></details></div><div style=\"position:relative;box-sizing:border-box;width:calc(100vw - 40px);max-width:1192px;display:flex;justify-content:space-between;gap:12px;white-space:nowrap;margin:-1px 0 0;padding:0 0 12px;font-size:13px;line-height:20px;color:#C9D2E6\"><span>الدفع نقدا عند الاستلام</span><a href=\"tel:+213799858948\" style=\"display:inline-block;margin:-8px 0;padding:8px 0;color:#fff;font-weight:500\">اتصل بنا <bdi style=\"direction:ltr;unicode-bidi:isolate\">0799 85 89 48</bdi></a></div><div style=\"width:100%;height:15px\"><div style=\"position:absolute;right:0;left:0;height:31px;background:#F4F6FB;border-radius:30px 30px 0 0\"></div></div></div>",
+     "color": "#C9D2E6",
+     "bgColor": "#090C17"
     },
     "desktop": {
-     "content": "<a href=\"/\" style=\"display:block;margin:-3px 0 -6px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:210px;height:auto;max-width:100%\"></a>",
-     "color": "#101827",
-     "bgColor": "#FFFFFF"
+     "above": false,
+     "enabled": true,
+     "content": "<div dir=\"rtl\" style=\"display:flex;flex-direction:column;align-items:center;width:100%;text-align:right;line-height:1.75\"><div style=\"position:fixed;z-index:-1;inset:0;background:#F4F6FB\"></div><div style=\"position:absolute;z-index:0;top:0;right:0;left:0;height:101px;background:#090C17\"></div><div style=\"position:fixed;z-index:90;right:0;left:0;margin:0 auto;box-sizing:border-box;display:flex;align-items:center;border-radius:999px;color:#fff;background:rgb(12 16 31/.9);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),0 12px 32px -14px rgb(4 7 18/.7);top:12px;width:calc(100vw - 24px);max-width:1240px;height:64px;padding:0 24px 0 9px\"><a href=\"/\" aria-label=\"على قد الجيب، الصفحة الرئيسية\" style=\"flex:none;margin-inline-end:auto\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp?width=320\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:auto;height:40px;max-width:none\"></a><nav aria-label=\"القائمة الرئيسية\" style=\"display:flex;gap:2px;margin-inline-end:auto\"><a href=\"/pages/rgb-lamp\" style=\"padding:9px 15px;border-radius:999px;font-size:16px;font-weight:500;line-height:1.75;color:#DCE3F2\">المصباح</a><a href=\"/collections/accessories\" style=\"padding:9px 15px;border-radius:999px;font-size:16px;font-weight:500;line-height:1.75;color:#DCE3F2\">الإكسسوارات</a><a href=\"/pages/shipping-delivery\" style=\"padding:9px 15px;border-radius:999px;font-size:16px;font-weight:500;line-height:1.75;color:#DCE3F2\">التوصيل</a><a href=\"/pages/faq\" style=\"padding:9px 15px;border-radius:999px;font-size:16px;font-weight:500;line-height:1.75;color:#DCE3F2\">الأسئلة المتكررة</a><a href=\"/pages/contact-us\" style=\"padding:9px 15px;border-radius:999px;font-size:16px;font-weight:500;line-height:1.75;color:#DCE3F2\">اتصل بنا</a></nav><details name=\"aq-h\" style=\"flex:none\"><summary aria-label=\"البحث\" style=\"display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer;list-style:none;font-size:0;color:#fff\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" style=\"display:block\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10.8\" cy=\"10.8\" r=\"6.6\"></circle><path d=\"m15.8 15.8 4.4 4.4\"></path></svg></summary><div style=\"position:absolute;box-sizing:border-box;padding:22px;border-radius:30px;background:#0B0F1D;box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),0 30px 60px -20px rgb(4 7 18/.8);top:74px;left:0;width:420px\"><form action=\"/search\" method=\"get\" role=\"search\" style=\"display:flex;gap:8px;margin:0\"><input type=\"search\" name=\"q\" required placeholder=\"عن ماذا تبحث؟\" aria-label=\"ابحث في المتجر\" style=\"flex:1;min-width:0;height:52px;box-sizing:border-box;margin:0;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#0F1526;font:inherit;font-size:16px;text-align:right\"><button type=\"submit\" style=\"flex:none;height:52px;padding:0 22px;border:0;border-radius:999px;background:#2563EB;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer\">بحث</button></form></div></details></div><div style=\"position:relative;box-sizing:border-box;width:calc(100vw - 72px);max-width:1192px;display:flex;justify-content:space-between;gap:12px;white-space:nowrap;margin:-21px 0 0;padding:0 0 14px;font-size:13px;line-height:20px;color:#C9D2E6\"><span>الدفع نقدا عند الاستلام</span><a href=\"tel:+213799858948\" style=\"display:inline-block;margin:-8px 0;padding:8px 0;color:#fff;font-weight:500\">اتصل بنا <bdi style=\"direction:ltr;unicode-bidi:isolate\">0799 85 89 48</bdi></a></div><div style=\"width:100%;height:33px\"><div style=\"position:absolute;right:0;left:0;height:49px;background:#F4F6FB;border-radius:48px 48px 0 0\"></div></div></div>",
+     "color": "#C9D2E6",
+     "bgColor": "#090C17"
     }
    },
    "mobile": {
+    "left": [],
+    "center": [],
+    "right": [],
     "color": {
-     "background": "#FFFFFF",
-     "icons": "#101827"
+     "background": "transparent",
+     "icons": "#FFFFFF"
     },
     "border": {
-     "exists": true,
-     "color": "#E5E7EB"
+     "exists": false,
+     "color": "#090C17"
     }
    },
    "desktop": {
+    "left": [],
+    "center": [],
+    "right": [],
     "color": {
-     "background": "#FFFFFF",
-     "icons": "#101827"
+     "background": "transparent",
+     "icons": "#FFFFFF"
     },
     "border": {
-     "exists": true,
-     "color": "#E5E7EB"
+     "exists": false,
+     "color": "#090C17"
     }
    }
   },
   "footer": {
+   "custom": true,
    "style": {
     "color": {
-     "background": "#101827",
+     "background": "#090C17",
      "text": "#FFFFFF"
     },
     "border": {
-     "exists": true,
-     "color": "#22D3EE"
+     "exists": false,
+     "color": "#090C17"
     }
    },
-   "content": "<div style=\"direction:rtl;text-align:right;display:flex;flex-wrap:wrap;gap:28px 24px;padding:36px 0 24px;font-size:16px;line-height:1.7;background-color:#101827;color:#FFFFFF;border-top:2px dashed #22D3EE;box-shadow:0 0 0 100vmax #101827;clip-path:inset(0 -100vmax)\"><div style=\"flex:1 1 300px\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:200px;max-width:100%;height:auto\"></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:17px;margin-bottom:6px;color:#FFFFFF\">المتجر</strong><a href=\"/collections/phones\" style=\"display:block;padding:8px 0;color:#CBD5E1\">الهواتف</a><a href=\"/pages/about-us\" style=\"display:block;padding:8px 0;color:#CBD5E1\">من نحن</a><a href=\"/pages/how-to-pay\" style=\"display:block;padding:8px 0;color:#CBD5E1\">طرق الدفع</a><a href=\"/pages/faq\" style=\"display:block;padding:8px 0;color:#CBD5E1\">الأسئلة المتكررة</a></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:17px;margin-bottom:6px;color:#FFFFFF\">السياسات</strong><a href=\"/pages/shipping-delivery\" style=\"display:block;padding:8px 0;color:#CBD5E1\">الشحن والتسليم</a><a href=\"/pages/return-policy\" style=\"display:block;padding:8px 0;color:#CBD5E1\">الاستبدال والاسترجاع</a><a href=\"/pages/confidentiality\" style=\"display:block;padding:8px 0;color:#CBD5E1\">سياسة الخصوصية</a><a href=\"/pages/terms-and-conditions\" style=\"display:block;padding:8px 0;color:#CBD5E1\">شروط الاستخدام</a></div><div style=\"flex:1 1 130px\"><strong style=\"display:block;font-size:17px;margin-bottom:6px;color:#FFFFFF\">اتصل بنا</strong><a href=\"tel:+213799858948\" style=\"display:block;padding:8px 0;color:#22D3EE;font-weight:800\"><span style=\"direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block\">0799 85 89 48</span></a><a href=\"/pages/contact-us\" style=\"display:block;padding:8px 0;color:#CBD5E1\">صفحة الاتصال</a></div><div style=\"flex:1 1 100%;border-top:1px solid #2B3649;padding-top:16px;font-size:14px;color:#94A3B8\">© 2026 على قد الجيب. جميع الحقوق محفوظة.</div></div>"
+   "content": "<div dir=\"rtl\"><div style=\"height:72px\"><div style=\"position:absolute;right:0;left:0;height:73px;margin-top:-1px;background:#F4F6FB\"></div><div style=\"position:absolute;right:0;left:0;height:36px;margin-top:38px;background:#090C17;border-radius:34px 34px 0 0\"></div></div><div style=\"position:relative;display:flex;flex-wrap:wrap;gap:40px 72px;padding:34px 0 44px;font-size:16px;line-height:1.75;text-align:right;color:#C3CDE2;background:#090C17;box-shadow:0 0 0 100vmax #090C17;clip-path:inset(0 -100vmax -100vmax)\"><div style=\"flex:1.25 1 300px\"><h2 style=\"margin:0;font-size:clamp(28px,7vw,46px);line-height:1.35;font-weight:700;color:#fff\">سؤال؟ اتصل بنا</h2><a href=\"tel:+213799858948\" aria-label=\"اتصل بالرقم 0799 85 89 48\" style=\"display:block;margin-top:16px;color:#fff\"><svg viewBox=\"0 0 876 100\" width=\"876\" height=\"100\" aria-hidden=\"true\" style=\"display:block;width:100%;max-width:430px;height:auto\" fill=\"currentColor\"><path d=\"M16 48 16 49H10V8L13 4L22 14V42ZM13 96 10 92V51H16L16 52L22 58V86ZM14 3 18 0H64L67 3L58 12H24ZM66 52 66 51H72V92L69 96L59 86V58ZM69 4 72 8V49H66L66 49L59 42V14ZM67 97 64 100H18L14 97L24 88H58ZM98 48 97 49H92V8L95 4L104 14V42ZM96 3 99 0H146L149 3L140 12H105ZM147 52 148 51H153V92L150 96L141 86V58ZM150 4 153 8V49H148L147 49L141 42V14ZM221 44 227 50 221 56H187L181 50L187 44ZM179 48 179 49H173V8L176 4L186 14V42ZM178 3 181 0H227L230 3L221 12H187ZM229 52 229 51H235V92L232 96L223 86V58ZM232 4 235 8V49H229L229 49L223 42V14ZM230 97 227 100H181L178 97L187 88H221ZM302 44 309 50 303 56H268L262 50L268 44ZM261 48 260 49H255V8L258 4L267 14V42ZM259 3 262 0H309L312 3L303 12H268ZM310 52 311 51H316V92L313 96L304 86V58ZM313 4 316 8V49H311L310 49L304 42V14ZM312 97 309 100H262L259 97L268 88H303ZM404 44 410 50 404 56H370L364 50L370 44ZM363 48 362 49H356V8L359 4L369 14V42ZM359 96 356 92V51H362L363 52L369 58V86ZM361 3 364 0H411L414 3L404 12H370ZM412 52 412 51H418V92L415 96L406 86V58ZM415 4 418 8V49H412L412 49L406 42V14ZM414 97 411 100H364L361 97L370 88H404ZM486 44 492 50 486 56H452L446 50L452 44ZM444 48 444 49H438V8L441 4L450 14V42ZM442 3 446 0H492L495 3L486 12H452ZM494 52 494 51H500V92L497 96L487 86V58ZM495 97 492 100H446L442 97L452 88H486ZM587 44 594 50 588 56H553L547 50L553 44ZM546 48 545 49H540V8L543 4L552 14V42ZM543 96 540 92V51H545L546 52L552 58V86ZM544 3 547 0H594L597 3L588 12H553ZM595 52 596 51H601V92L598 96L589 86V58ZM598 4 601 8V49H596L595 49L589 42V14ZM597 97 594 100H547L544 97L553 88H588ZM669 44 675 50 669 56H635L629 50L635 44ZM627 48 627 49H621V8L624 4L634 14V42ZM626 3 629 0H675L678 3L669 12H635ZM677 52 677 51H683V92L680 96L670 86V58ZM680 4 683 8V49H677L677 49L670 42V14ZM678 97 675 100H629L626 97L635 88H669ZM771 44 777 50 771 56H737L730 50L737 44ZM729 48 729 49H723V8L726 4L735 14V42ZM778 52 779 51H785V92L781 96L772 86V58ZM781 4 785 8V49H779L778 49L772 42V14ZM852 44 858 50 852 56H818L812 50L818 44ZM811 48 810 49H804V8L807 4L817 14V42ZM807 96 804 92V51H810L811 52L817 58V86ZM809 3 812 0H859L862 3L852 12H818ZM860 52 860 51H866V92L863 96L854 86V58ZM863 4 866 8V49H860L860 49L854 42V14ZM862 97 859 100H812L809 97L818 88H852Z\"></path></svg></a><p style=\"margin:14px 0 0\">نساعدك على اختيار المنتج المناسب لك ولجيبك.</p></div><div style=\"flex:1 1 300px;display:flex;gap:20px;padding-top:26px;border-top:2px dashed rgb(34 211 238/.4)\"><div style=\"flex:1 1 120px\"><strong style=\"display:block;margin-bottom:6px;font-size:16px;color:#fff\">المتجر</strong><a href=\"/pages/rgb-lamp\" style=\"display:block;padding:8px 0;color:#C3CDE2\">المصباح</a><a href=\"/collections/accessories\" style=\"display:block;padding:8px 0;color:#C3CDE2\">الإكسسوارات</a><a href=\"/pages/about-us\" style=\"display:block;padding:8px 0;color:#C3CDE2\">من نحن</a><a href=\"/pages/faq\" style=\"display:block;padding:8px 0;color:#C3CDE2\">الأسئلة المتكررة</a></div><div style=\"flex:1 1 120px\"><strong style=\"display:block;margin-bottom:6px;font-size:16px;color:#fff\">المساعدة</strong><a href=\"/pages/shipping-delivery\" style=\"display:block;padding:8px 0;color:#C3CDE2\">الشحن والتسليم</a><a href=\"/pages/how-to-pay\" style=\"display:block;padding:8px 0;color:#C3CDE2\">طرق الدفع</a><a href=\"/pages/return-policy\" style=\"display:block;padding:8px 0;color:#C3CDE2\">الاستبدال والاسترجاع</a><a href=\"/pages/confidentiality\" style=\"display:block;padding:8px 0;color:#C3CDE2\">سياسة الخصوصية</a><a href=\"/pages/terms-and-conditions\" style=\"display:block;padding:8px 0;color:#C3CDE2\">شروط الاستخدام</a></div></div><div style=\"flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px\"><a href=\"/\" aria-label=\"الصفحة الرئيسية\" style=\"flex:none\"><img src=\"https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp?width=400\" alt=\"على قد الجيب\" width=\"640\" height=\"177\" style=\"display:block;width:auto;height:42px;max-width:none\"></a><small style=\"font-size:14px\">© 2026 على قد الجيب</small></div></div></div>"
   }
  },
  "colors_settings": {
@@ -53,27 +64,30 @@
   "light-primary": "#3B82F6",
   "dark-primary": "#1D4ED8",
   "secondary": "#22D3EE",
-  "body-background": "#FFFFFF",
+  "body-background": "#F4F6FB",
   "success": "#16A34A",
-  "danger": "#EF4444"
+  "danger": "#DC2626"
  },
  "product_settings": {
   "style": {
+   "background": {
+    "color": "#F4F6FB"
+   },
    "text": {
-    "color": "#334155"
+    "color": "#3B465C"
    },
    "link": {
     "color": "#2563EB"
    },
    "title": {
-    "color": "#111827"
+    "color": "#0F1526"
    },
    "price": {
     "before": {
-     "color": "#64748B"
+     "color": "#566178"
     },
     "after": {
-     "color": "#2563EB"
+     "color": "#0F1526"
     }
    },
    "addToCart": {
@@ -113,11 +127,11 @@
  },
  "checkout_settings": {
   "colors": {
-   "page_background_color": "#FFFFFF",
-   "page_foreground_color": "#111827",
+   "page_background_color": "#F4F6FB",
+   "page_foreground_color": "#0F1526",
    "header_background_color": "#FFFFFF",
-   "sum_box_background_color": "#F8FAFC",
-   "sum_box_foreground_color": "#111827",
+   "sum_box_background_color": "#FFFFFF",
+   "sum_box_foreground_color": "#0F1526",
    "accent_color": "#2563EB"
   }
  }
