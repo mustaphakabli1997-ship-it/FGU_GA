@@ -1,0 +1,31 @@
+/* buy bar: native product block, so name and price always come from YouCan */
+#aq-buy{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:80;width:auto!important;max-width:760px;margin:0 12px!important;padding:0!important;direction:rtl;pointer-events:none}
+#aq-buy .feature-product-inner{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#aq-buy #aq-bin{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;max-width:none!important;padding:7px 22px 7px 7px!important;box-sizing:border-box;border-radius:999px;color:#fff;pointer-events:auto;background:rgb(12 16 31/.9);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),0 20px 44px -18px rgb(4 7 18/.85)}
+#aq-buy #aq-btitle{display:none}
+#aq-buy :is(#aq-btitle,#aq-bprice,#aq-bbtn){width:auto!important;max-width:none!important;margin:0!important;padding:0!important;flex:none}
+/* prices read like the lamp's own clock */
+:is(#aq-buy,#aq-item,#aq-show,#aq-end) .product-price-amounts{display:inline-flex!important;align-items:baseline;gap:10px;direction:rtl}
+:is(#aq-buy,#aq-item,#aq-show,#aq-end) .product-price-current{display:inline-flex!important;align-items:baseline;gap:8px;line-height:1!important;font-weight:700!important}
+:is(#aq-buy,#aq-item,#aq-show,#aq-end) .product-price-current .value{font-family:'AqClock','IBM Plex Sans Arabic',sans-serif!important;font-weight:700;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
+:is(#aq-buy,#aq-item,#aq-show,#aq-end) .product-price-current .currency{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:max(15px,.56em);font-weight:700}
+#aq-buy #aq-bbtn a{min-height:52px;padding:0 26px!important}
+#aq-buy #aq-bbtn{flex:0 1 178px!important}
+#aq-buy #aq-bbtn a{width:100%!important;box-sizing:border-box}
+#aq-buy .product-price-current{font-size:27px!important;color:#fff!important}
+#aq-buy .product-price-compare-at{font-size:14px!important;color:#AEB9D0!important}
+@media(min-width:760px){#aq-buy{margin:0 auto!important}#aq-buy #aq-bbtn a{min-height:56px;padding:0 34px!important}#aq-buy #aq-bin{padding-right:28px!important}#aq-buy #aq-btitle{display:block;flex:1;min-width:0;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:15px!important;line-height:1.5!important;font-weight:500!important;color:#DCE3F2!important}}
+
+@media(min-width:900px) and (min-aspect-ratio:11/10){#aq-buy{bottom:26px;width:min(40vw,540px)!important;margin:0 max(28px,(100vw - 1240px)/2) 0 auto!important}#aq-buy .product-price-current{font-size:32px!important}#aq-item~#aq-buy{margin:0 auto!important}}
+@media(min-width:900px) and (max-width:1239px) and (min-aspect-ratio:11/10){#aq-buy{width:400px!important}#aq-buy #aq-btitle{display:none!important}}
+/* step aside while the card, the form or the last scene shows its own order button */
+body:has(#aq-form :is(input,select):focus) #aq-buy{visibility:hidden}
+@supports (animation-timeline:view()) and (timeline-scope:--a){
+.page-builder{timeline-scope:--aq-own,--aq-own2}
+:is(#aq-show #aq-sinfo,#aq-form){view-timeline:--aq-own block}
+#aq-end{view-timeline:--aq-own2 block}
+#aq-buy{animation:aq-away linear both,aq-gone linear both;animation-timeline:--aq-own,--aq-own2;animation-range:normal,entry 0% entry 26%}
+#aq-buy:has(:focus-visible){animation:none}
+@keyframes aq-away{0%,100%{transform:none}14%,86%{transform:translateY(170%)}}
+@keyframes aq-gone{to{opacity:0;visibility:hidden}}
+}

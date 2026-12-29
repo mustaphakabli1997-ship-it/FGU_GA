@@ -1,0 +1,47 @@
+/* one lamp that never moves, three rooms that wipe past behind it.
+   --p photo size, --cx/--cy where its centre sits; every layer of every scene shares them */
+.aq-film{--p:min(114vw,58svh,(100svh - 180px)*.8);--cx:50vw;--cy:min(56svh,93svh - 76px - .44*var(--p));position:relative;background:var(--nt);color:#fff}
+.aq-sc{position:relative;height:100svh;clip-path:inset(0);background:var(--nt)}
+.aq-s2{height:125svh}.aq-s3{height:135svh}
+.aq-st{position:fixed;top:0;left:0;width:100%;height:100lvh;pointer-events:none}
+.aq-rm{position:absolute;left:calc(var(--cx) - var(--p)/2);top:calc(var(--cy) - var(--p)/2);width:var(--p);height:var(--p)}
+.aq .aq-rm img{position:absolute;inset:0;width:100%;height:100%}
+.aq .aq-rm .aq-far{inset:-100%;width:300%;height:300%}
+.aq-bk:after{content:'';position:absolute;inset:0;background:linear-gradient(rgb(9 12 23/.8),rgb(9 12 23/.3) 30%,rgb(9 12 23/0) 55%,rgb(9 12 23/.9) 88%)}
+.aq-sc+.aq-sc:before{content:'';position:absolute;z-index:6;top:0;inset-inline:0;height:2px;background:var(--lit);box-shadow:0 0 30px 4px rgb(255 160 210/.5)}
+/* headline: the first word stands behind the arc and catches its light */
+.aq-big{position:absolute;inset:0}
+.aq-big svg{--f:min(45vw,20svh);position:absolute;inset:auto 0 calc(100svh - var(--cy) + .432*var(--p) - .4*var(--f));margin:auto;width:calc(1.31*var(--f));height:calc(1.161*var(--f));fill:url(#aq-gv);stroke:none}
+.aq-big span{position:absolute;inset-inline:0;text-align:center;top:calc(var(--cy) + .44*var(--p));font-size:min(8.2vw,4.4svh);line-height:1.3}
+.aq-sub{display:none}
+/* the lamp's real power button switches the scene off and on */
+.aq-dark{background:#07090F;opacity:0;transition:opacity .4s;animation:aq-lit 1.7s .35s backwards}
+body:has(cart-side-summary) .aq-dark{animation-delay:2.8s}
+#aq-sw:not(:checked)~.aq-dark{opacity:1;animation:none}
+@keyframes aq-lit{0%,12%{opacity:1}15%{opacity:.25}19%{opacity:.95}34%{opacity:.95}37%{opacity:.1}43%{opacity:.7}100%{opacity:0}}
+.aq-knob label{position:absolute;left:53.7%;top:55.4%;width:52px;height:52px;margin:-26px;border-radius:50%;cursor:pointer;pointer-events:auto}
+.aq-knob label:before,.aq-knob label:after{content:'';position:absolute;inset:0;margin:auto;width:calc(.05*var(--p));aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+.aq-knob label:after{animation:aq-ping 2.6s 2.4s var(--ez) infinite both}
+@keyframes aq-ping{0%{transform:none;opacity:.9}70%,100%{transform:scale(2.6);opacity:0}}
+.aq-hint{position:absolute;inset-inline:0;top:calc(var(--cy) - .54*var(--p));text-align:center;font-size:17px;color:#C9D2E6;opacity:0;visibility:hidden;transition:opacity .4s .25s}
+#aq-sw:not(:checked)~.aq-hint{opacity:1;visibility:visible}
+/* second and third room */
+.aq-say{position:sticky;top:0;z-index:1;height:100svh;pointer-events:none}
+.aq-say~.aq-st{z-index:2}
+.aq .aq-say h2,.aq-say p{position:absolute;inset-inline:20px;text-align:center}
+.aq .aq-say h2{bottom:calc(100svh - var(--cy) + .455*var(--p));font-size:min(8.6vw,4.9svh)}
+.aq .aq-say p{top:calc(var(--cy) + .452*var(--p));font-size:min(16px,4.1vw);line-height:1.5;color:#E3E8F4}
+@media(min-width:760px){.aq-film{--p:min(98vw,60svh);--cy:56svh}.aq-big svg{--f:min(45vw,22.5svh)}.aq .aq-say h2{font-size:min(7vw,5.4svh)}.aq .aq-say p{font-size:19px}}
+/* wide screens: lamp on the left, words on the right running behind the arc */
+@media(min-width:900px) and (min-aspect-ratio:11/10){
+.aq-film{--p:min((100svh - 122px)*1.149,64vw,1240px);--cx:max(31.5vw,.4*var(--p));--cy:calc(50svh + 51px);--tx:max(28px,(100vw - 1240px)/2)}
+.aq-bk:after{background:linear-gradient(270deg,rgb(9 12 23/.94),rgb(9 12 23/.74) 34%,rgb(9 12 23/0) 66%),linear-gradient(rgb(9 12 23/.5),rgb(9 12 23/0) 26%,rgb(9 12 23/0) 72%,rgb(9 12 23/.75))}
+.aq-big svg{--f:min(26vw,44svh,(100svh - 110px)*.46);inset:calc(37svh - .464*var(--f)) var(--tx) auto auto;margin:0;fill:url(#aq-gh)}
+.aq-big span{inset-inline:var(--tx) auto;text-align:right;top:67svh;font-size:min(3.35vw,6.4svh);line-height:1.35}
+.aq-sub{display:block;position:absolute;top:calc(67svh + 1.5*min(3.35vw,6.4svh));inset-inline:var(--tx) auto;font-size:clamp(16px,1.4vw,20px);color:#C9D2E6}
+.aq-hint{inset-inline:var(--tx) auto;top:46svh;font-size:20px}
+.aq .aq-say h2,.aq .aq-say p{inset-inline:var(--tx) auto;width:min(35vw,500px);text-align:right}
+.aq .aq-say h2{bottom:calc(100svh - 53svh);font-size:min(4.5vw,8.6svh)}
+.aq .aq-say p{top:55svh;font-size:min(1.45vw,20px);font-size:clamp(16px,1.45vw,21px);line-height:1.75;color:#C9D2E6}
+}
+@media(prefers-reduced-motion:reduce){.aq-st{position:absolute}.aq-s2,.aq-s3{height:100svh}}

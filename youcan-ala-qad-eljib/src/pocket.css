@@ -1,0 +1,26 @@
+/* cash on delivery told with the brand's own pocket */
+.aq-pk{padding:26px 0 72px;background:var(--pp);position:relative;z-index:7;overflow-x:clip}
+.aq-pk .aq-in{display:grid;grid-template-columns:minmax(0,1fr)}
+.aq-pk h2{max-width:13em}
+.aq.aq-pk .aq-peek{justify-self:center;width:min(84vw,400px);height:auto;margin:10px 0 calc(-.27*min(84vw,400px) - 32px);filter:drop-shadow(0 26px 30px rgb(9 12 23/.28))}
+.aq-pkt{position:relative;z-index:1;padding:64px 30px 96px;color:#fff}
+.aq.aq-pk .aq-pkt>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;stroke-width:initial}
+.aq-pkt ol{display:grid;gap:26px;counter-reset:s}
+.aq-pkt li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-content:start}
+.aq-pkt li>i{grid-row:span 2;padding-top:7px;font:700 34px/1 'AqClock',monospace;color:var(--cy);text-align:center}
+.aq-pkt li b{font-family:'Aq',sans-serif;font-size:21px;line-height:1.5}
+.aq-pkt li span{font-size:16px;line-height:1.7;color:#C3CDE2}
+@media(min-width:900px){
+.aq-pk{padding:0 0 120px}
+.aq-pk .aq-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+.aq-pk h2{padding-bottom:46px}
+.aq.aq-pk .aq-peek{width:min(40vw,500px);margin:0 0 calc(-.27*min(40vw,500px) - 16px)}
+.aq-pkt{grid-column:1/-1;padding:104px 72px 118px}
+.aq-pkt ol{grid-template-columns:repeat(3,1fr);gap:48px}
+.aq-pkt li{grid-template-columns:1fr}
+.aq-pkt li>i{grid-row:auto;font-size:52px;text-align:right;padding-bottom:16px}
+.aq-pkt li b{font-size:25px}
+.aq-pkt li span{font-size:17px}
+}
+/* the lamp comes up out of the pocket as you scroll */
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.aq-pk{overflow:clip}.aq.aq-pk .aq-peek{animation:aq-rise linear both;animation-timeline:view();animation-range:entry 10% entry 130%}@keyframes aq-rise{from{transform:translateY(46%) rotate(-5deg)}}}}

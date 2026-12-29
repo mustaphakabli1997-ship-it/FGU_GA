@@ -1,0 +1,32 @@
+/* full-width room changer: YouCan's own comparison slider */
+#aq-room{position:relative;z-index:3;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:0!important;background:var(--nt);direction:rtl}
+#aq-room #aq-roomt{width:var(--w)!important;max-width:none!important;margin:0 auto!important;padding:0 0 26px!important;gap:0!important;box-sizing:border-box}
+#aq-room #aq-roomt>*{width:100%!important;max-width:none!important;padding:0!important}
+#aq-room #aq-roomh h2{margin:0;font-family:'Aq',sans-serif!important;font-weight:700!important;font-size:clamp(29px,7.6vw,56px)!important;line-height:1.32!important;color:#fff!important;text-align:right!important;text-wrap:balance}
+#aq-room #aq-roomp p{margin:8px 0 0;font-size:17px!important;color:#C3CDE2!important;text-align:right!important}
+#aq-room #aq-slide{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#aq-room .comparison-slider-track{aspect-ratio:auto!important;height:min(118vw,78svh);border-radius:0!important}
+#aq-room .comparison-slider-track:before{width:3px!important;background:linear-gradient(#FFB65C,#FF7DB8,#B98BFF,#7FB2FF,#5FE3F4,#8DF0A8)!important;box-shadow:0 0 24px 3px rgb(255 160 210/.55)}
+#aq-room .comparison-slider-handle{touch-action:pan-y}
+#aq-room .comparison-slider-handle::-webkit-slider-thumb{width:72px;height:min(118vw,78svh)}
+#aq-room .comparison-slider-handle::-moz-range-thumb{width:72px;height:min(118vw,78svh)}
+#aq-room .comparison-slider-handle:focus-visible~.comparison-slider-handle-visual{outline:3px solid var(--cy);outline-offset:4px}
+#aq-room .comparison-slider-handle-visual{width:58px!important;height:58px!important;color:var(--ink)!important;border:0!important;box-shadow:0 10px 30px -8px rgb(4 7 18/.7)}
+#aq-room .comparison-slider-label{bottom:22px!important;padding:7px 16px!important;background:rgb(12 16 31/.7)!important;font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:15px!important;font-weight:700}
+/* facts */
+.aq-sp{position:relative;z-index:3;padding:72px 0 64px;background:var(--pp)}
+.aq-sp .aq-in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.aq-sp dl div{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:17px 0;border-top:1px solid var(--ln)}
+.aq-sp dl div:last-child{border-bottom:1px solid var(--ln)}
+.aq-sp dt{color:var(--mut)}
+.aq-sp dd{font-weight:700;line-height:1.65}
+@media(min-width:900px){
+#aq-room #aq-roomt{padding:0 0 48px!important}
+#aq-room #aq-roomp p{font-size:20px!important}
+#aq-room .comparison-slider-track,#aq-room .comparison-slider-handle::-webkit-slider-thumb{height:min(56.25vw,88svh)}
+#aq-room .comparison-slider-handle::-moz-range-thumb{height:min(56.25vw,88svh)}
+#aq-room .comparison-slider-label{bottom:34px!important;font-size:17px!important;padding:9px 22px!important}
+#aq-room .comparison-slider-label-1{right:40px!important}#aq-room .comparison-slider-label-2{left:40px!important}
+.aq-sp{padding:130px 0 120px}.aq-sp .aq-in{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:80px}
+.aq-sp dl div{grid-template-columns:190px 1fr;padding:22px 0;font-size:20px}
+}

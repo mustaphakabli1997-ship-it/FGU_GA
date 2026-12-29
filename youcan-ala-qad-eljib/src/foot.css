@@ -1,0 +1,12 @@
+.aq-ft{position:relative;z-index:7;margin-top:-86px;padding:150px 0 34px;background:var(--nt);color:#C3CDE2;border-radius:34px 34px 0 0}
+.aq-ft .aq-in{display:grid;gap:40px}
+.aq-ft h2{color:#fff}
+.aq-tel{display:inline-block;margin-top:14px;color:#fff!important;font:700 clamp(29px,8.3vw,56px)/1.2 'AqClock',monospace;direction:ltr;letter-spacing:.01em;white-space:nowrap}
+.aq-tel+p{margin-top:12px;max-width:34ch}
+.aq-lk{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding-top:28px;border-top:2px dashed rgb(34 211 238/.4)}
+.aq-lk a{display:block;padding:8px 0;font-size:16px;transition:color .2s}
+.aq-lk a:hover{color:#fff}
+.aq-lk h3{margin-bottom:6px;font-size:16px;color:#fff}
+.aq-cr{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+.aq .aq-cr img{width:150px;height:auto}
+@media(min-width:900px){.aq-ft{padding:170px 0 44px;border-radius:48px 48px 0 0}.aq-ft .aq-in{grid-template-columns:1.25fr 1fr;gap:64px 80px}.aq-lk{padding:0 56px 0 0;border-top:0;border-inline-start:2px dashed rgb(34 211 238/.4)}.aq-cr{grid-column:1/-1}.aq .aq-cr img{width:190px}}

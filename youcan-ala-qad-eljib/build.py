@@ -1,53 +1,122 @@
-"""Builds sections.json (YouCan page builder) and preview.html (local mock) from src/."""
-import json,pathlib
-R=pathlib.Path(__file__).parent; S=lambda n:(R/'src'/n).read_text().strip()
-urls=json.loads((R/'assets/urls.json').read_text()) if (R/'assets/urls.json').exists() else {}
-def subst(t,u): return t.replace('{{LOGO}}',u.get('logo','assets/logo-word.webp')).replace('{{HERO}}',u.get('hero','assets/hero-pocket.webp')).replace('{{DESK}}',u.get('desk','assets/lamp-desk.webp')).replace('{{BEDROOM}}',u.get('bedroom','assets/lamp-bedroom.webp')).replace('{{STUDIO}}',u.get('studio','assets/lamp-studio.webp')).replace('{{HERO_H}}',str(H)).replace('{{BAR}}',S('bar.html'))
-from PIL import Image
-H=Image.open(R/'assets/hero-pocket.webp').height
-def html(i,l,f,css='{ }',u=urls): return {'id':i,'name':'html-editor','label':l,'blocks':{'parameters':{'htmlText':subst(S(f),u)},'style':{'is-full-width':True,'css-content':css}}}
-PID='01a2bf4b-d81b-7028-94d5-c395e8d8e638'; CAT='01a2bf4b-aa12-7b3b-a4d7-b69daadf343b'; PAGE='/pages/rgb-lamp'
-n=lambda i,name,kids=None,**b:{'id':i,'name':name,'blocks':b,**({'children':kids} if kids else {})}
-def show():
-    x=n('aq-show','feature-product',[n('aq-spics','product-media',parameters={'arrows-style':'chevrons','icon-background-style':'circle'},style={'aspect-ratio':'square'}),
-     n('aq-sinfo','group',[n('aq-stitle','product-title',parameters={'level':'h2'},style={'max-width':'none','text-alignment':'right','font-size':24,'text-color':'#101827'}),
-      n('aq-stext','text',parameters={'content':'<p>إضاءة بألوان متعددة، ساعة رقمية بأرقام كبيرة، ومكان تضع عليه هاتفك.</p>'},style={'max-width':'none','text-alignment':'right','font-size':16}),
-      n('aq-sprice','product-price',parameters={'show-sale-first':True},style={'text-alignment':'right','font-size':30,'text-color':'#2563EB'}),
-      n('aq-sbtn','button',parameters={'label':'اطلب الآن','type':'external-link','target-external-section':PAGE},style={'accent-color':'#2563EB','font-size':18})],style={'alignment':'right','gap':8,'width-mode':'fill'})],
-     parameters={'product-id':PID},style={'width':'page','media-position':'right','gap':0,'padding-top':0,'padding-bottom':0}); x['label']='عرض المنتج الرئيسي'; return x
-def secs(u):
-    return [html('aq-top','الهيدر والستايل','top.html',S('style.css'),u),html('aq-hero','الواجهة','hero.html',S('hero.css'),u),html('aq-products','عنوان المنتجات','products.html',u=u),show(),
-    {'id':'aq-grid','name':'feature-collection-grid','label':'شبكة المنتجات','blocks':{'parameters':{'category-id':CAT,'carousel-on-mobile':False,'product-count':12,'columns':4,'mobile-columns':2,'horizontal-gap':12,'vertical-gap':12},'style':{'width':'page','alignment':'right','gap':0}},
-     'children':[{'id':'aq-card','name':'feature-collection-product-card','blocks':{'style':{'vertical-gap':0}},'children':[{'id':'aq-media','name':'product-card-media','blocks':{'style':{'aspect-ratio':'square'}}},{'id':'aq-name','name':'product-title','blocks':{'parameters':{'level':'h3'},'style':{'max-width':'none','text-alignment':'right','text-color':'#111827'}}},{'id':'aq-price','name':'product-price','blocks':{'parameters':{'show-sale-first':True},'style':{'text-alignment':'right','text-color':'#101827'}}}]}]},
-    html('aq-soon','رسالة مؤقتة (تختفي مع أول منتج)','soon.html',u=u),html('aq-life','الاستعمال اليومي','life.html',u=u),html('aq-steps','كيفاش تطلب','steps.html',u=u),html('aq-brand','تعريف المتجر','brand.html',u=u),html('aq-foot','الفوتر وشريط الهاتف','foot.html',u=u)]
-(R/'sections.json').write_text(json.dumps(secs(urls),ensure_ascii=False,indent=1))
-def mock(n):
-    if not n: return ''
-    P=[('هاتف تجريبي 1','24500 د.ج','27000 د.ج'),('هاتف تجريبي باسم طويل باش نشوفو سطرين 128GB','31900 د.ج',''),('إكسسوار تجريبي','1800 د.ج',''),('هاتف تجريبي 4','118000 د.ج','125000 د.ج')]
-    im="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect x='95' y='30' width='110' height='240' rx='20' fill='%23cbd5e1'/><rect x='102' y='37' width='96' height='226' rx='14' fill='%2394a3b8'/></svg>"
-    c=''.join(f"""<div><a href="/products/x" style="position:absolute;inset:0;z-index:3"></a><div id="aq-card"><div id="aq-media"><img style="width:100%;aspect-ratio:1;display:block" src="{im}"></div><div id="aq-name"><h3>{a}</h3></div><div id="aq-price"><div class="product-price-amounts"><span>{b}</span>{f'<del class="product-price-compare-at">{o}</del>' if o else ''}</div></div></div></div>""" for a,b,o in P)
-    return f'<div id="aq-grid"><style>.g{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media(min-width:1000px){{.g{{grid-template-columns:repeat(4,1fr)}}}}</style><div class="g">{c}</div></div>'
-for cnt,name in ((1,'preview.html'),(0,'preview-empty.html')):
-    b=''
-    for s in secs({}):
-        b+= mock(cnt) if s['id']=='aq-grid' else '' if s['id']=='aq-show' else f"<div id=\"{s['id']}\"><div>{s['blocks']['parameters']['htmlText']}</div></div>"
-    (R/name).write_text(f"<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><style>body{{margin:0}}#aq-top {S('style.css')}</style><body>{b}")
-# Product page template (hidden page): same header/footer, YouCan feature-product + real order form.
-slim='\n'.join(l for l in S('style.css').split('\n') if l.startswith('@media') or not any(k in l for k in('aq-grid','aq-stage','aq-deal','aq-hd','aq-box','aq-promo','aq-hero .','aq-products{','aq-products .','aq-bar','aq-up','view()','animation')))
-B='#2563EB'
-item=n('aq-item','feature-product',[
- n('aq-pics','product-media',parameters={'zoom-enabled':True,'arrows-style':'chevrons','icon-background-style':'circle'},style={'aspect-ratio':'square','corner-radius':0}),
- n('aq-info','group',[
-  n('aq-ptitle','product-title',parameters={'level':'h1'},style={'max-width':'none','text-alignment':'right','font-size':26,'text-color':'#101827'}),
-  n('aq-pprice','product-price',parameters={'show-sale-first':True},style={'text-alignment':'right','font-size':26,'text-color':B}),
-  n('aq-lead','text',parameters={'content':'<p>مصباح بتصميم دائري مفتوح، إضاءته بألوان متعددة، وفي وسطه ساعة رقمية بأرقام كبيرة.</p>'},style={'max-width':'none','text-alignment':'right','font-size':16}),
-  n('aq-vars','product-variants-picker',style={'alignment':'right','selected-color':B,'text-color':'#101827'}),
-  n('aq-buy','product-buy-buttons',[n('aq-form','express-checkout',[
-    n('aq-formhead','header-block',[n('aq-formh','heading',parameters={'content':'<p>اطلب الآن وادفع عند الاستلام</p>'},style={'font-size':20}),n('aq-formt','text',parameters={'content':'<p>أدخل معلوماتك وسنتصل بك لتأكيد الطلب.</p>'})],style={'alignment':'right','gap':2}),
-    n('aq-fields','express-checkout-fields',style={'gap':12,'input-focus-border-color':B,'input-corner-radius':14})],
-    parameters={'layout-mode':'inline','button-text':'اطلب الآن | Commander maintenant'},style={'button-background-color':B,'button-border-color':B,'button-hover-background-color':'#1D4ED8','button-hover-border-color':'#1D4ED8','button-corner-radius':16})],parameters={'stack-buttons':True},style={'full-width':True})],style={'alignment':'right','gap':14,'width-mode':'fill'})],
- parameters={'product-id':PID},style={'width':'page','media-position':'right','gap':40,'padding-top':14,'padding-bottom':30,'css-content':S('product.css')})
-item['label']='المنتج (بدّل المنتج من هنا)'
-foot=html('aq-foot','الفوتر','foot.html'); foot['blocks']['parameters']['htmlText']=foot['blocks']['parameters']['htmlText'].replace(S('bar.html'),'')
-top=html('aq-top','الهيدر والستايل','top.html',slim); top['blocks']['parameters']['htmlText']=top['blocks']['parameters']['htmlText'].replace("href='#aq-products'","href='/#aq-products'").replace(" class='on'",'')
-(R/'product-sections.json').write_text(json.dumps([top,item,html('aq-sure','ضمانات','sure.html'),html('aq-more','تفاصيل المنتج والشراء','more.html'),foot],ensure_ascii=False,indent=1))
+"""Builds the YouCan page-builder sections from src/.
+home.json / item.json hold what is sent to YouCan; with --dev DIR it also writes
+DIR/dev-home.html and DIR/dev-item.html: the same blocks on top of real YouCan markup
+(s-home.html / s-item.html snapshots), with images read from DIR/out/."""
+import json, pathlib, re, sys
+R = pathlib.Path(__file__).parent
+S = lambda n: (R / 'src' / n).read_text().strip()
+URL = json.loads((R / 'assets/urls.json').read_text())
+CDN = 'https://cdn.jsdelivr.net/npm/'
+PID = '01a2bf4b-d81b-7028-94d5-c395e8d8e638'      # the lamp
+CAT = '01a2bf4b-aa12-7b3b-a4d7-b69daadf343b'      # الإكسسوارات
+PAGE = {'home': '01a2bf25-8bdc-7133-952b-9acc1449bc38', 'item': '01a2bf37-5b55-7dce-ac9e-b2769a6d67ef'}
+ORDER = '/pages/rgb-lamp#aq-form'
+CTA = 'اطلب الآن | Commander maintenant'
+
+# ---- blocks: ours (html) and YouCan's own ----
+def block(i, name, params=None, style=None, kids=None):
+    b = {k: v for k, v in (('parameters', params), ('style', style)) if v}
+    return {'name': name, 'id': i, 'blocks': b, **({'children': kids} if kids else {})}
+own = lambda i: block(i, 'html-editor', {'htmlText': f'<i>{i}</i>'}, {'is-full-width': True})
+product = lambda i, kids: block(i, 'feature-product', {'product-id': PID}, {'width': 'full', 'media-position': 'right', 'gap': 0, 'padding-top': 0, 'padding-bottom': 0}, kids)
+group = lambda i, kids, **st: block(i, 'group', None, {'alignment': 'right', 'gap': 0, 'width-mode': 'fill', **st}, kids)
+RT = {'max-width': 'none', 'text-alignment': 'right'}
+title = lambda i, level: block(i, 'product-title', {'level': level}, RT)
+price = lambda i: block(i, 'product-price', {'show-sale-first': True}, {'width': 'fit', 'text-alignment': 'right'})
+text = lambda i, *lines: block(i, 'text', {'content': ''.join(f'<p>{x}</p>' for x in lines)}, RT)
+head = lambda i, t: block(i, 'heading', {'content': f'<p>{t}</p>', 'level': 'h2'}, RT)
+def button(i, label, to):
+    return block(i, 'button', {'label': label, 'type': 'external-link', 'target-external-section': to})
+gallery = lambda i, zoom: block(i, 'product-media', {'zoom-enabled': zoom, 'arrows-style': 'chevrons', 'icon-background-style': 'circle', 'pagination': 'dots'},
+                                {'aspect-ratio': 'square', 'media-fit': 'cover', 'corner-radius': 0})
+bar = lambda to: product('aq-buy', [group('aq-bin', [title('aq-btitle', 'p'), price('aq-bprice'), button('aq-bbtn', 'اطلب الآن', to)], direction='row')])
+
+SECTIONS = {
+    'home': lambda: [
+        own('aq-top'), own('aq-hero'),
+        product('aq-show', [gallery('aq-spics', False), group('aq-sinfo', [
+            title('aq-stitle', 'h2'),
+            text('aq-stext', 'إضاءة بألوان متعددة، ساعة رقمية بأرقام كبيرة، ومكان تضع عليه هاتفك.'),
+            price('aq-sprice'), button('aq-sbtn', 'اطلب الآن', ORDER), button('aq-sbtn2', 'شاهد كل التفاصيل', '/pages/rgb-lamp')])]),
+        block('aq-grid', 'feature-collection-grid', {'category-id': CAT, 'carousel-on-mobile': False, 'product-count': 12, 'columns': 4, 'mobile-columns': 2, 'horizontal-gap': 12, 'vertical-gap': 12}, {'width': 'page', 'alignment': 'right', 'gap': 0}, [
+            head('aq-gridh', 'الإكسسوارات'),
+            block('aq-card', 'feature-collection-product-card', None, {'vertical-gap': 0}, [block('aq-media', 'product-card-media', None, {'aspect-ratio': 'square'}), title('aq-name', 'h3'), price('aq-price')])]),
+        own('aq-pocket'), own('aq-ask'), bar(ORDER), own('aq-foot')],
+    'item': lambda: [
+        own('aq-top'),
+        product('aq-item', [gallery('aq-pics', True), group('aq-info', [
+            title('aq-ptitle', 'h1'),
+            group('aq-prow', [price('aq-pprice'), text('aq-pcod', 'تدفع عند الاستلام', 'التوصيل حسب الولاية')], direction='row', gap=16),
+            text('aq-lead', 'قوس مضيء بألوان متدرجة، ساعة رقمية بأرقام كبيرة، وسطح تضع عليه هاتفك. للمكتب أو بجانب السرير.'),
+            block('aq-vars', 'product-variants-picker', None, {'alignment': 'right', 'selected-color': '#2563EB', 'text-color': '#101827'}),
+            block('aq-buy0', 'product-buy-buttons', {'stack-buttons': True}, {'full-width': True}, [
+                block('aq-form', 'express-checkout', {'layout-mode': 'inline', 'button-text': CTA},
+                      {'button-background-color': '#2563EB', 'button-border-color': '#2563EB', 'button-hover-background-color': '#1D4ED8', 'button-hover-border-color': '#1D4ED8', 'button-corner-radius': 999}, [
+                    block('aq-formhead', 'header-block', None, {'alignment': 'right', 'gap': 2}, [
+                        block('aq-formh', 'heading', {'content': '<p>أين نوصل مصباحك؟</p>'}),
+                        block('aq-formt', 'text', {'content': '<p>اكتب معلوماتك ونتصل بك لتأكيد الطلب.</p>'})]),
+                    block('aq-fields', 'express-checkout-fields', None, {'gap': 14, 'input-focus-border-color': '#2563EB', 'input-corner-radius': 16})])])])]),
+        own('aq-look'),
+        block('aq-room', 'image-compare', None, {'direction': 'column', 'vertical-on-mobile': True, 'alignment': 'right', 'position': 'top', 'gap': 0, 'width': 'full', 'height': 'auto', 'padding-top': 0, 'padding-bottom': 0}, [
+            group('aq-roomt', [head('aq-roomh', 'المصباح نفسه، والغرفة تتغير'), text('aq-roomp', 'اسحب الخط يمينا ويسارا.')]),
+            block('aq-slide', 'comparison-slider', {'image-1': '{{wide-desk}}', 'image-2': '{{wide-bed}}', 'text-on-images-enabled': True, 'image-1-text': 'على المكتب', 'image-2-text': 'بجانب السرير'}, {'aspect-ratio': 'auto', 'width-mode': 'fill'})]),
+        own('aq-more'), own('aq-pocket'), own('aq-ask'), bar('#aq-form'),
+        product('aq-end', [group('aq-ein', [head('aq-eh', 'نوّر ركنك المفضل'), price('aq-eprice'), button('aq-ebtn', CTA, '#aq-form')])]),
+        own('aq-foot')],
+}
+FILES = {'aq-top': 'top', 'aq-hero': 'film', 'aq-pocket': 'pocket', 'aq-ask': 'ask', 'aq-foot': 'foot', 'aq-look': 'look', 'aq-more': 'more'}
+CSS = {'home': ['base.css', 'film.css', 'gallery.css', 'shop.css', 'pocket.css', 'ask.css', 'buy.css', 'foot.css'],
+       'item': ['base.css', 'gallery.css', 'item.css', 'look.css', 'more.css', 'pocket.css', 'ask.css', 'end.css', 'buy.css', 'foot.css']}
+mine = lambda page: [x['id'] for x in SECTIONS[page]() if x['name'] == 'html-editor']
+squeeze = lambda t: re.sub(r'\n+', '\n', re.sub(r'/\*.*?\*/', '', t, flags=re.S)).strip()
+
+def css(page, urls):
+    t = squeeze('\n'.join(S(f) for f in CSS[page] if (R / 'src' / f).exists()))
+    ids = ','.join('#' + i for i in mine(page) if i != 'aq-top')
+    t = re.sub(r'\{\{([a-z]+-[\w-]+)\}\}', lambda m: urls[m.group(1)], t)
+    return t.replace('{{WIDE}}', f':is({ids}),:is({ids}) :has(>.aq,>*>.aq,>*>*>.aq)').replace('{{F}}', CDN)
+
+def html(sec, page, urls):
+    f = R / 'src' / (FILES[sec] + '.html')
+    if not f.exists(): return ''
+    t = re.sub(r'>\s*\n\s*<', '><', f.read_text().strip())
+    t = re.sub(r'\{\{@(home|item)\}\}(.*?)\{\{/@\}\}', lambda m: m.group(2) if m.group(1) == page else '', t, flags=re.S)
+    def u(m):
+        if m.group(1) not in urls: raise SystemExit('missing image ' + m.group(1))
+        return urls[m.group(1)]
+    return re.sub(r'\{\{([\w-]+)\}\}', u, t)
+
+def dev(d):
+    d = pathlib.Path(d)
+    loc = {p.stem: 'out/' + p.name for p in (d / 'out').glob('*.webp')}
+    loc = {**{k: v for k, v in URL.items()}, **loc}
+    for page in SECTIONS:
+        t = (d / f's-{page}.html').read_text()
+        for i in mine(page):
+            t = t.replace(f'<i>{i}</i>', html(i, page, loc), 1)
+        t = t.replace('</head>', '<style>#aq-top ' + css(page, loc) + '</style></head>', 1)
+        t = re.sub(r'(out/[\w-]+\.webp)\?width=\d+', r'\1', t)
+        a = t.find('comparison-slider-track">')
+        if a > 0:                                  # local stand-ins for the two slider photos
+            b = t.index('comparison-slider-label', a); k = t[a:b]
+            for n in ('desk', 'bed'): k = re.sub(r' src="https[^"]+" srcset="[^"]+"', f' src="{loc["wide-" + n]}"', k, count=1)
+            t = t[:a] + k + t[b:]
+        (d / f'dev-{page}.html').write_text(t)
+
+def build(page, slots=False):
+    """slots=True leaves the <i>id</i> markers, for a markup snapshot of YouCan's own blocks"""
+    out = SECTIONS[page]()
+    if slots: return out
+    for x in out:
+        if x['name'] != 'html-editor': continue
+        x['blocks']['parameters']['htmlText'] = html(x['id'], page, URL)
+        if x['id'] == 'aq-top': x['blocks']['style']['css-content'] = css(page, URL)
+    return json.loads(re.sub(r'\{\{([\w-]+)\}\}', lambda m: URL[m.group(1)], json.dumps(out, ensure_ascii=False)))
+
+if __name__ == '__main__':
+    if '--dev' in sys.argv: dev(sys.argv[sys.argv.index('--dev') + 1])
+    elif '--slots' in sys.argv: print(json.dumps(build(sys.argv[-1], True), ensure_ascii=False, separators=(',', ':')))
+    else:
+        for page in SECTIONS:
+            (R / f'{page}.json').write_text(json.dumps({'id': PAGE[page], 'sections': build(page)}, ensure_ascii=False, indent=1))
+            print(page, (R / f'{page}.json').stat().st_size)
