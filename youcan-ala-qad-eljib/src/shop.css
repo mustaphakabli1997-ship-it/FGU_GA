@@ -7,7 +7,7 @@
 #aq-show #aq-sinfo>*{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
 #aq-show #aq-stitle h2{margin:0;font-family:'Aq',sans-serif!important;font-weight:700!important;font-size:clamp(27px,7.2vw,46px)!important;line-height:1.36!important;color:var(--ink)!important;text-align:right!important;text-wrap:balance}
 #aq-show #aq-stext p{margin:10px 0 0;font-size:17px!important;line-height:1.75!important;color:var(--mut)!important;text-align:right!important;text-wrap:pretty}
-#aq-show .product-media-track{border-radius:28px;background:#222B34}
+#aq-show .product-media-track{overflow:hidden;border-radius:28px;background:#222B34}
 #aq-show #aq-sprice{margin-top:20px!important}
 #aq-show .product-price-current{font-size:40px!important;color:#fff!important}
 :is(#aq-show,#aq-item) .product-price-compare-at{font-size:17px!important;color:#AEB9D0!important}

@@ -68,7 +68,10 @@ FILES = {'aq-top': 'top', 'aq-hero': 'film', 'aq-pocket': 'pocket', 'aq-ask': 'a
 CSS = {'home': ['base.css', 'film.css', 'gallery.css', 'shop.css', 'pocket.css', 'ask.css', 'buy.css', 'foot.css'],
        'item': ['base.css', 'gallery.css', 'item.css', 'look.css', 'more.css', 'pocket.css', 'ask.css', 'end.css', 'buy.css', 'foot.css']}
 mine = lambda page: [x['id'] for x in SECTIONS[page]() if x['name'] == 'html-editor']
-squeeze = lambda t: re.sub(r'\n+', '\n', re.sub(r'/\*.*?\*/', '', t, flags=re.S)).strip()
+def squeeze(t):
+    t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
+    t = re.sub(r'\s*\n\s*', '', t).replace(';}', '}')
+    return re.sub(r'\s*([{};])\s*', r'\1', t).strip()
 
 def css(page, urls):
     t = squeeze('\n'.join(S(f) for f in CSS[page] if (R / 'src' / f).exists()))
@@ -103,11 +106,14 @@ def dev(d):
             t = t[:a] + k + t[b:]
         (d / f'dev-{page}.html').write_text(t)
 
+LABEL = {'aq-top': 'الهيدر والستايل', 'aq-hero': 'الفيلم: المصباح في ثلاث غرف', 'aq-show': 'المنتج (بدّل المنتج من هنا)', 'aq-grid': 'شبكة الإكسسوارات (تظهر وحدها من منتجين)', 'aq-pocket': 'الدفع عند الاستلام',
+         'aq-ask': 'أسئلة', 'aq-buy': 'شريط الشراء (بدّل المنتج من هنا)', 'aq-foot': 'الفوتر', 'aq-item': 'المنتج والاستمارة (بدّل المنتج من هنا)', 'aq-look': 'تفاصيل المصباح', 'aq-room': 'مقارنة الغرف', 'aq-more': 'المواصفات', 'aq-end': 'المشهد الأخير (بدّل المنتج من هنا)'}
 def build(page, slots=False):
     """slots=True leaves the <i>id</i> markers, for a markup snapshot of YouCan's own blocks"""
     out = SECTIONS[page]()
     if slots: return out
     for x in out:
+        x['label'] = LABEL[x['id']]
         if x['name'] != 'html-editor': continue
         x['blocks']['parameters']['htmlText'] = html(x['id'], page, URL)
         if x['id'] == 'aq-top': x['blocks']['style']['css-content'] = css(page, URL)
@@ -118,5 +124,7 @@ if __name__ == '__main__':
     elif '--slots' in sys.argv: print(json.dumps(build(sys.argv[-1], True), ensure_ascii=False, separators=(',', ':')))
     else:
         for page in SECTIONS:
-            (R / f'{page}.json').write_text(json.dumps({'id': PAGE[page], 'sections': build(page)}, ensure_ascii=False, indent=1))
+            t = json.dumps(build(page), ensure_ascii=False, separators=(',', ':'))
+            assert '{{' not in t and '<script' not in t, page
+            (R / f'{page}.json').write_text(t)
             print(page, (R / f'{page}.json').stat().st_size)

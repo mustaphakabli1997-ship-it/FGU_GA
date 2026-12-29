@@ -15,8 +15,9 @@
 .aq-big span{position:absolute;inset-inline:0;text-align:center;top:calc(var(--cy) + .44*var(--p));font-size:min(8.2vw,4.4svh);line-height:1.3}
 .aq-sub{display:none}
 /* the lamp's real power button switches the scene off and on */
-.aq-dark{background:#07090F;opacity:0;transition:opacity .4s;animation:aq-lit 1.7s .35s backwards}
-body:has(cart-side-summary) .aq-dark{animation-delay:2.8s}
+.aq-dark{background:#07090F;opacity:0;transition:opacity .4s}
+/* the lamp lights up while the page starts; YouCan's script then swaps in the lit scene, so it never replays */
+body:has(cart-side-summary) .aq-dark{animation:aq-lit 1.5s .1s backwards}
 #aq-sw:not(:checked)~.aq-dark{opacity:1;animation:none}
 @keyframes aq-lit{0%,12%{opacity:1}15%{opacity:.25}19%{opacity:.95}34%{opacity:.95}37%{opacity:.1}43%{opacity:.7}100%{opacity:0}}
 .aq-knob label{position:absolute;left:53.7%;top:55.4%;width:52px;height:52px;margin:-26px;border-radius:50%;cursor:pointer;pointer-events:auto}

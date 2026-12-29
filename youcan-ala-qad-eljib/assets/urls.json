@@ -1,1 +1,20 @@
-{"logo": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp", "hero": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/hero-pocket-FIKJVMh3yxCjfaxNkaNK9wULoWx.webp", "studio": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/lamp-studio-FIKOhcV9x6v5MteVtovOtuHN4ah.webp", "bedroom": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/lamp-bedroom-FIKOhdHFiwslNlbhtJwayhgivs3.webp", "desk": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/lamp-desk-FIKOhclOz1FaoPvByjDOZFbx4fy.webp"}
+{
+ "logo": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/logo-word-FIKJVMGfSwmyTvWxHvEgOiPexk4.webp",
+ "hero": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/hero-pocket-FIKJVMh3yxCjfaxNkaNK9wULoWx.webp",
+ "studio": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/lamp-studio-FIKOhcV9x6v5MteVtovOtuHN4ah.webp",
+ "bedroom": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/lamp-bedroom-FIKOhdHFiwslNlbhtJwayhgivs3.webp",
+ "desk": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/lamp-desk-FIKOhclOz1FaoPvByjDOZFbx4fy.webp",
+ "room-desk": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/room-desk-FIKThiApUsWippkTxjOMJqIc3de.webp",
+ "room-bed": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/room-bed-FIKThfN8PwPxPn0dgLnNMl6gYTL.webp",
+ "room-studio": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/room-studio-FIKThfad5e9PljaF19m1KSdt1Z5.webp",
+ "room-off": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/room-off-FIKTheFwGufrdHEE23gW0hMJXEy.webp",
+ "cut-desk": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/cut-desk-FIKThjgZuQlRnKffBQGlXAAuSnv.webp",
+ "cut-bed": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/cut-bed-FIKThq1RzcpTaf1sPB5R8knK0rf.webp",
+ "cut-studio": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/cut-studio-FIKThlYuY1Cr7cbsQLXx0ud0PbG.webp",
+ "far-desk": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/far-desk-FIKTi7edoF6hN5jdqIsIk8Tovcm.webp",
+ "far-bed": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/far-bed-FIKTi5SLqja1cmUHpxvFooZEHc0.webp",
+ "far-studio": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/far-studio-FIKTi5dJpj4MxAsnhbTliXqyG0l.webp",
+ "look": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/look-FIKTi3PFhAeVP0NuM76aGERwAVt.webp",
+ "wide-desk": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/wide-desk-FIKTi3aNjZyGwIzCT8bqUVrA6kg.webp",
+ "wide-bed": "https://assets.youcan.shop/stores/52c08ecb643a4e7d5a23f6cb5f2eaa2452c93935/wide-bed-FIKTiCTNwS0YfOx9Iv2Icm58wpC.webp"
+}

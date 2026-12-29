@@ -12,6 +12,9 @@
 #aq-room .comparison-slider-handle::-moz-range-thumb{width:72px;height:min(118vw,78svh)}
 #aq-room .comparison-slider-handle:focus-visible~.comparison-slider-handle-visual{outline:3px solid var(--cy);outline-offset:4px}
 #aq-room .comparison-slider-handle-visual{width:58px!important;height:58px!important;color:var(--ink)!important;border:0!important;box-shadow:0 10px 30px -8px rgb(4 7 18/.7)}
+/* YouCan mirrors the photos in rtl but not their captions: put each one on its own side */
+#aq-room .comparison-slider-label-1{right:auto!important;left:16px!important}
+#aq-room .comparison-slider-label-2{left:auto!important;right:16px!important}
 #aq-room .comparison-slider-label{bottom:22px!important;padding:7px 16px!important;background:rgb(12 16 31/.7)!important;font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:15px!important;font-weight:700}
 /* facts */
 .aq-sp{position:relative;z-index:3;padding:72px 0 64px;background:var(--pp)}
@@ -26,7 +29,7 @@
 #aq-room .comparison-slider-track,#aq-room .comparison-slider-handle::-webkit-slider-thumb{height:min(56.25vw,88svh)}
 #aq-room .comparison-slider-handle::-moz-range-thumb{height:min(56.25vw,88svh)}
 #aq-room .comparison-slider-label{bottom:34px!important;font-size:17px!important;padding:9px 22px!important}
-#aq-room .comparison-slider-label-1{right:40px!important}#aq-room .comparison-slider-label-2{left:40px!important}
+#aq-room .comparison-slider-label-1{left:40px!important}#aq-room .comparison-slider-label-2{right:40px!important}
 .aq-sp{padding:130px 0 120px}.aq-sp .aq-in{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:80px}
 .aq-sp dl div{grid-template-columns:190px 1fr;padding:22px 0;font-size:20px}
 }
