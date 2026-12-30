@@ -12,6 +12,7 @@ CAT = '01a2bf4b-aa12-7b3b-a4d7-b69daadf343b'      # الإكسسوارات
 PAGE = {'home': '01a2bf25-8bdc-7133-952b-9acc1449bc38', 'item': '01a2bf37-5b55-7dce-ac9e-b2769a6d67ef'}
 ORDER = '/pages/rgb-lamp#aq-form'
 CTA = 'اطلب الآن | Commander maintenant'
+COD = 'تدفع عند الاستلام', 'التوصيل حسب الولاية'      # beside the price on both pages
 
 # ---- blocks: ours (html) and YouCan's own ----
 def block(i, name, params=None, style=None, kids=None):
@@ -37,7 +38,7 @@ SECTIONS = {
         product('aq-show', [gallery('aq-spics', False), group('aq-sinfo', [
             title('aq-stitle', 'h2'),
             text('aq-stext', 'إضاءة بألوان متعددة، ساعة رقمية بأرقام كبيرة، ومكان تضع عليه هاتفك.'),
-            price('aq-sprice'), button('aq-sbtn', 'اطلب الآن', ORDER), button('aq-sbtn2', 'شاهد كل التفاصيل', '/pages/rgb-lamp')])]),
+            price('aq-sprice'), text('aq-scod', *COD), button('aq-sbtn', 'اطلب الآن', ORDER), button('aq-sbtn2', 'شاهد كل التفاصيل', '/pages/rgb-lamp')])]),
         block('aq-grid', 'feature-collection-grid', {'category-id': CAT, 'carousel-on-mobile': False, 'product-count': 12, 'columns': 4, 'mobile-columns': 2, 'horizontal-gap': 12, 'vertical-gap': 30}, {'width': 'page', 'alignment': 'right', 'gap': 0}, [
             head('aq-gridh', 'الإكسسوارات'),
             block('aq-card', 'feature-collection-product-card', None, {'vertical-gap': 0}, [block('aq-media', 'product-card-media', None, {'aspect-ratio': 'square'}), title('aq-name', 'h3'), price('aq-price'), text('aq-cta', 'اطلب الآن')])]),
@@ -46,7 +47,7 @@ SECTIONS = {
         own('aq-top'),
         product('aq-item', [gallery('aq-pics', True), group('aq-info', [
             title('aq-ptitle', 'h1'),
-            group('aq-prow', [price('aq-pprice'), text('aq-pcod', 'تدفع عند الاستلام', 'التوصيل حسب الولاية')], direction='row', gap=16),
+            group('aq-prow', [price('aq-pprice'), text('aq-pcod', *COD)], direction='row', gap=16),
             text('aq-lead', 'قوس مضيء بألوان متدرجة، ساعة رقمية بأرقام كبيرة، وسطح تضع عليه هاتفك. للمكتب أو بجانب السرير.'),
             block('aq-vars', 'product-variants-picker', None, {'alignment': 'right', 'selected-color': '#2563EB', 'text-color': '#101827'}),
             block('aq-buy0', 'product-buy-buttons', {'stack-buttons': True}, {'full-width': True}, [

@@ -3,13 +3,16 @@
 #aq-show:before{content:'';display:block;width:44px;height:5px;margin:0 auto 14px;border-radius:9px;background:#C5CDDC}
 #aq-show .feature-product-inner{display:grid!important;grid-template-columns:minmax(0,1fr);gap:22px!important;width:calc(100% - 24px)!important;max-width:1240px!important;margin:0 auto!important;padding:0!important}
 #aq-show #aq-spics{position:relative;width:100%!important;max-width:none!important;padding:0!important;min-width:0}
-#aq-show #aq-sinfo{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;max-width:none!important;padding:0 8px!important;box-sizing:border-box}
-#aq-show #aq-sinfo>*{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+#aq-show #aq-sinfo{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:0 16px!important;width:100%!important;max-width:none!important;padding:0 8px!important;box-sizing:border-box}
+#aq-show #aq-sinfo>*{grid-column:1/-1;width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
 #aq-show #aq-stitle h2{margin:0;font-family:'Aq',sans-serif!important;font-weight:700!important;font-size:clamp(27px,7.2vw,46px)!important;line-height:1.36!important;color:var(--ink)!important;text-align:right!important;text-wrap:balance}
 #aq-show #aq-stext p{margin:10px 0 0;font-size:17px!important;line-height:1.75!important;color:var(--mut)!important;text-align:right!important;text-wrap:pretty}
 body #aq-show .product-media-track{overflow:hidden;border-radius:28px;background:#222B34}
-#aq-show #aq-sprice{margin-top:20px!important}
-#aq-show .product-price-current{font-size:40px!important;color:#fff!important}
+#aq-show #aq-sprice{grid-column:1;margin-top:20px!important}
+#aq-show .product-price-current{font-size:37px!important;color:#fff!important}
+#aq-show #aq-scod{grid-column:2;align-self:center;margin-top:20px!important}
+#aq-show #aq-scod p{margin:0;white-space:nowrap;font-size:clamp(13px,3.75vw,15px)!important;line-height:1.55!important;color:var(--mut)!important;text-align:right!important}
+#aq-show #aq-scod p:first-child{font-weight:700!important;color:var(--ink)!important}
 :is(#aq-show,#aq-item) .product-price-compare-at{font-size:17px!important;color:#AEB9D0!important}
 #aq-show #aq-sbtn{margin-top:16px!important}
 #aq-show #aq-sbtn a{width:100%!important;min-height:60px;box-sizing:border-box}
@@ -39,8 +42,19 @@ body #aq-show .product-media-track{overflow:hidden;border-radius:28px;background
 body #aq-show .product-media-track{border-radius:40px}
 #aq-show #aq-sinfo{padding:0!important}
 #aq-show #aq-stext p{font-size:19px!important;margin-top:16px}
-#aq-show #aq-sprice{margin-top:30px!important}
-#aq-show .product-price-current{font-size:54px!important}
+#aq-show :is(#aq-sprice,#aq-scod){margin-top:30px!important}
+#aq-show .product-price-current{font-size:clamp(37px,4vw,54px)!important}
+#aq-show #aq-scod p{font-size:16.5px!important}
 #aq-show #aq-sbtn{margin-top:24px!important}
 #aq-grid .feature-collection-inner{width:var(--w)!important}
+}
+@media(max-width:389px){
+#aq-show #aq-sinfo{column-gap:13px!important}
+#aq-show .product-price-amounts{padding-inline:17px}
+#aq-show .product-price-current{font-size:33px!important}
+}
+/* no room beside the price: the two lines go under it, side by side */
+@media(max-width:359px){
+#aq-show #aq-scod{grid-column:1/-1;margin-top:10px!important}
+#aq-show #aq-scod p{display:inline-block;margin-left:10px}
 }
