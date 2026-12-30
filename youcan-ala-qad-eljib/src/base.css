@@ -7,7 +7,9 @@
 @font-face{font-family:'Aq';font-weight:700;font-display:swap;src:url({{F}}@fontsource/alexandria@5.2.6/files/alexandria-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC}
 @font-face{font-family:'AqClock';font-weight:700;font-display:swap;src:url({{F}}dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format('woff2');unicode-range:U+0030-0039,U+003A,U+002E}
 :root{--nt:#090C17;--nv:#101827;--ink:#0F1526;--mut:#566178;--ln:#DCE1EC;--pp:#F4F6FB;--bl:#2563EB;--cy:#22D3EE;--lit:linear-gradient(90deg,#FFB65C,#FF7DB8 22%,#B98BFF 42%,#7FB2FF 60%,#5FE3F4 76%,#8DF0A8 90%,#EFF27A);--ez:cubic-bezier(.2,.75,.2,1);--w:min(1240px,100vw - 40px)}
-html{background:#060914;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{background:#060914;-webkit-text-size-adjust:100%}
+/* smooth only once the page is ready (YouCan has replaced its cart tag): a link from another page then lands exactly on the form */
+html:not(:has(cart-side-summary)){scroll-behavior:smooth}
 body{background:var(--pp)!important;overflow-x:clip}
 #aq-top :has(>.aq,>*>.aq,>*>*>.aq){width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
 /* YouCan wraps every custom block in fixed-width boxes: open them up */
@@ -62,4 +64,4 @@ body{background:var(--pp)!important;overflow-x:clip}
 .aq-menu{display:none}
 .aq-find .aq-pan{inset-inline:auto 0;width:420px}
 }
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}.aq *,.aq :before,.aq :after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html:root{scroll-behavior:auto}.aq *,.aq :before,.aq :after{animation:none!important;transition:none!important}}

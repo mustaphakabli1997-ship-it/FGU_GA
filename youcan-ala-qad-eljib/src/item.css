@@ -15,13 +15,28 @@
 #aq-item #aq-prow>*{width:auto!important;max-width:none!important;padding:0!important;margin:0!important;flex:none}
 #aq-item #aq-pprice .product-price-current{font-size:37px!important;color:#fff!important}
 #aq-item #aq-pcod{flex:1;min-width:0}
-#aq-item #aq-pcod p{margin:0;font-size:clamp(13px,3.75vw,15px)!important;line-height:1.55!important;color:var(--mut)!important;text-align:right!important}
+#aq-item #aq-pcod p{margin:0;white-space:nowrap;font-size:clamp(13px,3.75vw,15px)!important;line-height:1.55!important;color:var(--mut)!important;text-align:right!important}
 #aq-item #aq-pcod p:first-child{font-weight:700!important;color:var(--ink)!important}
 #aq-item #aq-lead{margin-top:18px!important}
 #aq-item #aq-lead p{margin:0;font-size:17px!important;line-height:1.8!important;color:var(--mut)!important;text-align:right!important;text-wrap:pretty}
+/* options (colour, size): YouCan prints them when the product has any; they become the top of the order card, and a link to the form lands on them */
+#aq-item:has(.variant-option){--vo:132px}
+#aq-item:has(.variant-option:nth-child(2)){--vo:236px}
+#aq-item:has(.variant-option:nth-child(3)){--vo:340px}
+#aq-item #aq-vars:has(.variant-option){gap:20px;margin-top:24px!important;padding:26px 20px 24px!important;box-sizing:border-box;border-radius:28px 28px 0 0;background:#fff;box-shadow:0 0 0 1px #E3E8F1;clip-path:inset(-1px -1px 0)}
+#aq-item #aq-vars .variant-option-name{margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.5;color:var(--ink);text-align:right}
+#aq-item #aq-vars .variant-option-values{justify-content:flex-start;gap:10px}
+#aq-item #aq-vars .variant-option-value{min-width:72px;height:50px;padding:0 20px;box-sizing:border-box;border:0;border-radius:16px;background:#EEF1F7;color:var(--ink);font-size:16px;font-weight:600;transition:box-shadow .2s,background-color .2s,color .2s}
+#aq-item #aq-vars .variant-option-value.is-selected{background:#fff;color:#1D4ED8;box-shadow:inset 0 0 0 2px var(--bl)}
+#aq-item #aq-vars .variant-option-swatch{width:46px;height:46px;min-width:46px;margin:2px;border:0;box-shadow:inset 0 0 0 1px rgb(16 24 39/.2);transition:box-shadow .2s}
+#aq-item #aq-vars .variant-option-swatch.is-selected{box-shadow:inset 0 0 0 1px rgb(16 24 39/.2),0 0 0 3px #fff,0 0 0 5px var(--bl)}
+#aq-item #aq-vars select.variant-option-dropdown{width:100%;height:56px;padding:0 18px;border:0;border-radius:16px;background:#EEF1F7;font:600 16.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink)}
 /* order form: only its look changes, fields and submit stay YouCan's */
 #aq-item #aq-buy0{margin-top:24px!important}
-#aq-item #aq-form{width:100%!important;max-width:none!important;padding:26px 20px 22px!important;box-sizing:border-box;border-radius:28px;background:#fff;box-shadow:0 0 0 1px #E3E8F1,0 24px 50px -34px rgb(16 24 39/.35);scroll-margin-top:84px}
+#aq-item #aq-vars:has(.variant-option)~#aq-buy0{margin-top:-1px!important}
+#aq-item #aq-form{width:100%!important;max-width:none!important;padding:26px 20px 22px!important;box-sizing:border-box;border-radius:28px;background:#fff;box-shadow:0 0 0 1px #E3E8F1,0 24px 50px -34px rgb(16 24 39/.35);scroll-margin-top:calc(94px + var(--vo,0px))}
+#aq-item #aq-vars:has(.variant-option)~#aq-buy0 #aq-form{border-radius:0 0 28px 28px;padding-top:0!important;clip-path:inset(0 -60px -80px)}
+#aq-item #aq-vars:has(.variant-option)~#aq-buy0 #aq-form:before{content:'';display:block;height:1px;margin-bottom:24px;background:#E3E8F1}
 #aq-item #aq-formhead{align-items:stretch!important;width:100%!important;text-align:right!important}
 #aq-item #aq-formhead>*{width:100%!important;max-width:none!important;padding:0!important}
 #aq-item #aq-formhead h2{margin:0;font-family:'Aq',sans-serif!important;font-weight:700!important;font-size:21px!important;line-height:1.45!important;color:var(--ink)!important;text-align:right!important}
@@ -34,13 +49,17 @@ body #aq-item .ec-required-mark{color:var(--bl)}
 #aq-item .ec-input::placeholder{color:transparent!important}
 #aq-item :is(.ec-input,.ec-select):focus{background-color:#fff!important;border-color:var(--bl)!important;box-shadow:0 0 0 4px rgb(34 211 238/.28)!important}
 #aq-item .has-error :is(.ec-input,.ec-select){border-color:#DC2626!important;background-color:#FEF3F3!important}
-#aq-item .ec-error{font-size:14px!important}
+#aq-item .ec-error{font-size:14px!important;color:#B91C1C!important}
+#aq-item :is(.ec-input,.ec-select){scroll-margin:130px 0 120px}
+#aq-item :is(.ec-input,.ec-select):user-invalid:not(:focus){border-color:#DC2626!important;background-color:#FEF3F3!important}
+#aq-item .ec-field:has(:user-invalid) .ec-error{display:block!important}
 #aq-item .ec-cta-button{height:auto!important;min-height:62px!important;margin-top:4px;padding:0 10px!important;border-radius:999px!important;font-size:clamp(16px,4.5vw,19px)!important;font-weight:700!important;white-space:nowrap;transition:transform .25s var(--ez),background-color .2s,box-shadow .3s!important}
 #aq-item .ec-cta-button:active{transform:scale(.975)}
 #aq-item .ec-cta-button:hover:not(:disabled){box-shadow:0 16px 36px -14px rgb(37 99 235/.8)}
 #aq-item .ec-cta-button:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+@media(max-width:389px){#aq-item #aq-prow{gap:13px!important}#aq-item #aq-pprice .product-price-amounts{padding-inline:17px}#aq-item #aq-pprice .product-price-current{font-size:33px!important}}
 @media(max-width:359px){#aq-item #aq-prow{flex-wrap:wrap!important;gap:10px!important}#aq-item #aq-pcod{flex-basis:100%}#aq-item #aq-pcod p{display:inline-block;margin-left:10px}
-#aq-item #aq-form{padding-inline:14px!important}#aq-item .ec-cta-button{padding:0 4px!important;font-size:14.5px!important}}
+#aq-item :is(#aq-form,#aq-vars:has(.variant-option)){padding-inline:14px!important}#aq-item .ec-cta-button{padding:0 4px!important;font-size:14.5px!important}}
 @media(min-width:600px) and (max-width:999px){#aq-item #aq-info{padding-inline:calc(50vw - 320px)!important}}
 @media(min-width:1000px){
 #aq-item .feature-product-inner{display:grid!important;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:0!important;align-items:start!important}
@@ -51,6 +70,6 @@ body #aq-item .ec-required-mark{color:var(--bl)}
 #aq-item #aq-pprice .product-price-current{font-size:clamp(35px,3.2vw,46px)!important}
 #aq-item #aq-pcod p{font-size:16.5px!important}
 #aq-item #aq-lead p{font-size:18px!important}
-#aq-item #aq-form{padding:32px 30px 30px!important;scroll-margin-top:110px}
+#aq-item #aq-form{padding:32px 30px 30px!important;scroll-margin-top:calc(110px + var(--vo,0px))}#aq-item #aq-vars:has(.variant-option){padding:30px 30px 26px!important}
 #aq-item #aq-formhead h2{font-size:24px!important}
 }
