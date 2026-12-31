@@ -10,6 +10,7 @@ Everything on the store that is ours, as source. YouCan stays the engine: produc
 | Product landing page `/pages/rgb-lamp` | `item.json` | page builder |
 | Header, footer and colours of YouCan's own pages (product, category, search, cart, thank-you, text pages) | `theme.py` → `theme-new.json` | classic theme |
 | Six short text pages and the lamp's description, same words as before | `pages.py` → `pages-new.json` | pages, product |
+| Name of the delivery zone, shown on the thank-you page: «سعر التوصيل نؤكده معك بالهاتف» | none, set in YouCan | shipping zones |
 
 ## Build
 
@@ -49,4 +50,5 @@ To work on the pages before publishing: `python3 build.py --slots home` (or `ite
 - Homepage: set the page `accueil` as homepage again; it was never touched.
 - Classic theme: send `theme-backup.json`.
 - Text pages: `pages-backup.json`.
+- Delivery zone: it was named «Livraison gratuite». Delivery is paid and its price depends on the wilaya, so do not put that name back; the zone itself is unchanged (all countries, price 0).
 - `sections.json` and `product-sections.json` are an older design, kept for reference.
