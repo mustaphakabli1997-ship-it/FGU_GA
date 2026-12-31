@@ -40,6 +40,7 @@ To work on the pages before publishing: `python3 build.py --slots home` (or `ite
 - Hidden products do not render, not even in a preview.
 - Builder pages take page-wide css; the classic theme and the text pages drop `<style>`, so those are inline styles only.
 - The header and footer of YouCan's own pages live in the notice-bar and footer fields of the classic theme: the visual theme editor would overwrite them.
+- YouCan prints fixed sizes for its own blocks after our css (the image comparison: `height:420px`). An equally strong rule of ours loses, so sizes on its blocks need `!important`; look at the page, not only at the css.
 - Do not animate the opacity of `#aq-buy`: it turns off the blur of the bar.
 - Respect `prefers-reduced-motion`: every animation has its still version.
 
