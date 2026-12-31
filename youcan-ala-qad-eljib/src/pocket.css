@@ -11,7 +11,7 @@
 .aq-pkt li b{font-family:'Aq',sans-serif;font-size:21px;line-height:1.5}
 .aq-pkt li span{font-size:16px;line-height:1.7;color:#C3CDE2}
 @media(min-width:700px){.aq-pkt{padding:78px 46px 104px}.aq-pkt ol{grid-template-columns:repeat(3,1fr);gap:30px}.aq-pkt li{grid-template-columns:1fr}.aq-pkt li>i{grid-row:auto;font-size:46px;text-align:right;padding-bottom:16px}}
-@media(min-width:900px){
+@media(min-width:900px),{{LAND}}{
 .aq-pk{padding:0 0 120px}
 .aq-pk .aq-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
 .aq-pk h2{padding-bottom:46px}
@@ -21,6 +21,16 @@
 .aq-pkt li>i{font-size:52px}
 .aq-pkt li b{font-size:25px}
 .aq-pkt li span{font-size:17px}
+}
+@media{{LAND}}{
+.aq-pk{padding:0 0 60px}
+.aq-pk h2{padding-bottom:26px;font-size:36px}
+.aq.aq-pk .aq-peek{width:300px;margin:0 0 -88px}
+.aq-pkt{padding:60px 44px 78px}
+.aq-pkt ol{gap:28px}
+.aq-pkt li>i{font-size:38px;padding-bottom:10px}
+.aq-pkt li b{font-size:20px}
+.aq-pkt li span{font-size:15.5px}
 }
 /* the lamp comes up out of the pocket as you scroll */
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.aq-pk{overflow:clip}.aq.aq-pk .aq-peek{animation:aq-rise linear both;animation-timeline:view();animation-range:entry 10% entry 130%}@keyframes aq-rise{from{transform:translateY(46%) rotate(-5deg)}}}}

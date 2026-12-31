@@ -16,8 +16,9 @@
 #aq-buy .product-price-compare-at{font-size:14px!important;color:#AEB9D0!important}
 @media(min-width:760px){#aq-buy{margin:0 auto!important}#aq-buy #aq-bbtn a{min-height:56px;padding:0 34px!important}#aq-buy #aq-bin{padding-right:28px!important}#aq-buy #aq-btitle{display:block;flex:1;min-width:0;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:15px!important;line-height:1.5!important;font-weight:500!important;color:#DCE3F2!important}}
 
-@media(min-width:900px) and (min-aspect-ratio:11/10){#aq-buy{bottom:26px;width:min(40vw,540px)!important;margin:0 max(28px,(100vw - 1240px)/2) 0 auto!important}#aq-buy .product-price-current{font-size:32px!important}#aq-item~#aq-buy{margin:0 auto!important}}
-@media(min-width:900px) and (max-width:1239px) and (min-aspect-ratio:11/10){#aq-buy{width:400px!important}#aq-buy #aq-btitle{display:none!important}}
+@media(min-width:900px) and (min-aspect-ratio:11/10),{{LAND}}{#aq-buy{bottom:26px;width:min(40vw,540px)!important;margin:0 max(28px,(100vw - 1240px)/2) 0 auto!important}#aq-buy .product-price-current{font-size:32px!important}#aq-item~#aq-buy{margin:0 auto!important}}
+@media(min-width:900px) and (max-width:1239px) and (min-aspect-ratio:11/10),{{LAND}}{#aq-buy{width:400px!important}#aq-buy #aq-btitle{display:none!important}}
+@media{{LAND}}{#aq-buy{bottom:12px;width:min(43vw,372px)!important}#aq-buy #aq-bbtn a{min-height:50px}#aq-buy #aq-bin{padding:6px 20px 6px 6px!important}#aq-buy .product-price-current{font-size:27px!important}#aq-item~#aq-buy{width:min(46vw - 24px,372px)!important;margin:0 max(12px,23vw - 186px) 0 auto!important}}
 /* step aside while the card, the form or the last scene shows its own order button, and at the end of the page */
 body:has(#aq-form :is(input,select):focus) #aq-buy{visibility:hidden}
 @supports (animation-timeline:view()) and (timeline-scope:--a){

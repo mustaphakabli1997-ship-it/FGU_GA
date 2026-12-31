@@ -61,7 +61,7 @@ body #aq-item .ec-required-mark{color:var(--bl)}
 @media(max-width:359px){#aq-item #aq-prow{flex-wrap:wrap!important;gap:10px!important}#aq-item #aq-pcod{flex-basis:100%}#aq-item #aq-pcod p{display:inline-block;margin-left:10px}
 #aq-item :is(#aq-form,#aq-vars:has(.variant-option)){padding-inline:14px!important}#aq-item .ec-cta-button{padding:0 4px!important;font-size:14.5px!important}}
 @media(min-width:600px) and (max-width:999px){#aq-item #aq-info{padding-inline:calc(50vw - 320px)!important}}
-@media(min-width:1000px){
+@media(min-width:1000px),{{LAND}}{
 #aq-item .feature-product-inner{display:grid!important;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:0!important;align-items:start!important}
 #aq-item #aq-pics{--g:min(56vw,100svh - 70px);--t:calc(70px + (100svh - 70px - var(--g))/2);position:sticky;top:0;height:100svh;border-radius:0 0 0 48px}
 #aq-item .product-media-dots{bottom:34px}
@@ -72,4 +72,22 @@ body #aq-item .ec-required-mark{color:var(--bl)}
 #aq-item #aq-lead p{font-size:18px!important}
 #aq-item #aq-form{padding:32px 30px 30px!important;scroll-margin-top:calc(110px + var(--vo,0px))}#aq-item #aq-vars:has(.variant-option){padding:30px 30px 26px!important}
 #aq-item #aq-formhead h2{font-size:24px!important}
+}
+@media{{LAND}}{
+#aq-item .feature-product-inner{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+#aq-item #aq-pics{--g:min(44vw,100svh - 104px);--t:58px;border-radius:0 0 0 30px}
+#aq-item .product-media-dots{inset:0 14px 0 auto;flex-direction:column}
+#aq-item .product-media-dot{width:4px!important;height:22px!important;transition:height .4s var(--ez),background-color .3s}
+#aq-item .product-media-dot:after{inset:-3px -18px}
+#aq-item .product-media-dot.is-active{width:4px!important;height:40px!important}
+#aq-item #aq-info{width:min(100% - 44px,480px)!important;padding:108px 0 60px!important}
+#aq-item #aq-ptitle h1{font-size:27px!important}
+#aq-item #aq-prow{gap:12px!important;margin-top:12px!important}
+#aq-item #aq-pprice .product-price-amounts{padding:12px 16px}
+#aq-item #aq-pprice .product-price-current{font-size:clamp(27px,4vw,34px)!important}
+#aq-item #aq-pcod p{font-size:15px!important}
+#aq-item #aq-lead{margin-top:12px!important}#aq-item #aq-lead p{font-size:16px!important;line-height:1.7!important}
+#aq-item #aq-form{padding:22px 20px 20px!important;scroll-margin-top:calc(68px + var(--vo,0px))}#aq-item #aq-vars:has(.variant-option){padding:22px 20px 20px!important}
+#aq-item #aq-formhead h2{font-size:20px!important}
+#aq-item :is(.ec-input,.ec-select){height:50px!important;scroll-margin:80px 0 60px}
 }

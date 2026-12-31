@@ -13,6 +13,7 @@ PAGE = {'home': '01a2bf25-8bdc-7133-952b-9acc1449bc38', 'item': '01a2bf37-5b55-7
 ORDER = '/pages/rgb-lamp#aq-form'
 CTA = 'اطلب الآن | Commander maintenant'
 COD = 'تدفع عند الاستلام', 'التوصيل حسب الولاية'      # beside the price on both pages
+LAND = '(min-width:600px) and (max-width:999px) and (max-height:500px)'      # a phone held sideways
 
 # ---- blocks: ours (html) and YouCan's own ----
 def block(i, name, params=None, style=None, kids=None):
@@ -80,7 +81,7 @@ def css(page, sec, urls):
     t = ('' if sec == 'aq-top' else '{display:block}') + squeeze('\n'.join(S(f + '.css') for f in CSS[page][sec].split()))
     ids = ','.join('#' + i for i in mine(page) if i != 'aq-top')
     t = re.sub(r'\{\{([a-z]+-[\w-]+)\}\}', lambda m: urls[m.group(1)], t)
-    return t.replace('{{WIDE}}', f':is({ids}),:is({ids}) :has(>.aq,>*>.aq,>*>*>.aq)').replace('{{F}}', CDN)
+    return t.replace('{{WIDE}}', f':is({ids}),:is({ids}) :has(>.aq,>*>.aq,>*>*>.aq)').replace('{{F}}', CDN).replace('{{LAND}}', LAND)
 
 def html(sec, page, urls):
     f = R / 'src' / (FILES[sec] + '.html')

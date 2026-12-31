@@ -30,6 +30,8 @@ To work on the pages before publishing: `python3 build.py --slots home` (or `ite
 - The product grid on the homepage shows by itself once the category الإكسسوارات holds two products or more.
 - Options (colour, size…) appear at the top of the order card as soon as the product has them. Use the button or colour type; the dropdown type starts empty and the price only follows once something is chosen.
 - `aq-look`, `aq-more` and the hero talk about the lamp: write them again for another product.
+- `{{LAND}}` in a css file means a phone held sideways (600 to 999px wide, at most 500px high); `build.py` replaces it. Each css file ends with its own sideways block.
+- The film at the top of the homepage: the photos and the words are `position:fixed` layers, and each scene (`.aq-sc`, `clip-path:inset(0)`) is a window onto them. The scenes scroll, the words hold still, so there is time to read them. With reduced motion they are plain full-screen pictures.
 - Colours: `--nt #090C17`, `--nv #101827`, `--bl #2563EB`, `--cy #22D3EE`, paper `#F4F6FB`. Type: Alexandria 700 for titles, IBM Plex Sans Arabic for text, DSEG7 for the price and the numbers.
 
 ## Rules that save time

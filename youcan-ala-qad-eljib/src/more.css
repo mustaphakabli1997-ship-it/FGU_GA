@@ -33,3 +33,11 @@
 .aq-sp{padding:130px 0 120px}.aq-sp .aq-in{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:80px}
 .aq-sp dl div{grid-template-columns:190px 1fr;padding:22px 0;font-size:20px}
 }
+@media{{LAND}}{
+#aq-room #aq-roomt{padding:0 0 20px!important}
+#aq-room #aq-roomh h2,.aq-sp h2{font-size:32px!important}
+#aq-room .comparison-slider-track,#aq-room .comparison-slider-handle::-webkit-slider-thumb{height:calc(100svh - 64px)}
+#aq-room .comparison-slider-handle::-moz-range-thumb{height:calc(100svh - 64px)}
+#aq-room .comparison-slider-label{bottom:auto!important;top:16px}
+.aq-sp{padding:48px 0 44px}
+}
